@@ -1,0 +1,1264 @@
+/* ==========================================================================
+   GeoFrontier Precision Africa | Core Navigation, 7-Division Quote Desk,
+   Dual-Host Form Engine & Interactive Client Desk Chatbot
+   ========================================================================== */
+(function () {
+  const QUOTE_KEY = "geofrontier_quote_basket_v1";
+  const DIV_QUOTE_KEY = "geofrontier_selected_divisions_v1";
+
+  /* ---------- Authoritative 7 Divisions Directory (Powers Quote Drawer & Chatbot) ---------- */
+  const DIVISIONS = [
+    {
+      id: "div1",
+      num: "01",
+      shortName: "RTK & Equipment Sales",
+      name: "Division 01: RTK GNSS, Total Stations & Equipment Sales",
+      lead: "our Equipment Procurement & Survey Technologies Desk",
+      deskLabel: "Equipment Procurement & Survey Technologies Desk",
+      page: "rtk-shop.html",
+      pageLabel: "Open RTK & Tools Shop",
+      summary:
+        "We supply bench-checked GNSS/RTK receivers (SOUTH Galaxy G7, G1 Plus, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T), robotic and mechanical Total Stations (SOUTH NTS-362R6L, Leica TS07), enterprise mapping drones, and genuine OEM batteries, poles, and spare parts across Kenya and East Africa.",
+      pricing: "SOUTH Galaxy G7 from KES 365,000 | Total Stations from KES 420,000 | OEM spares from KES 12,500.",
+      qualifyPrompt:
+        "To narrow down the exact proforma quote for you, which hardware category do you need?",
+      subChips: [
+        { label: "GNSS / RTK Base & Rover Set", query: "I want a quote for an RTK GNSS Base and Rover receiver set" },
+        { label: "Total Station", query: "I want a quote for a Total Station" },
+        { label: "OEM Batteries & Spares", query: "I need OEM RTK batteries, poles or spare parts" },
+        { label: "Download 2026 Price Catalog (PDF)", action: "catalog" },
+        { label: "Request Formal Equipment Quote", action: "proposal", topic: "RTK & Survey Equipment Proforma Quotation" }
+      ]
+    },
+    {
+      id: "div2",
+      num: "02",
+      shortName: "Calibration & Repairs Lab",
+      name: "Division 02: Instrumentation Calibration & Repairs Lab",
+      lead: "our Instrumentation Calibration & Repairs Specialist",
+      deskLabel: "Instrumentation Calibration & Repairs Specialist",
+      page: "calibration.html",
+      pageLabel: "Open Calibration Lab",
+      summary:
+        "Our Nairobi Calibration & Repairs Lab handles GNSS baseline validation, IMU tilt alignment, UHF radio tuning, optical Total Station collimation, firmware servicing, hardware fault diagnostics, and traceable calibration certificates for SOUTH, Trimble, Leica, CHCNAV, and Hi-Target fleets.",
+      pricing: "Calibration & Certification from KES 15,000–35,000 per unit | Standard turnaround 24–48 hours.",
+      qualifyPrompt:
+        "To route your instrument cleanly to our Calibration & Repairs Lab, what service do you need?",
+      subChips: [
+        { label: "RTK Calibration & Certificate", query: "I want to book RTK calibration and traceable certification" },
+        { label: "Total Station Collimation", query: "I want to book Total Station collimation and servicing" },
+        { label: "Hardware Fault / Repair", query: "My surveying instrument has a hardware fault and needs repair diagnostics" },
+        { label: "Book Calibration Slot Now", action: "proposal", topic: "RTK / Total Station Lab Calibration & Certification Booking" }
+      ]
+    },
+    {
+      id: "div3",
+      num: "03",
+      shortName: "Drone Hub & Pilot Training",
+      name: "Division 03: Enterprise Drone Hub & KCAA Pilot Training",
+      lead: "our Enterprise Drone Hub & Commercial Pilot Operations Specialist",
+      deskLabel: "Enterprise Drone Hub & Commercial Pilot Operations",
+      page: "drone-hub.html",
+      pageLabel: "Open Drone Hub",
+      summary:
+        "We supply and support commercial RTK/PPK mapping drones (DJI Matrice 4E, Matrice 350/400 RTK, Mavic 3M, WingtraOne GEN II), alongside airframe flight testing, gimbal calibration, and hands-on 5-day and 2-week KCAA-aligned pilot and autonomous photogrammetry training cohorts.",
+      pricing: "Enterprise Mapping Drones from KES 680,000 | Pilot & UAV Mapping Cohorts from KES 45,000.",
+      qualifyPrompt:
+        "How can our Drone Hub assist you today?",
+      subChips: [
+        { label: "Buy Enterprise Mapping Drone", query: "I want specs and pricing for DJI Matrice or WingtraOne mapping drones" },
+        { label: "5-Day / 2-Week Pilot Training", query: "I want details on KCAA-aligned drone pilot training cohorts" },
+        { label: "Airframe Testing & Calibration", query: "I need enterprise drone airframe testing or gimbal calibration" },
+        { label: "Request Drone Hub Proposal", action: "proposal", topic: "Enterprise Drone Supply or KCAA Pilot Training Proposal" }
+      ]
+    },
+    {
+      id: "div4",
+      num: "04",
+      shortName: "Advanced GIS Academy",
+      name: "Division 04: Advanced GIS & Remote Sensing Academy",
+      lead: "our Advanced GIS Academy & Capacity Building Lead",
+      deskLabel: "Advanced GIS Academy & Capacity Building Desk",
+      page: "training.html",
+      pageLabel: "Open GIS Academy",
+      summary:
+        "We deliver eleven (11) practical 5-day and 2-week technical training programmes covering QGIS & ArcGIS Pro, Python & PostGIS automation, UAV Photogrammetry, Google Earth Engine & Satellite Remote Sensing, RTK Field Surveying, Water Utility GIS, LIMS/EDAMS, and Track 11: EIA/ESIA, EA & Climate GIS.",
+      pricing: "5-Day Intensive Tracks from KES 25,000–45,000 | 2-Week Executive & Institutional Custom Cohorts on Proposal.",
+      qualifyPrompt:
+        "Which training track or cohort format are you looking at?",
+      subChips: [
+        { label: "QGIS, ArcGIS Pro & PostGIS", query: "Tell me about QGIS, ArcGIS Pro, Python and PostGIS training" },
+        { label: "Earth Observation & GEE", query: "Tell me about Remote Sensing and Google Earth Engine training" },
+        { label: "Track 11: EIA/ESIA & Climate GIS", query: "Tell me about Track 11 EIA, ESIA, EA and Climate GIS training" },
+        { label: "Institutional / Group Cohort Proposal", action: "proposal", topic: "Advanced GIS Academy Training & Institutional Cohort Proposal" }
+      ]
+    },
+    {
+      id: "div5",
+      num: "05",
+      shortName: "GIS, LIMS & Cartography",
+      name: "Division 05: Enterprise GIS, LIMS/EDAMS & Precision Cartography",
+      lead: "our Chief GIS & Spatial Systems Engineer",
+      deskLabel: "Chief GIS & Spatial Systems Engineer",
+      page: "climate-environmental.html#gis-cartography",
+      pageLabel: "Open GIS & Systems",
+      summary:
+        "We design and deploy enterprise GIS platforms, PostGIS spatial databases, county and municipal spatial plans, LIMS and EDAMS utility/land integrations, mobile QField field-capture workflows, interactive Web GIS portals, and publication-grade cartographic mapping.",
+      pricing: "Scoped per institution or county deliverables with a formal Technical & Financial Proposal in KES.",
+      qualifyPrompt:
+        "Which spatial system or GIS engineering deliverable does your organization need?",
+      subChips: [
+        { label: "Web GIS Portal & PostGIS", query: "We need an enterprise Web GIS portal and PostGIS spatial database" },
+        { label: "County / Municipal Spatial Plan", query: "We need support for a municipal or county spatial plan" },
+        { label: "LIMS / EDAMS Integration", query: "We need LIMS or EDAMS GIS integration" },
+        { label: "Request GIS Engineering Proposal", action: "proposal", topic: "Enterprise GIS, LIMS/EDAMS or Spatial Planning Technical Proposal" }
+      ]
+    },
+    {
+      id: "div6",
+      num: "06",
+      shortName: "UAV Mapping, LiDAR & EO",
+      name: "Division 06: Aerial Photogrammetry, Corridor Mapping & LiDAR",
+      lead: "our Chief Remote Sensing & Photogrammetry Expert",
+      deskLabel: "Chief Remote Sensing & Photogrammetry Expert",
+      page: "drone-hub.html#sample-drone-data",
+      pageLabel: "Open Mapping & Sample Data",
+      summary:
+        "We execute high-precision drone mapping and satellite Earth Observation surveys—delivering centimeter-accuracy corridor mapping for roads, highways, pipelines, and economic zones, forest cover and REDD+ monitoring, classified LiDAR point clouds, topographic terrain models (DSM/DTM), and volumetric mine or construction audits.",
+      pricing: "UAV Corridor, Topographic & Volumetric Surveys from KES 150,000 depending on area (ha/km) and accuracy deliverables.",
+      qualifyPrompt:
+        "What type of aerial mapping or Earth Observation survey are you planning?",
+      subChips: [
+        { label: "Road / Highway Corridor Mapping", query: "We need drone corridor mapping for a road, highway or pipeline" },
+        { label: "Forest Cover & REDD+ Mapping", query: "We need forest cover monitoring or REDD+ satellite/drone mapping" },
+        { label: "LiDAR, DTM & Mine Volumetrics", query: "We need LiDAR point clouds, DTM contours or mine volumetric surveys" },
+        { label: "Request UAV / RS Survey Proposal", action: "proposal", topic: "UAV Corridor Mapping, Photogrammetry or LiDAR Survey Proposal" }
+      ]
+    },
+    {
+      id: "div7",
+      num: "07",
+      shortName: "EIA/ESIA, Climate & Water GIS",
+      name: "Division 07: EIA/ESIA, NEMA Audits, Climate Risk & Digital Water Informatics",
+      lead: "our Head of Environmental Due Diligence, ESIA & Climate Risk (NEMA Lead Expert)",
+      deskLabel: "Environmental Due Diligence, ESIA & Climate Risk (NEMA Lead Expert)",
+      page: "climate-environmental.html",
+      pageLabel: "Open Climate, EIA & Water",
+      summary:
+        "We deliver full EMCA/NEMA-compliant Environmental Impact Assessments (EIA/ESIA), Strategic Environmental Assessments (SEA), annual Environmental Audits (EA), Climate Change Risk Assessments & Adaptation Planning, GHG/REDD+/Carbon Markets (2024 Regs) & ESG advisory, plus serverless PostGIS + Mapbox Vector Tile Digital Water Utility Informatics (DMA/NRW).",
+      pricing: "NEMA Project Briefs from KES 120,000 | Full EIA/ESIA KES 350,000–2.5M+ | Climate Risk & Water Utility GIS on Technical Proposal.",
+      qualifyPrompt:
+        "Which Division 07 specialist area would you like clarification or an automated proposal on?",
+      subChips: [
+        { label: "Climate Risk Assessment Proposal", action: "proposal", topic: "Climate Change Risk Assessment & Adaptation Planning Proposal" },
+        { label: "NEMA EIA / ESIA or Audit", query: "Tell me about NEMA EIA, ESIA, SEA and Environmental Audit compliance" },
+        { label: "Digital Water Utility GIS (NRW/DMA)", query: "Tell me about Digital Water Utility Informatics, PostGIS and NRW analytics" },
+        { label: "Carbon Markets, REDD+ & ESG", query: "Tell me about GHG inventories, Kenya Carbon Markets 2024 and ESG advisory" },
+        { label: "Request EIA / ESIA / Water Proposal", action: "proposal", topic: "Division 07 EIA/ESIA, NEMA Audit or Digital Water Utility Proposal" }
+      ]
+    }
+  ];
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* ---------- Accessible Desktop Dropdown Navigation ---------- */
+  const navItems = document.querySelectorAll(".nav-item[data-dropdown]");
+  navItems.forEach((item) => {
+    const trigger = item.querySelector(".nav-trigger");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      const wasOpen = item.classList.contains("open");
+      navItems.forEach((n) => {
+        n.classList.remove("open");
+        const t = n.querySelector(".nav-trigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        item.classList.add("open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-item")) {
+      navItems.forEach((n) => {
+        n.classList.remove("open");
+        const t = n.querySelector(".nav-trigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+    }
+  });
+
+  /* ---------- Mobile Drawer Navigation ---------- */
+  const mobileToggle = document.getElementById("mobileToggle");
+  const mobileNav = document.getElementById("mobileNav");
+
+  function closeMobileNav() {
+    if (mobileNav) mobileNav.classList.remove("open");
+    if (mobileToggle) mobileToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (mobileToggle && mobileNav) {
+    mobileToggle.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("open");
+      mobileToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileNav);
+    });
+  }
+
+  /* ---------- Toast Notification ---------- */
+  let toastTimer = null;
+  function showToast(msg) {
+    let toast = document.getElementById("gfToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "gfToast";
+      toast.className = "toast";
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+  }
+
+  /* ---------- Persistent Quote Basket + 7-Division Proposal Selector ---------- */
+  function getBasket() {
+    try {
+      return JSON.parse(localStorage.getItem(QUOTE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveBasket(items) {
+    localStorage.setItem(QUOTE_KEY, JSON.stringify(items));
+    renderBasket();
+  }
+
+  function getSelectedDivisions() {
+    try {
+      return JSON.parse(localStorage.getItem(DIV_QUOTE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveSelectedDivisions(divIds) {
+    localStorage.setItem(DIV_QUOTE_KEY, JSON.stringify(divIds));
+    renderBasket();
+    renderDrawerDivisions();
+  }
+
+  function toggleDivisionForQuote(divId) {
+    const current = getSelectedDivisions();
+    const idx = current.indexOf(divId);
+    const divObj = DIVISIONS.find((d) => d.id === divId);
+    if (idx >= 0) {
+      current.splice(idx, 1);
+      if (divObj) showToast(`Removed ${divObj.shortName} from Quote`);
+    } else {
+      current.push(divId);
+      if (divObj) showToast(`Added Division ${divObj.num}: ${divObj.shortName} to Quote`);
+    }
+    saveSelectedDivisions(current);
+  }
+
+  function addToBasket(name, category, price) {
+    const items = getBasket();
+    if (!items.some((it) => it.name === name)) {
+      items.push({ name, category, price });
+      saveBasket(items);
+      showToast(`Added "${name}" to your Quote Basket`);
+    } else {
+      showToast(`"${name}" is already in your Quote Basket`);
+    }
+  }
+
+  function removeFromBasket(index) {
+    const items = getBasket();
+    items.splice(index, 1);
+    saveBasket(items);
+  }
+
+  function renderDrawerDivisions() {
+    const host = document.getElementById("quoteDivisionsList");
+    if (!host) return;
+    const selectedIds = getSelectedDivisions();
+    host.innerHTML = "";
+
+    DIVISIONS.forEach((div) => {
+      const isSelected = selectedIds.includes(div.id);
+      const row = document.createElement("div");
+      row.className = "quote-division-row" + (isSelected ? " selected" : "");
+      row.innerHTML = `
+        <button type="button" class="quote-div-pick" data-pick-div="${div.id}" aria-pressed="${isSelected}">
+          <span class="quote-div-num">${isSelected ? "&#10003;" : div.num}</span>
+          <span class="quote-div-label">
+            <strong>${escapeHtml(div.shortName)}</strong>
+            <small>${isSelected ? "Selected for quote &bull; tap to remove" : "Tap to request quote / proposal"}</small>
+          </span>
+        </button>
+        <a class="quote-div-visit" href="${div.page}">Visit &rarr;</a>
+      `;
+      host.appendChild(row);
+    });
+
+    host.querySelectorAll("[data-pick-div]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toggleDivisionForQuote(btn.dataset.pickDiv);
+      });
+    });
+  }
+
+  function upgradeQuoteDrawerWithDivisions() {
+    const drawer = document.getElementById("quoteDrawer");
+    if (!drawer) return;
+    const heading = drawer.querySelector(".drawer-header h3");
+    if (heading) heading.textContent = "Request a Quote Across All 7 Divisions";
+
+    const body = drawer.querySelector(".drawer-body");
+    if (!body || document.getElementById("quoteDivisionsBox")) return;
+
+    const divBox = document.createElement("div");
+    divBox.id = "quoteDivisionsBox";
+    divBox.className = "quote-divisions-box";
+    divBox.innerHTML = `
+      <div class="quote-divisions-head">
+        <strong>Pick Any Division for Quote</strong>
+        <span>Or Visit Page &rarr;</span>
+      </div>
+      <div class="quote-divisions-list" id="quoteDivisionsList"></div>
+    `;
+    body.insertBefore(divBox, body.firstChild);
+
+    const emptyEl = document.getElementById("quoteBasketEmpty");
+    if (emptyEl) {
+      emptyEl.innerHTML =
+        'Pick one or more divisions above, or add specific hardware from the <a href="rtk-shop.html" style="color:var(--sky-700); font-weight:600; text-decoration:underline;">RTK &amp; Tools Shop</a>, then submit below.';
+    }
+
+    renderDrawerDivisions();
+  }
+
+  function renderBasket() {
+    const items = getBasket();
+    const divIds = getSelectedDivisions();
+    const selectedDivs = DIVISIONS.filter((d) => divIds.includes(d.id));
+    const totalCount = items.length + selectedDivs.length;
+
+    document.querySelectorAll(".quote-count").forEach((el) => {
+      el.textContent = String(totalCount);
+    });
+
+    const listEl = document.getElementById("quoteBasketList");
+    const hiddenField = document.getElementById("quoteBasketItemsField");
+    const emptyEl = document.getElementById("quoteBasketEmpty");
+
+    const parts = [];
+    selectedDivs.forEach((d) => parts.push(`${d.name} [Lead: ${d.lead}]`));
+    items.forEach((it) => parts.push(`${it.name} (${it.category} - ${it.price})`));
+
+    if (hiddenField) {
+      hiddenField.value = parts.length ? parts.join(" | ") : "General Equipment & Services Inquiry";
+    }
+
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    if (items.length === 0 && selectedDivs.length === 0) {
+      if (emptyEl) emptyEl.style.display = "block";
+      return;
+    }
+
+    if (emptyEl) emptyEl.style.display = "none";
+
+    items.forEach((item, idx) => {
+      const row = document.createElement("div");
+      row.className = "quote-item";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(item.name)}</strong>
+          <span>${escapeHtml(item.category)} &bull; ${escapeHtml(item.price)}</span>
+        </div>
+        <button type="button" class="quote-remove" data-remove-idx="${idx}">Remove</button>
+      `;
+      listEl.appendChild(row);
+    });
+
+    listEl.querySelectorAll(".quote-remove").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        removeFromBasket(Number(btn.dataset.removeIdx));
+      });
+    });
+  }
+
+  const drawer = document.getElementById("quoteDrawer");
+  const backdrop = document.getElementById("drawerBackdrop");
+
+  function openQuoteDrawer() {
+    if (drawer) drawer.classList.add("open");
+    if (backdrop) backdrop.classList.add("open");
+    renderDrawerDivisions();
+    renderBasket();
+  }
+
+  function closeQuoteDrawer() {
+    if (drawer) drawer.classList.remove("open");
+    if (backdrop) backdrop.classList.remove("open");
+  }
+
+  document.querySelectorAll("[data-open-quote]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openQuoteDrawer();
+    });
+  });
+
+  if (backdrop) backdrop.addEventListener("click", closeQuoteDrawer);
+  const closeDrawerBtn = document.getElementById("closeQuoteDrawer");
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener("click", closeQuoteDrawer);
+
+  document.querySelectorAll("[data-add-quote]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      addToBasket(
+        btn.dataset.addQuote,
+        btn.dataset.quoteCategory || "Geospatial Equipment",
+        btn.dataset.quotePrice || "Request Quote"
+      );
+    });
+  });
+
+  upgradeQuoteDrawerWithDivisions();
+  renderBasket();
+
+  /* ---------- Interactive Catalog Filter Pills ---------- */
+  document.querySelectorAll("[data-filter-group]").forEach((group) => {
+    const targetSelector = group.dataset.filterGroup;
+    const pills = group.querySelectorAll(".filter-pill");
+    const cards = document.querySelectorAll(targetSelector);
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const filterVal = pill.dataset.filter;
+
+        cards.forEach((card) => {
+          const cats = (card.dataset.category || "").split(" ");
+          const brand = (card.dataset.brand || "").toLowerCase();
+          const show =
+            filterVal === "all" ||
+            cats.includes(filterVal) ||
+            brand === filterVal.toLowerCase();
+          card.style.display = show ? "" : "none";
+        });
+      });
+    });
+
+    const urlBrand = new URLSearchParams(window.location.search).get("brand");
+    if (urlBrand) {
+      const targetBrand = urlBrand.toLowerCase();
+      let matched = 0;
+      cards.forEach((card) => {
+        const brand = (card.dataset.brand || "").toLowerCase();
+        const show = brand === targetBrand;
+        if (show) matched++;
+        card.style.display = show ? "" : "none";
+      });
+      if (matched > 0) {
+        pills.forEach((p) => p.classList.remove("active"));
+        showToast(`Showing ${urlBrand.toUpperCase()} equipment | click "All Equipment" to reset`);
+      }
+    }
+  });
+
+  /* ---------- Syllabus & FAQ Accordions ---------- */
+  document.querySelectorAll(".accordion-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".accordion-item");
+      if (!item) return;
+      const isOpen = item.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+
+  /* ---------- Shared Dual-Host Submission Helper (FormSubmit + Netlify) ---------- */
+  async function submitLeadPayload(payload) {
+    const isNetlifyHost = /\.netlify\.app$/i.test(window.location.hostname);
+    if (isNetlifyHost) {
+      const body = new URLSearchParams(payload).toString();
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body
+      });
+      return res.ok;
+    }
+
+    const formLabel = payload["form-name"] || "Website Inquiry";
+    const sendBody = Object.assign({}, payload, {
+      _subject: `GeoFrontier Precision Africa | ${formLabel} from ${payload.name || "Client"}`,
+      _template: "table",
+      _captcha: "false",
+      _autoresponse:
+        "Thank you for contacting GeoFrontier Precision Africa (Nairobi, Kenya). We have received your inquiry and routed it directly to our technical & procurement desk. Our team will respond with your formal KES proforma quotation, calibration schedule, training outline, or EIA/Climate/GIS proposal within 1 business day. Direct Client Desk / WhatsApp: +254 715 789 681 | Email: info@geofrontierprecision.co.ke | Web: https://geofrontierprecision.co.ke"
+    });
+    if (payload.email) sendBody._replyto = payload.email;
+
+    const res = await fetch("https://formsubmit.co/ajax/omitijoseph@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(sendBody)
+    });
+    return res.ok;
+  }
+
+  /* ---------- Dual-Host Form AJAX Submission Handler ---------- */
+  document.querySelectorAll("form[data-netlify-ajax]").forEach((form) => {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = form.querySelector(".form-status");
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn ? submitBtn.textContent : "";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting Request...";
+      }
+
+      const formData = new FormData(form);
+      const payload = {};
+      formData.forEach((v, k) => {
+        if (k !== "bot-field") payload[k] = v;
+      });
+
+      try {
+        const ok = await submitLeadPayload(payload);
+        if (ok) {
+          if (statusEl) {
+            statusEl.className = "form-status success";
+            statusEl.textContent =
+              "Request received. Our Nairobi technical & procurement team will respond with your formal quotation or proposal within 1 business day.";
+          }
+          form.reset();
+          if (form.dataset.clearBasket === "true") {
+            saveBasket([]);
+            saveSelectedDivisions([]);
+          }
+          showToast("Inquiry submitted successfully");
+        } else {
+          throw new Error("Form endpoint returned non-OK status");
+        }
+      } catch (err) {
+        if (statusEl) {
+          const nameVal = formData.get("name") || "Client";
+          const orgVal = formData.get("organization") || "";
+          const formLabel = formData.get("form-name") || "Website Inquiry";
+          const waMsg = encodeURIComponent(
+            `Hello GeoFrontier Precision Africa, I am ${nameVal}${orgVal ? " (" + orgVal + ")" : ""} submitting a ${formLabel}.`
+          );
+          statusEl.className = "form-status error";
+          statusEl.innerHTML =
+            `Could not submit automatically right now. <a href="https://wa.me/254715789681?text=${waMsg}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline; font-weight:700;">Send directly via WhatsApp (+254 715 789 681) &rarr;</a>`;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
+    });
+  });
+
+  /* ---------- Dynamic Contact Hydration from site-config.js ---------- */
+  const cfg = window.GEOFRONTIER_CONFIG || {
+    email: "info@geofrontierprecision.co.ke",
+    phone1Display: "+254 715 789 681",
+    phone1Href: "tel:+254715789681",
+    phone2Display: "+254 712 943 636",
+    phone2Href: "tel:+254712943636",
+    whatsappNumber: "254715789681"
+  };
+
+  document.querySelectorAll("[data-cfg='email']").forEach((el) => {
+    el.textContent = cfg.email;
+    if (el.tagName === "A") el.href = `mailto:${cfg.email}`;
+  });
+  document.querySelectorAll("[data-cfg='phone'], [data-cfg='phone1']").forEach((el) => {
+    el.textContent = cfg.phone1Display;
+    if (el.tagName === "A") el.href = cfg.phone1Href;
+  });
+  document.querySelectorAll("[data-cfg='phone2']").forEach((el) => {
+    el.textContent = cfg.phone2Display;
+    if (el.tagName === "A") el.href = cfg.phone2Href;
+  });
+  document.querySelectorAll("[data-cfg='whatsapp']:not(.whatsapp-fab)").forEach((el) => {
+    if (el.tagName === "A") {
+      el.href = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(
+        "Hello GeoFrontier Precision Africa, I would like to inquire about your geospatial equipment, calibration lab, drone hub, GIS academy, or EIA/Climate advisory."
+      )}`;
+    }
+  });
+
+  /* ---------- Interactive Client Desk Chatbot (Inline Qualification + Automated Proposal + Smart Handoff) ---------- */
+  function initClientDeskChatbot() {
+    const fab = document.querySelector(".whatsapp-fab");
+    if (!fab || document.getElementById("gfChatPanel")) return;
+
+    // Convert the floating Client Desk pill into an inline chatbot launcher (never jumps directly to WhatsApp)
+    const launcher = document.createElement("button");
+    launcher.type = "button";
+    launcher.id = "gfChatLauncher";
+    launcher.className = "whatsapp-fab gf-chat-launcher";
+    launcher.setAttribute("aria-label", "Open GeoFrontier Precision Africa Client Desk Assistant");
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.innerHTML = `
+      <span class="gf-chat-online-dot" aria-hidden="true"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>Client Desk</span>
+    `;
+    fab.parentNode.replaceChild(launcher, fab);
+
+    // Add a compact direct Call GeoFrontier pill neatly beside Client Desk
+    if (!document.getElementById("gfCallFab")) {
+      const callFab = document.createElement("a");
+      callFab.id = "gfCallFab";
+      callFab.className = "gf-call-fab";
+      callFab.href = cfg.phone1Href || "tel:+254715789681";
+      callFab.setAttribute("aria-label", "Call GeoFrontier Precision Africa at " + (cfg.phone1Display || "+254 715 789 681"));
+      callFab.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Call Us</span>
+      `;
+      document.body.appendChild(callFab);
+    }
+
+    const panel = document.createElement("section");
+    panel.id = "gfChatPanel";
+    panel.className = "gf-chat-panel";
+    panel.setAttribute("aria-label", "GeoFrontier Precision Africa Client Desk Assistant");
+    panel.setAttribute("aria-hidden", "true");
+    panel.innerHTML = `
+      <header class="gf-chat-header">
+        <div class="gf-chat-brand">
+          <img class="gf-chat-avatar" src="assets/images/geofrontier-logo-mark.png" alt="GeoFrontier Precision Africa" />
+          <div class="gf-chat-title">
+            <strong>GeoFrontier Client Desk</strong>
+            <span><span class="gf-chat-online-dot" style="width:7px;height:7px;box-shadow:none;"></span> Interactive Division &amp; Proposal Assistant</span>
+          </div>
+        </div>
+        <div class="gf-chat-head-actions">
+          <a class="gf-chat-icon-btn" href="tel:+254715789681" title="Call +254 715 789 681" aria-label="Call GeoFrontier Precision Africa">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <button type="button" class="gf-chat-icon-btn" id="gfChatReset" title="Restart conversation" aria-label="Restart conversation">&#8635;</button>
+          <button type="button" class="gf-chat-icon-btn" id="gfChatClose" title="Close chat" aria-label="Close chat">&times;</button>
+        </div>
+      </header>
+      <div class="gf-chat-messages" id="gfChatMessages" role="log" aria-live="polite"></div>
+      <form class="gf-chat-form" id="gfChatForm" autocomplete="off">
+        <input class="gf-chat-input" id="gfChatInput" type="text" placeholder="Ask about our 7 divisions, prices, or request a proposal..." aria-label="Type your message" />
+        <button type="submit" class="gf-chat-send" aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </form>
+      <div class="gf-chat-foot">
+        <span>Instant guidance &bull; Routes to our Technical &amp; Executive Desk</span>
+        <a href="index.html#inquiry-hub">Contact Us &rarr;</a>
+      </div>
+    `;
+    document.body.appendChild(panel);
+
+    const msgBox = document.getElementById("gfChatMessages");
+    const chatForm = document.getElementById("gfChatForm");
+    const chatInput = document.getElementById("gfChatInput");
+    const closeBtn = document.getElementById("gfChatClose");
+    const resetBtn = document.getElementById("gfChatReset");
+
+    const chatState = {
+      started: false,
+      activeDivision: null,
+      history: []
+    };
+
+    function scrollBottom() {
+      msgBox.scrollTop = msgBox.scrollHeight;
+    }
+
+    function addMessage(sender, htmlContent, opts) {
+      const bubble = document.createElement("div");
+      bubble.className = "gf-msg " + sender;
+      bubble.innerHTML = htmlContent;
+      msgBox.appendChild(bubble);
+
+      if (opts && opts.links && opts.links.length) {
+        const linkRow = document.createElement("div");
+        linkRow.className = "gf-chat-links";
+        opts.links.forEach((lk) => {
+          if (lk.href) {
+            const a = document.createElement("a");
+            a.className = "gf-chat-link-btn" + (lk.wa ? " wa" : "");
+            a.href = lk.href;
+            if (lk.external) {
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+            }
+            a.textContent = lk.label;
+            linkRow.appendChild(a);
+          } else if (lk.onClick) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "gf-chat-link-btn" + (lk.wa ? " wa" : "");
+            b.textContent = lk.label;
+            b.addEventListener("click", lk.onClick);
+            linkRow.appendChild(b);
+          }
+        });
+        bubble.appendChild(linkRow);
+      }
+
+      if (opts && opts.chips && opts.chips.length) {
+        const chipRow = document.createElement("div");
+        chipRow.className = "gf-chat-chips";
+        opts.chips.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gf-chip" + (ch.green ? " green" : "");
+          btn.textContent = ch.label;
+          btn.addEventListener("click", () => handleChipClick(ch));
+          chipRow.appendChild(btn);
+        });
+        msgBox.appendChild(chipRow);
+      }
+
+      scrollBottom();
+    }
+
+    function buildWhatsAppEscalationUrl(topicNote) {
+      const divName = chatState.activeDivision ? chatState.activeDivision.name : "General GeoFrontier Inquiry";
+      const recentUserNotes = chatState.history
+        .filter((h) => h.role === "user")
+        .slice(-3)
+        .map((h) => h.text)
+        .join(" | ");
+      const summary = [
+        "Hello GeoFrontier Precision Africa Client Desk,",
+        `Division: ${divName}`,
+        topicNote ? `Request: ${topicNote}` : "",
+        recentUserNotes ? `Client Chat Summary: ${recentUserNotes}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+      return `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(summary)}`;
+    }
+
+    function renderAutomatedProposalCard(divObj, prefilledTopic) {
+      const targetDiv = divObj || chatState.activeDivision || DIVISIONS[6];
+      const topic = prefilledTopic || `${targetDiv.shortName} — Technical Proposal & Proforma Quotation`;
+
+      const card = document.createElement("div");
+      card.className = "gf-chat-proposal-card";
+      const divOptions = DIVISIONS.map(
+        (d) =>
+          `<option value="${escapeHtml(d.name)}" ${d.id === targetDiv.id ? "selected" : ""}>Division ${d.num}: ${escapeHtml(d.shortName)}</option>`
+      ).join("");
+
+      card.innerHTML = `
+        <h4>Automated Proposal &amp; Specialist Routing</h4>
+        <p>Routes directly to <strong>${escapeHtml(targetDiv.lead)}</strong> &amp; MD/CEO Desk with instant confirmation.</p>
+        <form class="gf-inline-proposal-form">
+          <select name="division" aria-label="Select Division">${divOptions}</select>
+          <input name="proposal_topic" type="text" required value="${escapeHtml(topic)}" placeholder="Proposal / Request Subject" />
+          <input name="name" type="text" required placeholder="Your Full Name *" />
+          <input name="organization" type="text" required placeholder="Organization / County / NGO *" />
+          <input name="email" type="email" required placeholder="Your Email Address *" />
+          <input name="phone" type="tel" required placeholder="Phone / WhatsApp (+254...) *" />
+          <textarea name="details" rows="2" placeholder="Project location, site size, equipment model, or timeline..."></textarea>
+          <button type="submit" class="btn btn-green btn-sm" style="width:100%;">Submit Automated Proposal Request</button>
+          <div class="form-status" style="margin-top:6px; font-size:0.75rem;"></div>
+        </form>
+      `;
+      msgBox.appendChild(card);
+      scrollBottom();
+
+      const inlineForm = card.querySelector(".gf-inline-proposal-form");
+      inlineForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = inlineForm.querySelector('button[type="submit"]');
+        const statusEl = inlineForm.querySelector(".form-status");
+        btn.disabled = true;
+        btn.textContent = "Routing Proposal Request...";
+
+        const fd = new FormData(inlineForm);
+        const chosenDivName = fd.get("division") || targetDiv.name;
+        const matchedDiv = DIVISIONS.find((d) => d.name === chosenDivName) || targetDiv;
+        const chatContext = chatState.history
+          .slice(-6)
+          .map((h) => `${h.role.toUpperCase()}: ${h.text}`)
+          .join(" || ");
+
+        const payload = {
+          "form-name": "client-desk-automated-proposal",
+          division: chosenDivName,
+          assigned_specialist: matchedDiv.lead,
+          proposal_topic: fd.get("proposal_topic") || topic,
+          name: fd.get("name"),
+          organization: fd.get("organization"),
+          email: fd.get("email"),
+          phone: fd.get("phone"),
+          message: fd.get("details") || topic,
+          chat_summary: chatContext || "Initiated directly from Client Desk Chatbot"
+        };
+
+        try {
+          const ok = await submitLeadPayload(payload);
+          if (ok) {
+            statusEl.className = "form-status success";
+            statusEl.textContent = `Logged & routed to ${matchedDiv.lead}. You will receive your formal proposal within 1 business day.`;
+            inlineForm.querySelectorAll("input, select, textarea, button").forEach((el) => {
+              el.disabled = true;
+            });
+            addMessage(
+              "bot",
+              `<strong>Proposal Request Logged!</strong> Your request for <strong>${escapeHtml(payload.proposal_topic)}</strong> has been routed to <strong>${escapeHtml(matchedDiv.lead)}</strong> and our Nairobi Executive Desk. You will receive your formal proposal within 1 business day. If you would like immediate live follow-up, you can continue directly with our Front Office on WhatsApp below.`,
+              {
+                links: [
+                  {
+                    label: "Continue with our Front Office on WhatsApp (+254 715 789 681)",
+                    href: buildWhatsAppEscalationUrl(
+                      `${payload.proposal_topic} | Client: ${payload.name} (${payload.organization})`
+                    ),
+                    external: true,
+                    wa: true
+                  },
+                  { label: matchedDiv.pageLabel + " →", href: matchedDiv.page }
+                ]
+              }
+            );
+          } else {
+            throw new Error("Non-OK response");
+          }
+        } catch {
+          statusEl.className = "form-status error";
+          statusEl.innerHTML = `Could not submit automatically. <a href="${buildWhatsAppEscalationUrl(
+            fd.get("proposal_topic")
+          )}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Send directly via WhatsApp &rarr;</a>`;
+          btn.disabled = false;
+          btn.textContent = "Retry Automated Proposal Request";
+        }
+      });
+    }
+
+    function showDivisionChips() {
+      const chips = DIVISIONS.map((d) => ({
+        label: `${d.num} • ${d.shortName}`,
+        divId: d.id
+      }));
+      chips.push({ label: "Request Automated Proposal", action: "proposal", green: true });
+      chips.push({ label: "2026 Price Catalog (PDF)", action: "catalog", green: true });
+      return chips;
+    }
+
+    function startConversation() {
+      msgBox.innerHTML = "";
+      chatState.started = true;
+      chatState.activeDivision = null;
+      chatState.history = [];
+
+      addMessage(
+        "bot",
+        "<strong>Hey! How are you doing today?</strong> Welcome to <strong>GeoFrontier Precision Africa</strong>."
+      );
+      addMessage(
+        "bot",
+        "We specialize in <strong>RTK Calibration &amp; Equipment Sales</strong>, <strong>Drone Hub &amp; UAV Mapping</strong>, <strong>Advanced GIS Academy</strong>, <strong>GIS &amp; Spatial Solutions</strong>, <strong>Water Utility Informatics</strong>, and <strong>Environmental Impact Assessments (EIA, ESIA &amp; Environmental Audits)</strong> across Kenya and East Africa."
+      );
+      addMessage(
+        "bot",
+        "Which of our <strong>seven divisions</strong> would you like assistance or clarification on today? Pick a division below or simply type what you need:",
+        { chips: showDivisionChips() }
+      );
+    }
+
+    function selectDivision(divObj) {
+      chatState.activeDivision = divObj;
+      addMessage(
+        "bot",
+        `<strong>${escapeHtml(divObj.name)}</strong><br/>${escapeHtml(divObj.summary)}<span class="gf-msg-meta">Specialist Desk: ${escapeHtml(divObj.deskLabel || divObj.shortName)}</span><span class="gf-msg-meta" style="color:var(--sky-700);">${escapeHtml(divObj.pricing)}</span><br/>${escapeHtml(divObj.qualifyPrompt)}`,
+        {
+          links: [
+            { label: divObj.pageLabel + " →", href: divObj.page },
+            {
+              label: "Connect with Front Office / Specialist",
+              wa: true,
+              onClick: () => offerHumanEscalation(divObj)
+            }
+          ],
+          chips: divObj.subChips
+        }
+      );
+    }
+
+    function offerHumanEscalation(divObj, customTopic) {
+      const d = divObj || chatState.activeDivision;
+      const leadLabel = d ? d.lead : "our Nairobi Executive Desk & Front Office";
+      addMessage(
+        "bot",
+        `I can connect your inquiry directly to <strong>${escapeHtml(leadLabel)}</strong> with your narrowed-down requirements attached. Choose how you'd like to proceed:`,
+        {
+          links: [
+            {
+              label: "Chat Live with our Front Office on WhatsApp (+254 715 789 681)",
+              href: buildWhatsAppEscalationUrl(customTopic || (d ? d.name : "Specialist Consultation")),
+              external: true,
+              wa: true
+            },
+            { label: "Email info@geofrontierprecision.co.ke", href: "mailto:info@geofrontierprecision.co.ke" },
+            { label: "Call +254 715 789 681", href: "tel:+254715789681" }
+          ],
+          chips: [
+            {
+              label: "Fill Automated Proposal Form Here",
+              action: "proposal",
+              topic: customTopic || (d ? `${d.shortName} Technical Proposal` : "GeoFrontier Technical Proposal"),
+              green: true
+            },
+            { label: "Browse All 7 Divisions", action: "all_divisions" }
+          ]
+        }
+      );
+    }
+
+    function handleChipClick(chip) {
+      addMessage("user", escapeHtml(chip.label));
+      chatState.history.push({ role: "user", text: chip.label });
+
+      if (chip.divId) {
+        const divObj = DIVISIONS.find((d) => d.id === chip.divId);
+        if (divObj) selectDivision(divObj);
+        return;
+      }
+      if (chip.action === "all_divisions") {
+        addMessage("bot", "Here are all <strong>seven divisions</strong> of GeoFrontier Precision Africa—pick one to narrow down what you need:", {
+          chips: showDivisionChips()
+        });
+        return;
+      }
+      if (chip.action === "catalog") {
+        addMessage(
+          "bot",
+          "Here is our complete <strong>2026 Equipment, Spares &amp; Services Price Catalog (PDF)</strong> covering RTK GNSS receivers, Total Stations, Enterprise Drones, Calibration Lab, all 11 GIS Academy tracks, Water Utility Informatics, and Division 07 NEMA EIA/ESIA pricing:",
+          {
+            links: [
+              { label: "Download 2026 Price Catalog (PDF) ↓", href: "GeoFrontier-Precision-Africa-Catalog-2026.pdf", external: true },
+              { label: "Open RTK & Tools Shop →", href: "rtk-shop.html" }
+            ],
+            chips: [
+              { label: "Request Custom Proforma Quote", action: "proposal", topic: "Equipment & Services Proforma Quote", green: true },
+              { label: "Browse All 7 Divisions", action: "all_divisions" }
+            ]
+          }
+        );
+        return;
+      }
+      if (chip.action === "proposal") {
+        const divObj = chatState.activeDivision || DIVISIONS[6];
+        addMessage(
+          "bot",
+          `Certainly! Complete this quick automated request below—it will immediately route your inquiry for <strong>${escapeHtml(chip.topic || divObj.shortName)}</strong> to <strong>${escapeHtml(divObj.lead)}</strong> &amp; our Nairobi Executive Desk:`
+        );
+        renderAutomatedProposalCard(divObj, chip.topic);
+        return;
+      }
+      if (chip.query) {
+        processUserMessage(chip.query, true);
+      }
+    }
+
+    function detectDivisionFromText(q) {
+      if (/\b(climate|risk assessment|adaptation|eia|esia|nema|environmental|audit|carbon|redd|ghg|esg|tcfd|water utility|nrw|dma|non-revenue|barasa|philip|division\s*7|div\s*7)\b/i.test(q)) {
+        return DIVISIONS[6];
+      }
+      if (/\b(calibrat|repair|collimat|baseline|tilt|firmware|certificate|service|fault|broken|wakaria|kiplagat|division\s*2|div\s*2)\b/i.test(q)) {
+        return DIVISIONS[1];
+      }
+      if (/\b(lidar|photogrammetr|orthomosaic|corridor|highway|road mapping|forest|volumetric|mine|sentinel|dtm|dsm|akoth|division\s*6|div\s*6)\b/i.test(q)) {
+        return DIVISIONS[5];
+      }
+      if (/\b(drone|uav|matrice|wingtra|mavic|kcaa|pilot|flight|division\s*3|div\s*3)\b/i.test(q)) {
+        return DIVISIONS[2];
+      }
+      if (/\b(train|course|academy|track|cohort|qgis|arcgis|python|workshop|certificate|5-day|5 day|2-week|2 week|wanjiru|division\s*4|div\s*4)\b/i.test(q)) {
+        return DIVISIONS[3];
+      }
+      if (/\b(lims|edams|postgis|web gis|spatial plan|cartograph|homa bay|parcel|njoroge|division\s*5|div\s*5)\b/i.test(q)) {
+        return DIVISIONS[4];
+      }
+      if (/\b(rtk|gnss|south|galaxy|g7|trimble|leica|chcnav|hi-target|total station|rover|base station|spare|battery|buy|shop|equipment|division\s*1|div\s*1)\b/i.test(q)) {
+        return DIVISIONS[0];
+      }
+      return null;
+    }
+
+    function processUserMessage(rawText, skipUserEcho) {
+      const text = rawText.trim();
+      if (!text) return;
+      if (!skipUserEcho) {
+        addMessage("user", escapeHtml(text));
+        chatState.history.push({ role: "user", text });
+      }
+      const q = text.toLowerCase();
+
+      // 1. Direct numeric selection (1..7)
+      const numMatch = q.match(/^(?:division\s*|div\s*|#)?([1-7])$/);
+      if (numMatch) {
+        selectDivision(DIVISIONS[Number(numMatch[1]) - 1]);
+        return;
+      }
+
+      // 2. Automated Proposal / Quote / Booking intent (e.g., "request proposal for climate risk assessment")
+      const isProposalIntent = /\b(proposal|quote|quotation|proforma|rfq|tender|book|booking|schedule|enroll|enrol|consultation|hire|engage)\b/i.test(q);
+      const detectedDiv = detectDivisionFromText(q) || chatState.activeDivision;
+
+      if (isProposalIntent && detectedDiv) {
+        chatState.activeDivision = detectedDiv;
+        let customTopic = `${detectedDiv.shortName} — Technical Proposal & Quotation`;
+        if (/climate\s*risk|adaptation/i.test(q)) {
+          customTopic = "Climate Change Risk Assessment & Adaptation Proposal";
+        } else if (/\b(eia|esia|nema|audit)\b/i.test(q)) {
+          customTopic = "NEMA EIA / ESIA or Environmental Audit Proposal";
+        } else if (/\b(water|nrw|dma)\b/i.test(q)) {
+          customTopic = "Digital Water Utility Informatics (PostGIS / NRW) Proposal";
+        } else if (/calibrat|repair|collimat/i.test(q)) {
+          customTopic = "RTK / Total Station Calibration & Repairs Booking";
+        } else if (/train|course|cohort|academy/i.test(q)) {
+          customTopic = "Advanced GIS Academy Training Cohort Proposal";
+        } else if (/drone|uav|pilot|mapping|corridor|lidar/i.test(q)) {
+          customTopic = "Enterprise Drone / UAV Mapping Proposal";
+        } else if (/rtk|total station|equipment|south|trimble|leica|buy/i.test(q)) {
+          customTopic = "RTK GNSS & Survey Equipment Proforma Quotation";
+        }
+
+        addMessage(
+          "bot",
+          `I can automate that right away! For <strong>${escapeHtml(customTopic)}</strong> under <strong>${escapeHtml(detectedDiv.name)}</strong>, your request routes directly to <strong>${escapeHtml(detectedDiv.lead)}</strong>.<span class="gf-msg-meta">${escapeHtml(detectedDiv.pricing)}</span>Fill in your contact details below to trigger an instant automated proposal request (or jump to the division page):`,
+          {
+            links: [{ label: detectedDiv.pageLabel + " →", href: detectedDiv.page }]
+          }
+        );
+        renderAutomatedProposalCard(detectedDiv, customTopic);
+        return;
+      }
+
+      // 3. Catalog / Brochure
+      if (/\b(catalog|catalogue|brochure|pdf|price list|pricelist)\b/i.test(q)) {
+        handleChipClick({ label: "Download 2026 Price Catalog (PDF)", action: "catalog" });
+        return;
+      }
+
+      // 4. Human / Team / Front Office / Contact Escalation
+      if (/\b(human|person|agent|speak|talk|call|whatsapp|front\s*office|ceo|md|manager|contact|phone|email|office|location|where|nairobi|linkedin)\b/i.test(q)) {
+        addMessage(
+          "bot",
+          "<strong>GeoFrontier Precision Africa — Nairobi HQ &amp; Front Office</strong><br/>Email: <strong>info@geofrontierprecision.co.ke</strong><br/>Executive Desk: <strong>md.ceo@geofrontierprecision.co.ke</strong><br/>Phone / WhatsApp: <strong>+254 715 789 681</strong> &bull; <strong>+254 712 943 636</strong><br/>Hours: Mon–Fri, 8:00 AM–5:30 PM EAT (Sat Lab Drop-off by appointment).",
+          {
+            links: [
+              { label: "Chat with our Front Office on WhatsApp (+254 715 789 681)", href: buildWhatsAppEscalationUrl(text), external: true, wa: true },
+              { label: "LinkedIn Page →", href: "https://www.linkedin.com/company/geofrontier-precision-africa/", external: true },
+              { label: "Contact Us Section →", href: "index.html#inquiry-hub" }
+            ],
+            chips: [
+              { label: "Submit Automated Proposal Here", action: "proposal", topic: text, green: true },
+              { label: "Browse All 7 Divisions", action: "all_divisions" }
+            ]
+          }
+        );
+        return;
+      }
+
+      // 5. Climate Risk / EIA / Water Specific Deep Answers
+      if (/climate\s*risk|adaptation/i.test(q)) {
+        chatState.activeDivision = DIVISIONS[6];
+        addMessage(
+          "bot",
+          "<strong>Climate Change Risk Assessments &amp; Adaptation Planning (Division 07)</strong><br/>Handled by our <strong>NEMA-Registered Lead Environmental &amp; Climate Risk Experts</strong>, we deliver drought, flood, and high-wind hazard reviews, climate downscaling, Climate Lens Assessments, infrastructure vulnerability mapping, and adaptation funding frameworks across Kenya and East Africa.<br/>Would you like me to generate an <strong>automated Climate Risk Assessment proposal request</strong> now?",
+          {
+            links: [{ label: "View Division 07 Page →", href: "climate-environmental.html" }],
+            chips: [
+              { label: "Request Climate Risk Proposal Now", action: "proposal", topic: "Climate Change Risk Assessment & Adaptation Proposal", green: true },
+              { label: "Connect with our Front Office on WhatsApp", query: "connect me to front office on whatsapp" }
+            ]
+          }
+        );
+        return;
+      }
+
+      if (/\b(water|nrw|dma|non-revenue)\b/i.test(q)) {
+        chatState.activeDivision = DIVISIONS[6];
+        addMessage(
+          "bot",
+          "<strong>Digital Water &amp; Water Utility Informatics (Division 07)</strong><br/>We deploy low-bandwidth serverless <strong>PostGIS + Mapbox Vector Tile (MVT) / MapLibre GL</strong> water utility platforms, RTK/QField field asset capture, DMA &amp; Non-Revenue Water (NRW) analytics, and EDAMS/LIMS billing linkage.<br/>Would you like a tailored utility informatics proposal or live demo?",
+          {
+            links: [{ label: "View Digital Water Pillar →", href: "climate-environmental.html#water-informatics" }],
+            chips: [
+              { label: "Request Water Utility GIS Proposal", action: "proposal", topic: "Digital Water Utility Informatics (PostGIS / NRW / DMA) Proposal", green: true },
+              { label: "Connect to Specialist", query: "talk to specialist" }
+            ]
+          }
+        );
+        return;
+      }
+
+      if (/\b(carbon|redd|ghg|esg|tcfd|net-zero)\b/i.test(q)) {
+        chatState.activeDivision = DIVISIONS[6];
+        addMessage(
+          "bot",
+          "<strong>GHG Emissions, REDD+, Carbon Markets &amp; Corporate ESG (Division 07)</strong><br/>We deliver Scope 1–3 GHG inventories, satellite + drone REDD+ MRV verification, advisory aligned with Kenya's <strong>Climate Change (Carbon Markets) Regulations (2024)</strong>, 2050 Net-Zero pathways, and TCFD / IFRS S2 reporting.",
+          {
+            links: [{ label: "View Carbon & ESG Pillar →", href: "climate-environmental.html" }],
+            chips: [
+              { label: "Request Carbon / ESG Proposal", action: "proposal", topic: "GHG Inventory, Carbon Markets or ESG Advisory Proposal", green: true },
+              { label: "Browse All 7 Divisions", action: "all_divisions" }
+            ]
+          }
+        );
+        return;
+      }
+
+      // 6. Division Detection (from any keywords)
+      if (detectedDiv && !isProposalIntent) {
+        selectDivision(detectedDiv);
+        return;
+      }
+
+      // 7. Generic Proposal Intent without division yet
+      if (isProposalIntent) {
+        addMessage(
+          "bot",
+          "I'd be glad to set up an <strong>automated proposal or proforma quote</strong> for you! First, which of our <strong>seven divisions</strong> does your project fall under?",
+          { chips: showDivisionChips() }
+        );
+        return;
+      }
+
+      // 8. Friendly Greetings
+      if (/^(hi|hello|hey|good\s*(morning|afternoon|evening)|habari|sasa|jambo)\b/i.test(q)) {
+        addMessage(
+          "bot",
+          "Hey! Doing great—thanks for reaching out to <strong>GeoFrontier Precision Africa</strong>. Which of our <strong>seven divisions</strong> can I guide you through today?",
+          { chips: showDivisionChips() }
+        );
+        return;
+      }
+
+      // 9. Helpful Fallback + Escalation to Front Office / Technical Team
+      addMessage(
+        "bot",
+        `Thanks for sharing that! To make sure I direct you to the exact right information or specialist desk at <strong>GeoFrontier Precision Africa</strong>, please pick the closest division below—or I can route your inquiry directly to <strong>our Front Office &amp; Nairobi Executive Desk</strong> right now:`,
+        {
+          links: [
+            { label: "Continue with our Front Office on WhatsApp", href: buildWhatsAppEscalationUrl(text), external: true, wa: true }
+          ],
+          chips: [
+            { label: "Submit Automated Request Here", action: "proposal", topic: text, green: true },
+            ...DIVISIONS.slice(0, 4).map((d) => ({ label: `${d.num} • ${d.shortName}`, divId: d.id })),
+            ...DIVISIONS.slice(4).map((d) => ({ label: `${d.num} • ${d.shortName}`, divId: d.id }))
+          ]
+        }
+      );
+    }
+
+    function openChat() {
+      panel.classList.add("open");
+      panel.setAttribute("aria-hidden", "false");
+      launcher.setAttribute("aria-expanded", "true");
+      if (!chatState.started) startConversation();
+      setTimeout(() => chatInput.focus(), 180);
+    }
+
+    function closeChat() {
+      panel.classList.remove("open");
+      panel.setAttribute("aria-hidden", "true");
+      launcher.setAttribute("aria-expanded", "false");
+    }
+
+    launcher.addEventListener("click", () => {
+      if (panel.classList.contains("open")) {
+        closeChat();
+      } else {
+        openChat();
+      }
+    });
+
+    closeBtn.addEventListener("click", closeChat);
+    resetBtn.addEventListener("click", startConversation);
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = chatInput.value;
+      chatInput.value = "";
+      processUserMessage(val, false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeChat();
+      }
+    });
+  }
+
+  initClientDeskChatbot();
+
+  /* ---------- Accessible Executive Profile Modal ---------- */
+  const closeAllModals = () => {
+    document.querySelectorAll(".exec-modal-backdrop").forEach((modal) => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modal.hidden = true;
+    });
+    document.body.style.overflow = "";
+  };
+
+  document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-open-modal");
+      const modal = targetId ? document.getElementById(targetId) : null;
+      if (!modal) return;
+      modal.hidden = false;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+    btn.addEventListener("click", closeAllModals);
+  });
+
+  document.querySelectorAll(".exec-modal-backdrop").forEach((backdropEl) => {
+    backdropEl.addEventListener("click", (e) => {
+      if (e.target === backdropEl) closeAllModals();
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      navItems.forEach((n) => n.classList.remove("open"));
+      closeQuoteDrawer();
+      closeMobileNav();
+      closeAllModals();
+    }
+  });
+})();

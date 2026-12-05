@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/images/geofrontier-logo-mark.png" />
+  <title>Climate Risk, Environmental Due Diligence &amp; Digital Water Informatics | GeoFrontier Precision Africa</title>
+  <meta name="description" content="Division 07 &amp; Enterprise Advisory by GeoFrontier Precision Africa (Nairobi, Kenya): Digital Water &amp; Water Utility Informatics (PostGIS &amp; Vector Tiles), Full-Cycle EIA/ESIA/EA &amp; NEMA Compliance, Climate Risk Assessment &amp; Adaptation, GHG Emissions, REDD+ &amp; Carbon Pricing, Corporate ESG Strategy, and Precision GIS, LiDAR &amp; Spatial Data Engineering." />
+  <link rel="canonical" href="https://geofrontierprecision.co.ke/climate-environmental.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205c" />
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand-lockup" aria-label="GeoFrontier Precision Africa Home">
+      <div class="brand-mark"><img src="assets/images/geofrontier-logo-mark.png" alt="GeoFrontier Precision Africa Logo" /></div>
+      <div class="brand-text">
+        <span class="brand-name">GeoFrontier <span>Precision Africa</span></span>
+        <span class="brand-tagline">Precision That Maps The Future</span>
+      </div>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main Navigation">
+      <div class="nav-item" data-dropdown>
+        <button type="button" class="nav-trigger" aria-expanded="false">About Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dropdown-panel">
+          <a class="dropdown-link green-hover" href="about.html#who-we-are"><strong>Who We Are &amp; Mission</strong><span>Eastern Africa's geospatial precision partner</span></a>
+          <a class="dropdown-link" href="about.html#management"><strong>Our Management &amp; Team of Experts</strong><span>Team of technical experts</span></a>
+          <a class="dropdown-link green-hover" href="about.html#track-record"><strong>Track Record</strong><span>County Gov. of Homa Bay Spatial Plan</span></a>
+          <a class="dropdown-link" href="about.html#careers"><strong>Careers &amp; Recruitment</strong><span>Drone pilots, GIS engineers &amp; calib techs</span></a>
+        </div>
+      </div>
+      <div class="nav-item" data-dropdown>
+        <button type="button" class="nav-trigger" aria-expanded="false">RTK &amp; Tools Shop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dropdown-panel">
+          <a class="dropdown-link" href="rtk-shop.html#rtk-receivers"><strong>RTK GNSS Receivers</strong><span>SOUTH, Trimble, Leica, CHCNAV</span></a>
+          <a class="dropdown-link" href="rtk-shop.html#total-stations"><strong>Total Stations</strong><span>Robotic &amp; Mechanical</span></a>
+          <a class="dropdown-link" href="rtk-shop.html#drone-hardware"><strong>Enterprise Drones</strong><span>Matrice 4E, M400/350, WingtraOne</span></a>
+          <a class="dropdown-link" href="rtk-shop.html#spares-accessories"><strong>OEM Spares</strong><span>Batteries &amp; survey gear</span></a>
+        </div>
+      </div>
+      <div class="nav-item" data-dropdown>
+        <button type="button" class="nav-trigger" aria-expanded="false">Calibration &amp; Repairs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dropdown-panel">
+          <a class="dropdown-link" href="calibration.html#rtk-calibration"><strong>RTK Calibration</strong><span>Baseline &amp; IMU verification</span></a>
+          <a class="dropdown-link" href="calibration.html#maintenance"><strong>Maintenance &amp; SLA</strong><span>Fleet care contracts</span></a>
+          <a class="dropdown-link" href="calibration.html#repairs"><strong>Hardware Repairs</strong><span>OEM repairs</span></a>
+        </div>
+      </div>
+      <div class="nav-item" data-dropdown>
+        <button type="button" class="nav-trigger" aria-expanded="false">Drone Hub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dropdown-panel">
+          <a class="dropdown-link" href="drone-hub.html#drone-fleet"><strong>Drone Fleet &amp; Specs</strong><span>Enterprise comparison</span></a>
+          <a class="dropdown-link" href="drone-hub.html#flight-training"><strong>Pilot Training</strong><span>5 Day &amp; 2 Week Cohorts</span></a>
+          <a class="dropdown-link" href="drone-hub.html#testing-qa"><strong>Drone Testing &amp; QA</strong><span>Airframe validation</span></a>
+        </div>
+      </div>
+      <div class="nav-item" data-dropdown>
+        <button type="button" class="nav-trigger" aria-expanded="false">GIS &amp; Remote Sensing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dropdown-panel">
+          <a class="dropdown-link green-hover" href="training.html#advanced-gis"><strong>Advanced GIS &amp; PostGIS</strong><span>Enterprise spatial workflows</span></a>
+          <a class="dropdown-link green-hover" href="training.html#remote-sensing"><strong>Remote Sensing &amp; Conservation</strong><span>GEE, Sentinel-2 &amp; SAR</span></a>
+          <a class="dropdown-link green-hover" href="training.html#delivery-modes"><strong>Delivery Modes</strong><span>Classroom, Online, Hybrid &amp; Onsite</span></a>
+        </div>
+      </div>
+      <div class="nav-item" data-dropdown>
+        <button type="button" class="nav-trigger active" aria-expanded="false">Gov &amp; NGOs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dropdown-panel">
+          <a class="dropdown-link green-hover" href="climate-environmental.html"><strong>Climate, EIA &amp; Water Informatics</strong><span>Division 07: NEMA, Carbon/ESG &amp; Utilities</span></a>
+          <a class="dropdown-link green-hover" href="institutional.html#parastatals"><strong>Parastatals &amp; Ministries</strong><span>Public sector geospatial programs</span></a>
+          <a class="dropdown-link green-hover" href="institutional.html#ngos"><strong>NGOs &amp; Conservation</strong><span>Donor-funded &amp; UN projects</span></a>
+          <a class="dropdown-link green-hover" href="institutional.html#proposal"><strong>Request Institutional Proposal</strong><span>RFP &amp; tender desk</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="quote-bag-btn" data-open-quote><span>Quote</span><span class="quote-count">0</span></button>
+      <a href="institutional.html#proposal" class="btn btn-green btn-sm">Request Proposal</a>
+      <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-group"><span class="mobile-nav-title">Pages</span><div class="mobile-nav-links"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="climate-environmental.html">Climate, EIA &amp; Water Informatics</a><a href="rtk-shop.html">RTK &amp; Tools Shop</a><a href="calibration.html">Calibration &amp; Repairs</a><a href="drone-hub.html">Drone Hub</a><a href="training.html">Advanced GIS Courses</a><a href="institutional.html">Gov &amp; NGOs</a></div></div>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero theme-green">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Climate Risk, Environmental Due Diligence &amp; Digital Water Informatics</span></div>
+    <span class="eyebrow eyebrow-dark">Division 07 &bull; Climate Advisory, Regulatory Compliance &amp; Utility Intelligence</span>
+    <h1>Climate Risk Assessment, Environmental Due Diligence &amp; Digital Water Informatics</h1>
+    <p>Combining ground-truthed RTK &amp; UAV field engineering, satellite Earth Observation, NEMA-aligned environmental compliance, carbon pricing &amp; ESG strategy, and low-bandwidth PostGIS/Vector Tile water utility platforms for East Africa.</p>
+    <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;">
+      <a href="#water-informatics" class="btn btn-primary btn-sm">Digital Water Informatics</a>
+      <a href="#environmental-due-diligence" class="btn btn-outline-light btn-sm">EIA / ESIA &amp; NEMA</a>
+      <a href="#climate-risk" class="btn btn-outline-light btn-sm">Climate Risk &amp; Adaptation</a>
+      <a href="#ghg-carbon-esg" class="btn btn-outline-light btn-sm">GHG, REDD+, Carbon &amp; ESG</a>
+      <a href="#gis-cartography" class="btn btn-outline-light btn-sm">GIS, LiDAR &amp; Data Systems</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01: Digital Water & Water Utility Informatics -->
+<section class="section section-white" id="water-informatics">
+  <div class="container">
+    <div class="split-panel" style="margin-bottom:36px;">
+      <div>
+        <span class="eyebrow eyebrow-sky">Pillar 01 &bull; Hydroinformatics &amp; Modern Asset Tracking</span>
+        <h2 class="section-title">Digital Water &amp; Water Utility Informatics for Low-Bandwidth Environments</h2>
+        <p style="color:var(--ink-secondary); margin-bottom:14px;">
+          County Water Service Providers (WSPs) and rural water schemes across Kenya and East Africa cannot afford bloated legacy servers or slow raster web maps that stall on mobile connections. GeoFrontier Precision Africa engineers <strong>lightweight, open-source PostGIS &amp; Mapbox Vector Tile (MVT) utility platforms</strong> that stream crisp network geometry as compact code &mdash; loading fast on field smartphones and office desktops even over low or unstable rural bandwidth.
+        </p>
+        <p style="color:var(--ink-secondary); margin-bottom:16px;">
+          By deploying static vector-tile portals onto modern serverless cloud hosting, utilities eliminate heavy local server room overhead while giving operations engineers, meter readers, and planners live network visibility and full styling control.
+        </p>
+        <div class="why-box" style="margin:0;">
+          <strong>End-to-End Advantage: Field RTK + PostGIS + Staff Ownership</strong>
+          Because we supply and calibrate RTK GNSS receivers and train utility engineers in-house, GeoFrontier delivers the entire chain: centimetre-accurate pipeline field capture, QField mobile workflows, PostGIS database design, billing-system integration, and long-term local team capacity.
+        </div>
+      </div>
+      <div class="split-media">
+        <img src="assets/images/rtk-equipment.jpg" alt="RTK GNSS precision receiver paired with rugged field GIS tablet for water utility asset mapping" />
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="step-card">
+        <span class="step-num">01 &bull; Asset Registry</span>
+        <h3>PostGIS Network &amp; Pipe Mapping</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">High-accuracy mapping of transmission mains, distribution pipes, valves, meters, boreholes, reservoirs, and sewer lines with offline QField mobile data sync.</p>
+      </div>
+      <div class="step-card green">
+        <span class="step-num">02 &bull; NRW Reduction</span>
+        <h3>DMAs &amp; Leak Intelligence</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">District Metered Area (DMA) delineation, Non-Revenue Water (NRW) hotspot analytics, burst tracking, and preventive maintenance scheduling.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03 &bull; Billing Sync</span>
+        <h3>Customer &amp; EDAMS / LIMS Linkage</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Connecting spatial service connections and parcel registries to utility billing databases to detect illegal or unbilled connections and lift revenue.</p>
+      </div>
+      <div class="step-card green">
+        <span class="step-num">04 &bull; Serverless MVT</span>
+        <h3>Low-Cost Vector Tile Portals</h3>
+        <p style="font-size:0.86rem; color:var(--ink-muted); margin:0;">Mapbox Vector Tiles (MVT) &amp; MapLibre GL deployed on resilient serverless cloud platforms &mdash; minimal O&amp;M cost, instant mobile browsing, zero server lock-in.</p>
+      </div>
+    </div>
+
+    <!-- Serverless PostGIS to MVT Visual Architecture Diagram -->
+    <div class="card" style="margin-top:26px; background:#071929; border-color:rgba(125,211,252,0.22); overflow:hidden;">
+      <div class="card-body" style="padding:20px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <span style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#7dd3fc;">Serverless Hydroinformatics Architecture &bull; Low-Bandwidth Ready</span>
+          <span style="font-size:0.74rem; color:#6ee7b7; font-weight:600;">Field RTK &rarr; PostGIS &rarr; Mapbox Vector Tiles (MVT) &rarr; Mobile &amp; Desktop</span>
+        </div>
+        <svg viewBox="0 0 920 158" width="100%" role="img" aria-label="GeoFrontier Serverless Water Utility Informatics Architecture: Field RTK and QField capture into PostGIS database, compiled to lightweight Mapbox Vector Tiles on serverless cloud, delivered to mobile field crews and utility dashboards" style="display:block; height:auto;">
+          <defs>
+            <linearGradient id="gfSky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0284c7" stop-opacity="0.28"/><stop offset="100%" stop-color="#0369a1" stop-opacity="0.12"/></linearGradient>
+            <linearGradient id="gfGrn" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/><stop offset="100%" stop-color="#0f766e" stop-opacity="0.12"/></linearGradient>
+            <marker id="gfArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc"/></marker>
+          </defs>
+          <rect x="6" y="16" width="194" height="126" rx="10" fill="url(#gfSky)" stroke="#38bdf8" stroke-width="1.4"/>
+          <text x="22" y="42" fill="#7dd3fc" font-size="11" font-weight="700" font-family="Inter, sans-serif">01 &bull; FIELD CAPTURE</text>
+          <text x="22" y="64" fill="#ffffff" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">RTK GNSS + QField</text>
+          <text x="22" y="86" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Mains, valves &amp; meters</text>
+          <text x="22" y="104" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Offline rural mobile sync</text>
+          <text x="22" y="122" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Centimetre accuracy</text>
+          <line x1="202" y1="79" x2="236" y2="79" stroke="#7dd3fc" stroke-width="2" marker-end="url(#gfArr)"/>
+
+          <rect x="244" y="16" width="194" height="126" rx="10" fill="url(#gfGrn)" stroke="#34d399" stroke-width="1.4"/>
+          <text x="260" y="42" fill="#6ee7b7" font-size="11" font-weight="700" font-family="Inter, sans-serif">02 &bull; SPATIAL CORE</text>
+          <text x="260" y="64" fill="#ffffff" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">PostGIS &amp; EDAMS</text>
+          <text x="260" y="86" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Open-source SQL schema</text>
+          <text x="260" y="104" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; DMA &amp; NRW leak analytics</text>
+          <text x="260" y="122" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Billing database linkage</text>
+          <line x1="440" y1="79" x2="474" y2="79" stroke="#7dd3fc" stroke-width="2" marker-end="url(#gfArr)"/>
+
+          <rect x="482" y="16" width="194" height="126" rx="10" fill="url(#gfSky)" stroke="#38bdf8" stroke-width="1.4"/>
+          <text x="498" y="42" fill="#7dd3fc" font-size="11" font-weight="700" font-family="Inter, sans-serif">03 &bull; VECTOR ENGINE</text>
+          <text x="498" y="64" fill="#ffffff" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Mapbox Vector Tiles</text>
+          <text x="498" y="86" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Compact code, not rasters</text>
+          <text x="498" y="104" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Serverless cloud hosting</text>
+          <text x="498" y="122" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Ultra-low O&amp;M overhead</text>
+          <line x1="678" y1="79" x2="712" y2="79" stroke="#7dd3fc" stroke-width="2" marker-end="url(#gfArr)"/>
+
+          <rect x="720" y="16" width="194" height="126" rx="10" fill="url(#gfGrn)" stroke="#34d399" stroke-width="1.4"/>
+          <text x="736" y="42" fill="#6ee7b7" font-size="11" font-weight="700" font-family="Inter, sans-serif">04 &bull; LIVE OPERATIONS</text>
+          <text x="736" y="64" fill="#ffffff" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Field &amp; HQ Portals</text>
+          <text x="736" y="86" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Fast on 3G/rural mobile</text>
+          <text x="736" y="104" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Instant leak dispatch</text>
+          <text x="736" y="122" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">&bull; Utility staff ownership</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02: Environmental Due Diligence & NEMA Compliance -->
+<section class="section section-sky" id="environmental-due-diligence">
+  <div class="container">
+    <div class="split-panel" style="margin-bottom:34px;">
+      <div>
+        <span class="eyebrow eyebrow-green">Pillar 02 &bull; Regulatory Compliance &amp; Advisory</span>
+        <h2 class="section-title">Environmental Due Diligence: Full-Cycle EIA, ESIA, EA &amp; NEMA Support</h2>
+        <p style="color:var(--ink-secondary); margin-bottom:14px;">
+          Led by Senior Environmental Scientist and NEMA-registered Lead EIA/Audit Expert <strong>Philip Juma Barasa (NEMA Reg. No. 1857, EIK &amp; IAIA)</strong> alongside accredited partner testing laboratories, GeoFrontier guides infrastructure developers, energy firms, industries, counties, and donor-financed projects through full-cycle statutory compliance across Kenya and East Africa.
+        </p>
+        <div class="why-box green" style="margin:0;">
+          <strong>In-House NEMA Lead Expert Oversight</strong>
+          Every Environmental Impact Assessment (EIA), ESIA, and annual Environmental Audit (EA) combines ground-truthed GIS/drone baselines with statutory EMCA compliance. <a href="about.html#management" style="color:var(--green-800, #065f46); font-weight:700; text-decoration:underline;">Meet Our Division Leadership &rarr;</a>
+        </div>
+      </div>
+      <div class="split-media">
+        <img src="assets/images/drone-multispectral.jpg" alt="Multispectral environmental monitoring drone conducting baseline vegetation, catchment and EIA/ESIA aerial assessment over Kenyan highlands" />
+      </div>
+    </div>
+
+    <!-- Full-Cycle EIA / ESIA / NEMA Workflow Visual -->
+    <div class="card" style="margin-bottom:26px; background:#ffffff; border-color:rgba(15,118,110,0.22);">
+      <div class="card-body" style="padding:18px 20px;">
+        <span style="display:block; font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#0f766e; margin-bottom:10px;">Full-Cycle EIA / ESIA / EA Regulatory Delivery Pipeline (EMCA 1999 &amp; 2024 Amendments)</span>
+        <svg viewBox="0 0 920 118" width="100%" role="img" aria-label="Five-stage Full-Cycle EIA, ESIA and NEMA compliance workflow: Project Screening, Spatial Baseline and Public Consultation, MCDA and Impact Modelling, NEMA Licensing and Accredited Lab Audits, Ongoing EMP Monitoring" style="display:block; height:auto;">
+          <defs>
+            <marker id="gfArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/></marker>
+          </defs>
+          <rect x="4" y="10" width="164" height="98" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+          <text x="16" y="33" fill="#047857" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">STAGE 01</text>
+          <text x="16" y="53" fill="#092034" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Screening &amp; ToR</text>
+          <text x="16" y="73" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">EMCA risk category,</text>
+          <text x="16" y="89" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">NEMA scoping &amp; brief</text>
+          <line x1="170" y1="59" x2="188" y2="59" stroke="#0f766e" stroke-width="1.8" marker-end="url(#gfArrG)"/>
+
+          <rect x="192" y="10" width="164" height="98" rx="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.3"/>
+          <text x="204" y="33" fill="#0369a1" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">STAGE 02</text>
+          <text x="204" y="53" fill="#092034" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Field &amp; GIS Baseline</text>
+          <text x="204" y="73" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">RTK/UAV site survey,</text>
+          <text x="204" y="89" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">stakeholder barazas</text>
+          <line x1="358" y1="59" x2="376" y2="59" stroke="#0f766e" stroke-width="1.8" marker-end="url(#gfArrG)"/>
+
+          <rect x="380" y="10" width="164" height="98" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.3"/>
+          <text x="392" y="33" fill="#047857" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">STAGE 03</text>
+          <text x="392" y="53" fill="#092034" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">MCDA &amp; Modelling</text>
+          <text x="392" y="73" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">Air, water, LULC &amp;</text>
+          <text x="392" y="89" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">social safeguard ESMP</text>
+          <line x1="546" y1="59" x2="564" y2="59" stroke="#0f766e" stroke-width="1.8" marker-end="url(#gfArrG)"/>
+
+          <rect x="568" y="10" width="164" height="98" rx="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.3"/>
+          <text x="580" y="33" fill="#0369a1" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">STAGE 04</text>
+          <text x="580" y="53" fill="#092034" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">NEMA &amp; Lab Pack</text>
+          <text x="580" y="73" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">Effluent, air, noise,</text>
+          <text x="580" y="89" fill="#334155" font-size="10.2" font-family="Inter, sans-serif">waste &amp; EIA licensing</text>
+          <line x1="734" y1="59" x2="752" y2="59" stroke="#0f766e" stroke-width="1.8" marker-end="url(#gfArrG)"/>
+
+          <rect x="756" y="10" width="160" height="98" rx="9" fill="#092034" stroke="#10b981" stroke-width="1.4"/>
+          <text x="768" y="33" fill="#6ee7b7" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">STAGE 05</text>
+          <text x="768" y="53" fill="#ffffff" font-size="12.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Annual EA &amp; ESG</text>
+          <text x="768" y="73" fill="#cbd5e1" font-size="10.2" font-family="Inter, sans-serif">Self-audits, EMP checks</text>
+          <text x="768" y="89" fill="#cbd5e1" font-size="10.2" font-family="Inter, sans-serif">&amp; lender reporting</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker green">Statutory Assessments</span>
+          <h3>1. Environmental Impact Assessment (EIA) &amp; Audits (EA)</h3>
+          <p>Project screening, baseline environmental studies, impact mitigation plans, and annual Environmental Audits fully compliant with Kenya&rsquo;s <strong>EMCA (1999)</strong>, the <strong>Environmental (Impact Assessment and Audit) Regulations (2003)</strong>, and <strong>The Environment Laws (Amendment) Bill, 2024</strong>.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker green">Social &amp; Carbon Projects</span>
+          <h3>2. Environmental &amp; Social Impact Assessment (ESIA)</h3>
+          <p>Comprehensive ESIAs integrating community consultation, livelihood and displacement assessments, and lender safeguard alignment (IFC/AfDB). For nature-based and carbon initiatives, assessments adhere strictly to Kenya&rsquo;s <strong>Climate Change (Carbon Markets) Regulations, 2024</strong>.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker">Decision &amp; Simulation</span>
+          <h3>3. Multi-Criteria Decision Analysis (MCDA) &amp; Modelling</h3>
+          <p>Structured spatial MCDA evaluating environmental, engineering, and stakeholder criteria alongside advanced computational modelling of land-use change, surface/groundwater quality, air dispersion, and climate scenarios.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="border-left:4px solid var(--green-600, #059669);">
+      <div class="card-body">
+        <span class="card-kicker green">One-Stop Statutory Documentation Coordination</span>
+        <h3 style="margin-bottom:8px;">Comprehensive NEMA Audit &amp; Environmental Quality Compliance Pack</h3>
+        <p style="margin-bottom:14px; color:var(--ink-secondary);">Working through NEMA-registered lead experts and accredited partner testing laboratories, we coordinate end-to-end acquisition of statutory monitoring reports and compliance certificates, plus <strong>Applied Geo-Analytics Consultancy</strong> for operational optimization:</p>
+        <div class="grid-2" style="gap:16px;">
+          <ul class="spec-list green" style="margin:0;">
+            <li><strong>Effluent Discharge Licenses (EDL)</strong> &amp; quarterly effluent monitoring reports</li>
+            <li><strong>Air Quality Monitoring Reports</strong> &amp; industrial stack emission datasets</li>
+            <li><strong>Waste Disposal Certificates</strong> (hazardous &amp; non-hazardous licensed handlers)</li>
+            <li><strong>Environmental Noise &amp; Vibration</strong> compliance monitoring reports</li>
+          </ul>
+          <ul class="spec-list green" style="margin:0;">
+            <li><strong>Surface Water &amp; Groundwater Quality</strong> laboratory analysis reports</li>
+            <li><strong>Air Pollution Control Equipment</strong> inspection &amp; maintenance logs</li>
+            <li><strong>Oil Spill Prevention &amp; Contingency Plans</strong> (OSCP) and safety records</li>
+            <li><strong>Environmental Liability Insurance / Restoration Bond</strong> documentation guidance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03: Climate Change Risk Assessments & Adaptation Planning -->
+<section class="section section-white" id="climate-risk">
+  <div class="container">
+    <div class="split-panel" style="margin-bottom:32px;">
+      <div>
+        <span class="eyebrow eyebrow-green">Pillar 03 &bull; Resilience &amp; Climate Adaptation</span>
+        <h2 class="section-title">Climate Change Risk Assessments &amp; Adaptation Planning</h2>
+        <p style="color:var(--ink-secondary); margin-bottom:14px;">
+          We unite GIS hazard mapping, satellite Earth Observation, civil/environmental engineering, and clear visual infographics to quantify physical and transition climate risks for county governments, agribusinesses, utilities, and infrastructure investors.
+        </p>
+        <p style="color:var(--ink-secondary); margin-bottom:0;">
+          Our adaptation frameworks connect <strong>climate resilience, water security, and clean energy transitions</strong> &mdash; paired with practical leadership workshops so technical teams and decision-makers turn climate diagnostics into bankable projects.
+        </p>
+      </div>
+      <div class="split-media">
+        <img src="assets/images/hero-geospatial.jpg" alt="Geospatial climate risk, watershed and highland terrain assessment in Kenya" />
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker green">Physical Risk Diagnostics</span>
+          <h3>Business &amp; Infrastructure Climate Risk Reviews</h3>
+          <ul class="spec-list green">
+            <li>Multi-hazard flood, drought, extreme wind &amp; landslide exposure mapping</li>
+            <li>Thermal stress, Heating &amp; Cooling Degree Day (HDD / CDD) trend analysis</li>
+            <li>Site-level Climate Lens Assessments for capital &amp; infrastructure projects</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker">Modelling &amp; Projections</span>
+          <h3>Climate Modelling &amp; Spatial Downscaling</h3>
+          <ul class="spec-list">
+            <li>High-resolution regional climate downscaling &amp; watershed hydrological modelling</li>
+            <li>Google Earth Engine multi-decadal drought (SPI/NDVI) &amp; flood baseline series</li>
+            <li>Actionable vulnerability indices for county CIDPs &amp; spatial plans</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker green">Strategy &amp; Finance</span>
+          <h3>Adaptation Plans, Funding &amp; Leadership Capacity</h3>
+          <ul class="spec-list green">
+            <li>Fit-for-purpose county, municipal &amp; corporate adaptation roadmaps</li>
+            <li>Climate adaptation funding &amp; grant readiness (GCF, AfDB, county climate funds)</li>
+            <li>Executive workshops &amp; leadership training in climate change adaptation</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04: GHG Emissions, REDD+, Carbon Pricing & Corporate ESG -->
+<section class="section section-green" id="ghg-carbon-esg">
+  <div class="container">
+    <div class="section-head-center">
+      <span class="eyebrow eyebrow-green">Pillar 04 &bull; Decarbonization, Carbon Markets &amp; ESG</span>
+      <h2 class="section-title">GHG Emissions Accounting, REDD+, Carbon Pricing &amp; Sustainability Strategy</h2>
+      <p class="section-desc">
+        Helping African enterprises, forestry conservancies, counties, and industrial operators measure emissions accurately, unlock verified carbon revenue, meet evolving carbon market regulations, and deliver lender-grade ESG disclosures.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card" style="border-top:3px solid var(--sky-600, #0284c7);">
+        <div class="card-body">
+          <span class="card-kicker">Carbon Accounting &amp; Markets</span>
+          <h3>GHG Emissions, REDD+ MRV &amp; Carbon Pricing</h3>
+          <p style="color:var(--ink-secondary);">Engineering-grade greenhouse gas quantification, satellite-backed Measurement, Reporting &amp; Verification (MRV), and regulatory navigation across Kenyan and international carbon pricing frameworks:</p>
+          <ul class="spec-list">
+            <li><strong>Scope 1, 2 &amp; 3 GHG Inventories:</strong> Corporate &amp; community emissions baselining, hotspot quantification, and verification readiness</li>
+            <li><strong>REDD+ &amp; Nature-Based Carbon MRV:</strong> Satellite Sentinel/SAR &amp; UAV LiDAR biomass mapping, deforestation baselines, and land-use carbon tracking</li>
+            <li><strong>Carbon Pricing &amp; Regulatory Strategy:</strong> Exposure modelling, compliance advisory under Kenya&rsquo;s <strong>Climate Change (Carbon Markets) Regulations, 2024</strong> and voluntary/compliance market standards</li>
+            <li><strong>Decarbonization &amp; 2050 Net-Zero Roadmaps:</strong> Low-carbon transition planning, mitigation target setting, and Climate Lens Assessments</li>
+            <li><strong>Climate Financial Disclosures:</strong> Structured reporting guidance aligned with <strong>TCFD</strong> and <strong>IFRS S2</strong> sustainability standards</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card" style="border-top:3px solid var(--green-600, #059669);">
+        <div class="card-body">
+          <span class="card-kicker green">Corporate Resilience &amp; Reporting</span>
+          <h3>Corporate Sustainability &amp; ESG Strategy</h3>
+          <p style="color:var(--ink-secondary);">Practical, ground-up sustainability roadmaps that turn environmental, social, and governance compliance into measurable operational resilience and access to green financing:</p>
+          <ul class="spec-list green">
+            <li><strong>Materiality &amp; Impact Assessments:</strong> Detecting core ESG risks, stakeholder engagement roadmaps, and priority sustainability indicators</li>
+            <li><strong>Supply Chain Risk Assessment:</strong> Spatial traceability, deforestation-free sourcing checks, and mitigation planning</li>
+            <li><strong>Integrated Reporting &amp; ESG Frameworks:</strong> GRI, ISSB/IFRS S1 &amp; S2, and DFI-aligned sustainability reporting structures</li>
+            <li><strong>ESG Data Management &amp; KPI Analytics:</strong> Automated dashboards, engineering calculations, baseline tracking, and industry benchmarking</li>
+            <li><strong>Strategic Governance &amp; Communication:</strong> Business-case framing for climate leadership and internal/external stakeholder reporting</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 05: End-to-End GIS, Precision Cartography, Modelling & Spatial Data Management -->
+<section class="section section-white" id="gis-cartography">
+  <div class="container">
+    <div class="section-head-center">
+      <span class="eyebrow eyebrow-sky">Divisions 05 &amp; 06 &bull; Geospatial Engineering &amp; Spatial Data</span>
+      <h2 class="section-title">End-to-End GIS, Precision Cartography, Modelling &amp; Data Management</h2>
+      <p class="section-desc">
+        From high-resolution satellite imagery and UAV LiDAR acquisition to bespoke spatial software, enterprise geodatabases, and geostatistical analytics across five core industries.
+      </p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker green">End-to-End GIS Services</span>
+          <h3>GIS Development, Imagery &amp; Software Consulting</h3>
+          <ul class="spec-list green">
+            <li><strong>Commercial Satellite &amp; Aerial Imagery:</strong> GIS-ready multispectral satellite scenes, UAV orthomosaics &amp; LiDAR data acquisition</li>
+            <li><strong>GIS Planning &amp; Enterprise Implementation:</strong> Needs assessment, system architecture, rollout &amp; quality assurance</li>
+            <li><strong>Web Mapping &amp; Bespoke App Development:</strong> Interactive cross-device portals, custom GIS plugins &amp; workflow integration</li>
+            <li><strong>Software &amp; Scripting Consulting:</strong> Expert engineering across <strong>ArcGIS Pro/Enterprise, QGIS, PostGIS, Python, and R</strong></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker">Precision Mapping &amp; Sensing</span>
+          <h3>Cartography, LiDAR, Thermal &amp; Engineering Modelling</h3>
+          <ul class="spec-list">
+            <li><strong>Airborne &amp; UAV LiDAR Surveys:</strong> Dense classified point clouds, bare-earth DTMs &amp; canopy height models</li>
+            <li><strong>Contours, Terrain &amp; Route Profiling:</strong> Highway, railway, pipeline &amp; transmission-line corridor profiles</li>
+            <li><strong>Mine Surveys &amp; Volumetrics:</strong> Pit topography, quarry bench audits &amp; stockpile cut/fill volume calculations</li>
+            <li><strong>Infrared Thermographic &amp; Geophysics Support:</strong> Thermal drone diagnostics (solar, powerlines, industry) &amp; geophysical survey integration</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-body">
+          <span class="card-kicker green">Data Infrastructure &amp; Analytics</span>
+          <h3>Spatial Data Management &amp; Geo-Analytics</h3>
+          <ul class="spec-list green">
+            <li><strong>Spatial Server &amp; Cloud Architecture:</strong> Database tuning, server-room/cloud configuration consulting, backup &amp; security design</li>
+            <li><strong>Earth Observation Operationalization:</strong> Automated Sentinel-1/2, Landsat &amp; NASA feeds wired into live operational dashboards</li>
+            <li><strong>Address Geocoding &amp; Reverse Geocoding:</strong> National/county parcel addressing &amp; customer coordinate verification</li>
+            <li><strong>Advanced Geostatistics:</strong> Spatial interpolation, hotspot detection &amp; end-to-end data collection-to-report pipelines</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Industry Applications Table -->
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">Industry Sector</th>
+            <th>Core GeoFrontier Geospatial &amp; Advisory Deliverables</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Water &amp; Sewerage Utilities</strong></td>
+            <td>PostGIS &amp; Vector Tile (MVT) network portals, pipeline RTK mapping, DMA delineation, NRW reduction analytics, billing linkage &amp; staff handover training.</td>
+          </tr>
+          <tr>
+            <td><strong>Urban Planning &amp; Counties</strong></td>
+            <td>Municipal spatial plans (LPLUPs), parcel digitization, zoning &amp; land-use modelling, development control portals, and public engagement web maps.</td>
+          </tr>
+          <tr>
+            <td><strong>Environment &amp; Conservation</strong></td>
+            <td>EIA/ESIA/NEMA audits, land-cover change &amp; REDD+ forest monitoring, habitat suitability modelling, watershed hydrology &amp; climate risk mapping.</td>
+          </tr>
+          <tr>
+            <td><strong>Agriculture &amp; Forestry</strong></td>
+            <td>Precision farm boundary mapping, multispectral NDVI/NDRE crop-health surveillance, forest inventory analytics, and irrigation/yield optimization.</td>
+          </tr>
+          <tr>
+            <td><strong>Transportation &amp; Logistics</strong></td>
+            <td>Corridor UAV/LiDAR route profiling, road-asset management GIS, traffic &amp; network routing optimization, and real-time web fleet/asset tracking.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Strip -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:0;">
+      <div>
+        <span class="eyebrow eyebrow-dark">Commission Division 07 or Request a Technical Proposal</span>
+        <h2 class="section-title">Ready to Scope Your Climate, EIA, Water Utility or Enterprise GIS Project?</h2>
+        <p class="section-desc">
+          Share your Terms of Reference (ToR), NEMA compliance timeline, utility network scale, or capacity-building goals. Our Nairobi technical team issues structured technical &amp; financial proposals within one business day.
+        </p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <a href="institutional.html#proposal" class="btn btn-green btn-lg">Request Technical Proposal &rarr;</a>
+        <a href="GeoFrontier-Precision-Africa-Catalog-2026.pdf" download class="btn btn-outline-light btn-lg">Download Full Catalog (PDF) &darr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding-bottom:16px; margin-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.12); font-size:0.84rem; color:#cbdce8;">
+      <span><strong style="color:#ffffff;">Contact Us:</strong> Nairobi, Kenya &bull; East Africa</span>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+        <a data-cfg="email" href="mailto:info@geofrontierprecision.co.ke" style="color:#7dd3fc; font-weight:600;">info@geofrontierprecision.co.ke</a>
+        <a href="mailto:md.ceo@geofrontierprecision.co.ke" style="color:#7dd3fc; font-weight:600;">md.ceo@geofrontierprecision.co.ke</a>
+        <a data-cfg="phone1" href="tel:+254715789681" style="color:#6ee7b7; font-weight:600;">+254 715 789 681</a>
+        <a data-cfg="phone2" href="tel:+254712943636" style="color:#6ee7b7; font-weight:600;">+254 712 943 636</a>
+        <a href="https://www.linkedin.com/company/geofrontier-precision-africa/" target="_blank" rel="noopener noreferrer" style="color:#ffffff; font-weight:700;">LinkedIn &rarr;</a>
+        <a href="index.html#inquiry-hub" style="color:#6ee7b7; font-weight:700;">Contact Form &rarr;</a>
+      </div>
+    </div>
+    <div class="footer-bottom" style="padding-top:0;">
+      <span>&copy; 2026 GeoFrontier Precision Africa | RTK Calib, Drone Hub &amp; GIS Solutions (Nairobi, Kenya)</span>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="climate-environmental.html">Climate, EIA &amp; Utilities</a><a href="rtk-shop.html">RTK Shop</a><a href="calibration.html">Calibration</a><a href="drone-hub.html">Drone Hub</a><a href="training.html">GIS Courses</a><a href="institutional.html">Gov &amp; NGOs</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Shared Quote Basket Slide-Over Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="quote-drawer" id="quoteDrawer" aria-label="Equipment Quote Basket">
+  <div class="drawer-header"><h3>Your Quote Basket</h3><button type="button" class="drawer-close" id="closeQuoteDrawer" aria-label="Close quote basket">&times;</button></div>
+  <div class="drawer-body">
+    <p id="quoteBasketEmpty" style="font-size:0.88rem; color:var(--ink-muted); margin-top:0;">Browse <a href="rtk-shop.html" style="color:var(--sky-700); font-weight:600;">RTK &amp; Tools Shop</a> to add equipment items.</p>
+    <div id="quoteBasketList"></div>
+    <hr style="border:none; border-top:1px solid var(--border-subtle); margin:18px 0;" />
+    <form name="quote-basket-rfq" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field" data-netlify-ajax data-clear-basket="true">
+      <input type="hidden" name="form-name" value="quote-basket-rfq" />
+      <input type="hidden" name="selected_items" id="quoteBasketItemsField" value="" />
+      <p class="sr-honeypot"><label>Leave blank: <input name="bot-field" /></label></p>
+      <div class="form-group" style="margin-bottom:12px;"><label>Full Name *</label><input name="name" type="text" required /></div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Organization *</label><input name="organization" type="text" required /></div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Email *</label><input name="email" type="email" required /></div>
+      <div class="form-group" style="margin-bottom:12px;"><label>Phone *</label><input name="phone" type="tel" required /></div>
+      <button type="submit" class="btn btn-green" style="width:100%;">Request Proforma Quote</button>
+      <div class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</aside>
+
+<!-- Floating WhatsApp Quick Desk -->
+<a class="whatsapp-fab" data-cfg="whatsapp" href="https://wa.me/254715789681" target="_blank" rel="noopener noreferrer" aria-label="Chat with our client desk on WhatsApp">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span>Client Desk</span>
+</a>
+
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js?v=20261205c"></script>
+</body>
+</html>
