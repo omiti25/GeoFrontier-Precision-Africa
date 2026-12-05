@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261205c" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -342,10 +342,39 @@
   </div>
 </div>
 
-<!-- Hero Section -->
-<section class="hero" style="padding: 54px 0 74px;">
-  <div class="container hero-grid">
+<!-- Dynamic Full-Bleed 7-Division Hero Stage -->
+<section class="hero hero-dynamic" id="heroShowcase" aria-label="GeoFrontier Precision Africa Seven Divisions Showcase">
+  <div class="hero-bg-stage" aria-hidden="true">
+    <div class="hero-bg-slide active" data-slide-idx="0">
+      <img src="assets/images/real/equip-5.jpg" alt="SOUTH RTK GNSS Base and Rover Complete Kit in Nairobi" />
+    </div>
+    <div class="hero-bg-slide" data-slide-idx="1">
+      <img src="assets/images/calibration-lab-real.jpg" alt="Instrumentation engineer calibrating RTK GNSS and Total Station inside GeoFrontier Nairobi lab" />
+    </div>
+    <div class="hero-bg-slide" data-slide-idx="2">
+      <img src="assets/images/drone-hub.jpg" alt="Enterprise RTK mapping drone taking off during commercial UAV pilot operations in Kenya" />
+    </div>
+    <div class="hero-bg-slide" data-slide-idx="3">
+      <img src="assets/images/gis-training.jpg" alt="Geospatial professionals attending Advanced GIS and Remote Sensing lab cohort" />
+    </div>
+    <div class="hero-bg-slide" data-slide-idx="4">
+      <img src="assets/images/digital-water-utility.jpg" alt="Water utility engineers inspecting serverless PostGIS and Mapbox Vector Tile pipe network GIS" />
+    </div>
+    <div class="hero-bg-slide" data-slide-idx="5">
+      <img src="assets/images/robotic-corridor-field.jpg" alt="Kenyan survey crew executing robotic total station, RTK and UAV road corridor mapping" />
+    </div>
+    <div class="hero-bg-slide" data-slide-idx="6">
+      <img src="assets/images/eia-nema-field.jpg" alt="Environmental specialists conducting NEMA EIA, ESIA and climate risk due diligence fieldwork" />
+    </div>
+  </div>
+  <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+  <div class="container hero-dynamic-inner">
     <div>
+      <div class="hero-live-pill">
+        <span class="hero-live-dot" aria-hidden="true"></span>
+        <span>Live Showcase &bull; 7 Integrated Geospatial Divisions &bull; Nairobi HQ</span>
+      </div>
       <h1 style="margin-top: 0;">
         GeoFrontier <span class="accent-sky">Precision Africa</span><br />
         <span class="accent-green">RTK Calib, Drone Hub</span> &amp; GIS Solutions
@@ -355,63 +384,103 @@
         <span>&bull;</span>
         <a href="drone-hub.html" style="color:#7dd3fc; border-bottom:1px dashed rgba(125,211,252,0.55); padding-bottom:2px;">Enterprise UAV Hub &rarr;</a>
         <span>&bull;</span>
-        <a href="training.html" style="color:#a7f3d0; border-bottom:1px dashed rgba(167,243,208,0.55); padding-bottom:2px;">Advanced GIS Academy &rarr;</a>
+        <a href="climate-environmental.html" style="color:#a7f3d0; border-bottom:1px dashed rgba(167,243,208,0.55); padding-bottom:2px;">EIA, Climate &amp; Water GIS &rarr;</a>
       </div>
       <p class="hero-lead">
-        <strong>GeoFrontier Precision Africa</strong> (Nairobi, Kenya) supplies bench checked GNSS/RTK receivers, total stations, and commercial mapping drones backed by local diagnostics, calibration servicing, highway and forest UAV mapping, LIMS/EDAMS GIS engineering, and practical 5 day and 2 week training across Kenya and East Africa.
+        <strong>GeoFrontier Precision Africa</strong> (Nairobi, Kenya) directly imports, supplies, calibrates, and repairs GNSS/RTK receivers, total stations, and commercial mapping drones—backed by highway &amp; forest UAV mapping, LIMS/EDAMS &amp; Digital Water GIS, NEMA EIA/Climate advisory, and 11 Advanced GIS Academy tracks across East &amp; Southern Africa.
       </p>
       <div class="hero-cta-row">
-        <a href="rtk-shop.html" class="btn btn-primary btn-lg">Explore RTK &amp; Drone Catalog</a>
-        <a href="calibration.html#book-calibration" class="btn btn-green btn-lg">Book RTK Calibration</a>
-        <a href="institutional.html#proposal" class="btn btn-outline-light btn-lg">Gov &amp; NGO Proposals</a>
+        <a href="#live-catalog-slider" class="btn btn-primary btn-lg">Explore Live 2026 Prices</a>
+        <a href="calibration.html#book-calibration" class="btn btn-green btn-lg">Book Calibration Lab</a>
+        <a href="GeoFrontier-Precision-Africa-Catalog-2026.pdf" download class="btn btn-outline-light btn-lg">2026 Catalog (PDF) &darr;</a>
       </div>
       <div class="hero-trust-strip">
         <div class="trust-metric">
-          <strong>Kenya &amp; Africa</strong>
-          <span>Operational Regional Coverage</span>
+          <strong>250+ Projects</strong>
+          <span>47 Counties + East &amp; Southern Africa</span>
         </div>
         <div class="trust-metric">
-          <strong>&plusmn;8 mm + 1 ppm</strong>
-          <span>Verified RTK Baseline Calibration</span>
+          <strong>24–48 Hr Lab</strong>
+          <span>RTK Calibration, Collimation &amp; Repairs</span>
         </div>
         <div class="trust-metric">
-          <strong>5 Day &amp; 2 Week</strong>
-          <span>Advanced GIS &amp; Drone Cohorts</span>
+          <strong>7 Divisions</strong>
+          <span>Hardware, UAV, GIS, Academy &amp; NEMA</span>
         </div>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-bento" aria-label="GeoFrontier Precision Africa integrated capabilities showcase">
-        <a href="institutional.html" class="hero-bento-tile featured">
-          <img src="assets/images/hero-integrated-centre.jpg" alt="GeoFrontier Precision Africa integrated geospatial command centre with calibration bench, RTK GNSS rover, total station, mapping UAV, and GIS workstation" />
-          <span class="hero-bento-label"><span>Integrated Geospatial &amp; Spatial Systems Hub</span><span class="hero-bento-dot"></span></span>
-        </a>
-        <a href="calibration.html" class="hero-bento-tile">
-          <img src="assets/images/calibration-lab.jpg" alt="Precision optical and RTK GNSS calibration laboratory in Nairobi" />
-          <span class="hero-bento-label"><span>Calibration &amp; Repairs Lab</span><span class="hero-bento-dot"></span></span>
-        </a>
-        <a href="drone-hub.html" class="hero-bento-tile">
-          <img src="assets/images/drone-hub.jpg" alt="Commercial mapping UAV drone flying over Kenyan infrastructure and forest corridor" />
-          <span class="hero-bento-label"><span>Enterprise Drone &amp; UAV Hub</span><span class="hero-bento-dot"></span></span>
-        </a>
-        <a href="training.html" class="hero-bento-tile">
-          <img src="assets/images/gis-training.jpg" alt="Professionals attending Advanced GIS and Remote Sensing practical lab training in Nairobi" />
-          <span class="hero-bento-label"><span>Advanced GIS &amp; RS Academy</span><span class="hero-bento-dot"></span></span>
-        </a>
-        <a href="rtk-shop.html" class="hero-bento-tile">
-          <img src="assets/images/real/equip-4.jpg" alt="Calibrated RTK GNSS base and rover hardware stock ready in Nairobi" />
-          <span class="hero-bento-label"><span>RTK &amp; Field Implementation</span><span class="hero-bento-dot"></span></span>
-        </a>
+    <!-- Live Active Division Spotlight Card -->
+    <aside class="hero-stage-card" id="heroStageCard" aria-live="polite">
+      <div class="hero-stage-top">
+        <span class="hero-stage-tag" id="heroStageKicker">Division 01 &bull; Survey Technologies</span>
+        <div class="hero-stage-controls">
+          <button type="button" class="hero-ctrl-btn" id="heroPrevBtn" aria-label="Previous division slide">&lsaquo;</button>
+          <button type="button" class="hero-ctrl-btn" id="heroPauseBtn" aria-label="Pause or play slideshow" aria-pressed="false">&#10074;&#10074;</button>
+          <button type="button" class="hero-ctrl-btn" id="heroNextBtn" aria-label="Next division slide">&rsaquo;</button>
+        </div>
       </div>
+      <div class="hero-stage-thumb">
+        <img id="heroStageImg" src="assets/images/real/equip-5.jpg" alt="SOUTH RTK GNSS Base and Rover Kits" />
+        <span class="hero-stage-thumb-badge" id="heroStageBadge">In Stock &bull; Bench-Checked in Nairobi</span>
+      </div>
+      <h2 id="heroStageTitle">RTK GNSS Boxes, Total Stations &amp; OEM Spares</h2>
+      <p id="heroStageDesc">Direct import of SOUTH Galaxy G7, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T, Total Stations, tripods, carbon poles, prisms &amp; genuine OEM batteries.</p>
+      <div class="hero-stage-meta">
+        <span class="hero-stage-rate" id="heroStageRate">Complete RTK Box from KES 698,000</span>
+        <div class="hero-stage-actions">
+          <a href="rtk-shop.html" class="btn btn-primary btn-sm" id="heroStageLink">Explore Division &rarr;</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Interactive 7-Division Selector Rail -->
+  <div class="container hero-div-rail-wrap">
+    <div class="hero-div-rail" id="heroDivRail" role="tablist" aria-label="Switch active division showcase">
+      <button type="button" class="hero-div-tab active" data-goto-slide="0" role="tab" aria-selected="true">
+        <span class="hero-div-tab-num">DIV 01</span>
+        <span class="hero-div-tab-name">RTK &amp; Equipment Sales</span>
+        <span class="hero-div-progress"></span>
+      </button>
+      <button type="button" class="hero-div-tab" data-goto-slide="1" role="tab" aria-selected="false">
+        <span class="hero-div-tab-num">DIV 02</span>
+        <span class="hero-div-tab-name">Calibration &amp; Repairs Lab</span>
+        <span class="hero-div-progress"></span>
+      </button>
+      <button type="button" class="hero-div-tab" data-goto-slide="2" role="tab" aria-selected="false">
+        <span class="hero-div-tab-num">DIV 03</span>
+        <span class="hero-div-tab-name">Drone Hub &amp; KCAA Pilots</span>
+        <span class="hero-div-progress"></span>
+      </button>
+      <button type="button" class="hero-div-tab" data-goto-slide="3" role="tab" aria-selected="false">
+        <span class="hero-div-tab-num">DIV 04</span>
+        <span class="hero-div-tab-name">Advanced GIS Academy</span>
+        <span class="hero-div-progress"></span>
+      </button>
+      <button type="button" class="hero-div-tab" data-goto-slide="4" role="tab" aria-selected="false">
+        <span class="hero-div-tab-num">DIV 05</span>
+        <span class="hero-div-tab-name">Enterprise &amp; Water GIS</span>
+        <span class="hero-div-progress"></span>
+      </button>
+      <button type="button" class="hero-div-tab" data-goto-slide="5" role="tab" aria-selected="false">
+        <span class="hero-div-tab-num">DIV 06</span>
+        <span class="hero-div-tab-name">UAV Corridor &amp; LiDAR</span>
+        <span class="hero-div-progress"></span>
+      </button>
+      <button type="button" class="hero-div-tab" data-goto-slide="6" role="tab" aria-selected="false">
+        <span class="hero-div-tab-num">DIV 07</span>
+        <span class="hero-div-tab-name">EIA, NEMA &amp; Climate Risk</span>
+        <span class="hero-div-progress"></span>
+      </button>
     </div>
   </div>
 </section>
 
 <!-- Supported Industry Brands Strip -->
-<section class="section section-white" style="padding: 34px 0; border-bottom: 1px solid var(--border-subtle);">
+<section class="section section-white" style="padding: 28px 0; border-bottom: 1px solid var(--border-subtle);">
   <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
-    <span style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-muted);">Hardware Supplied, Calibrated &amp; Repaired:</span>
+    <span style="font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink-muted);">Hardware Imported, Supplied, Calibrated &amp; Repaired:</span>
     <div class="brand-strip">
       <a class="brand-chip" href="rtk-shop.html?brand=south#rtk-receivers">SOUTH Surveying</a>
       <a class="brand-chip" href="rtk-shop.html?brand=trimble#rtk-receivers">Trimble Geospatial</a>
@@ -425,12 +494,264 @@
   </div>
 </section>
 
-<!-- Operational Impact & Regional Delivery Analytics -->
-<section class="section section-sky" id="impact-analytics" style="padding: 54px 0;">
+<!-- Live Sliding 2026 Price Catalog & 7-Divisions Showcase -->
+<section class="catalog-slider-section" id="live-catalog-slider" aria-label="Sliding 2026 Equipment Prices and Seven Divisions Rate Guide">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:20px;">
+      <div>
+        <span class="eyebrow eyebrow-green">Live 2026 Catalog &amp; 7-Division Price Reel</span>
+        <h2 class="section-title" style="margin-bottom:6px;">Competitive Kenyan KES Prices Across Equipment, Spares, Calibration &amp; Services</h2>
+        <p class="section-desc">Hover to pause, filter by category, add any item straight into your Quote Basket, or download the full 6-page 2026 Price Catalog PDF.</p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="GeoFrontier-Precision-Africa-Catalog-2026.pdf" download class="btn btn-green">Download 6-Page 2026 Catalog (PDF) &darr;</a>
+        <button type="button" class="btn btn-outline" data-open-quote>Open Quote Basket &rarr;</button>
+      </div>
+    </div>
+
+    <div class="catalog-slider-toolbar">
+      <div class="catalog-filter-pills" id="catalogSliderFilters" role="group" aria-label="Filter sliding catalog prices">
+        <button type="button" class="cat-slide-pill active" data-cat-filter="all">All 7 Divisions &amp; Stock</button>
+        <button type="button" class="cat-slide-pill" data-cat-filter="rtk">RTK Kits, Rovers &amp; Controllers</button>
+        <button type="button" class="cat-slide-pill" data-cat-filter="optical-drone">Total Stations &amp; Drones</button>
+        <button type="button" class="cat-slide-pill" data-cat-filter="spares">Tripods, Poles, Prisms &amp; Batteries</button>
+        <button type="button" class="cat-slide-pill" data-cat-filter="services">Calibration Lab, Academy &amp; EIA</button>
+      </div>
+      <div class="catalog-slider-nav">
+        <button type="button" class="slider-nav-btn" id="catPrevBtn" aria-label="Slide catalog left">&lsaquo;</button>
+        <button type="button" class="slider-nav-btn" id="catPauseBtn" aria-label="Pause or play catalog reel" aria-pressed="false">&#10074;&#10074;</button>
+        <button type="button" class="slider-nav-btn" id="catNextBtn" aria-label="Slide catalog right">&rsaquo;</button>
+      </div>
+    </div>
+
+    <div class="catalog-viewport" id="catalogViewport">
+      <div class="catalog-track" id="catalogTrack">
+        <article class="catalog-slide-card" data-slide-cat="rtk">
+          <div class="catalog-slide-media">
+            <img src="assets/images/real/equip-5.jpg" alt="SOUTH Galaxy G7 IMU Complete RTK Box" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; Complete RTK Box</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>SOUTH Galaxy G7 IMU Complete Box</h3>
+            <p>1408-ch 60&deg; IMU Base + Rover, Android graphical controller (SurvX), carbon pole, tripod, tribrach &amp; hard cases.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Complete Box Kit</small>
+                <strong>KES 948,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="SOUTH Galaxy G7 IMU Complete RTK Box" data-quote-category="Div 01 Complete RTK Box" data-quote-price="KES 948,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="rtk">
+          <div class="catalog-slide-media">
+            <img src="assets/images/real/equip-2.jpg" alt="SOUTH Galaxy G1 Plus Entry Complete RTK Box" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; Entry RTK Box</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>SOUTH Galaxy G1 Plus Complete RTK Kit</h3>
+            <p>Dual-frequency Base + Rover receivers, Android SurvX controller, UHF radio, pole, tripod, tribrach &amp; Nairobi check.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Complete Box Kit</small>
+                <strong>KES 698,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="SOUTH Galaxy G1 Plus Complete RTK Box" data-quote-category="Div 01 Complete RTK Box" data-quote-price="KES 698,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="rtk">
+          <div class="catalog-slide-media">
+            <img src="assets/images/real/equip-4.jpg" alt="Standalone RTK Rover Kit CORS Ready" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; Standalone Rover</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>Standalone RTK Rover Kit (Kenya CORS)</h3>
+            <p>1x 1408-ch IMU Tilt Rover head, Android graphical controller + SurvX, 2.2m carbon pole &amp; bracket. Ready for NTRIP.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Rover + Controller</small>
+                <strong>KES 363,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="Standalone RTK Rover Kit (SOUTH Galaxy G7 + Controller)" data-quote-category="Div 01 Standalone Rover" data-quote-price="KES 363,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="rtk">
+          <div class="catalog-slide-media">
+            <img src="assets/images/real/equip-3.jpg" alt="Rugged Android Graphical Field Controller" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; Field Controller</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>Android Graphical Survey Controller</h3>
+            <p>IP67 sunlight-readable touchscreen + full keypad (SOUTH H6 / CHCNAV HCE600 / iHand55) with SurvX/LandStar CAD.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>With Survey Software</small>
+                <strong>KES 83,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="Rugged Android Graphical Survey Controller" data-quote-category="Div 01 Field Controller" data-quote-price="KES 83,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="optical-drone">
+          <div class="catalog-slide-media">
+            <img src="assets/images/total-station-mechanical.jpg" alt="SOUTH NTS-362R6L Reflectorless Total Station Kit" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; Total Station</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>SOUTH NTS-362R6L / N6+ Total Station</h3>
+            <p>2&quot; angular accuracy, 600–1000m reflectorless EDM, dual batteries, heavy-duty tripod, single prism &amp; collimation check.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Complete Field Kit</small>
+                <strong>KES 448,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="SOUTH NTS-362R6L / N6+ Total Station Complete Kit" data-quote-category="Div 01 Total Station" data-quote-price="KES 448,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="optical-drone">
+          <div class="catalog-slide-media">
+            <img src="assets/images/drone-hub.jpg" alt="DJI Matrice 4E Enterprise RTK Mapping Drone" loading="lazy" />
+            <span class="catalog-div-chip green">Div 03 &bull; Enterprise UAV</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>DJI Matrice 4E Enterprise RTK Drone</h3>
+            <p>20MP 4/3 CMOS mechanical shutter, integrated RTK, smart oblique capture, RC Plus, 3x batteries &amp; Nairobi airframe QA.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>RTK Survey Combo</small>
+                <strong>KES 678,000</strong>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" data-add-quote="DJI Matrice 4E Enterprise RTK Mapping Combo" data-quote-category="Div 03 Enterprise UAV" data-quote-price="KES 678,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="spares">
+          <div class="catalog-slide-media">
+            <img src="assets/images/real/equip-1.jpg" alt="Carbon Fiber RTK Pole, Heavy-Duty Tripod and Prism" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; Poles &amp; Tripods</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>Carbon Pole, Heavy Tripod &amp; Single Prism</h3>
+            <p>2.2m Carbon Pole (KES 12,000), Wooden/Fiberglass Tripod (KES 18,000), Aluminum Tripod (KES 10,500) &amp; Prism (KES 14,000).</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Below Street Rates</small>
+                <strong>From KES 8,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="Survey Stands, Carbon Pole & Prism Accessories Bundle" data-quote-category="Div 01 Spares & Stands" data-quote-price="KES 8,000 - 18,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="spares">
+          <div class="catalog-slide-media">
+            <img src="assets/images/real/equip-7.jpg" alt="Genuine OEM RTK and Total Station Batteries and Tribrachs" loading="lazy" />
+            <span class="catalog-div-chip">Div 01 &bull; OEM Spares</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>OEM RTK Batteries, Tribrachs &amp; Chargers</h3>
+            <p>Tested OEM batteries for Trimble, SOUTH, CHCNAV &amp; Leica (KES 10,500), dual chargers (KES 9,500) &amp; optical tribrach sets (KES 16,000).</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Same-Day Dispatch</small>
+                <strong>From KES 5,500</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="Genuine OEM RTK/Total Station Batteries & Tribrach Spares" data-quote-category="Div 01 OEM Spares" data-quote-price="From KES 5,500">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="services">
+          <div class="catalog-slide-media">
+            <img src="assets/images/calibration-lab-real.jpg" alt="Nairobi RTK GNSS Calibration and Total Station Collimation Lab" loading="lazy" />
+            <span class="catalog-div-chip green">Div 02 &bull; Nairobi Lab</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>RTK Calibration &amp; Total Station Collimation</h3>
+            <p>24–48 hr Nairobi baseline check, IMU tilt alignment &amp; traceable certificate: RTK KES 14,000 (Pair 25,000), Total Station KES 18,000.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Traceable Certificate</small>
+                <strong>KES 14,000 / Unit</strong>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" data-add-quote="Nairobi Lab RTK GNSS Calibration & Traceable Certificate" data-quote-category="Div 02 Calibration Lab" data-quote-price="KES 14,000 / Unit">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="services">
+          <div class="catalog-slide-media">
+            <img src="assets/images/gis-training.jpg" alt="Advanced GIS and Remote Sensing Academy 11 Practical Tracks" loading="lazy" />
+            <span class="catalog-div-chip green">Div 04 &bull; GIS Academy</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>Advanced GIS &amp; UAV Training (11 Tracks)</h3>
+            <p>5-day &amp; 2-week practical cohorts in QGIS, ArcGIS Pro, PostGIS/Python, Google Earth Engine, UAV Photogrammetry &amp; EIA GIS.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>5-Day Intensive</small>
+                <strong>KES 25K – 45K</strong>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" data-add-quote="Advanced GIS & Remote Sensing Academy Cohort (11 Tracks)" data-quote-category="Div 04 GIS Academy" data-quote-price="KES 25,000 - 45,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="services">
+          <div class="catalog-slide-media">
+            <img src="assets/images/robotic-corridor-field.jpg" alt="UAV Corridor Mapping, Road Surveys and Enterprise GIS" loading="lazy" />
+            <span class="catalog-div-chip">Div 05 &amp; 06 &bull; Surveys &amp; GIS</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>UAV Corridor Mapping, LiDAR &amp; Spatial Plans</h3>
+            <p>Centimeter-grade road, highway, farm (100+ acres) &amp; forest UAV surveys, county spatial plans, PostGIS &amp; LIMS/EDAMS systems.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>UAV Survey Missions</small>
+                <strong>From KES 150,000</strong>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-quote="UAV Corridor Mapping, LiDAR or Enterprise GIS Proposal" data-quote-category="Div 05/06 Geospatial Delivery" data-quote-price="From KES 150,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="services">
+          <div class="catalog-slide-media">
+            <img src="assets/images/eia-nema-field.jpg" alt="Division 07 NEMA EIA/ESIA, Climate Risk and Digital Water Informatics" loading="lazy" />
+            <span class="catalog-div-chip green">Div 07 &bull; EIA, Climate &amp; Water</span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>NEMA EIA/ESIA, Climate Risk &amp; Water GIS</h3>
+            <p>NEMA-registered Lead Experts for Project Briefs, Full ESIAs, Climate Adaptation, Carbon/ESG &amp; serverless PostGIS Water Utility GIS.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Briefs to Full ESIA</small>
+                <strong>KES 120K – 2.5M+</strong>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" data-add-quote="Division 07 NEMA EIA/ESIA, Climate Risk or Water Utility GIS" data-quote-category="Div 07 Environmental & Water" data-quote-price="KES 120,000 - 2.5M+">+ Quote</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Operational Impact, Animated Analytics & Interactive Regional Operations Map -->
+<section class="section section-sky" id="impact-analytics" style="padding: 58px 0;">
   <div class="container">
     <div class="section-head" style="margin-bottom:28px;">
       <div>
-        <span class="eyebrow eyebrow-green">Verified Regional Delivery &amp; Operational Scale</span>
+        <span class="eyebrow eyebrow-green">Verified Regional Delivery &amp; Dynamic Coverage Map</span>
         <h2 class="section-title" style="margin-bottom:6px;">Proven Geospatial Performance Across East &amp; Southern Africa</h2>
         <p class="section-desc">Measurable field execution spanning all 47 Kenyan counties and cross-border assignments in Uganda, Tanzania, Rwanda, and Zimbabwe.</p>
       </div>
@@ -438,29 +759,29 @@
     </div>
 
     <div class="impact-kpi-grid">
-      <div class="impact-kpi-card">
-        <span class="impact-kpi-value">250+</span>
+      <div class="impact-kpi-card gf-reveal">
+        <span class="impact-kpi-value" data-count-target="250" data-count-suffix="+">250+</span>
         <strong>Projects Delivered</strong>
         <small>RTK supply, calibration, UAV surveys, GIS platforms &amp; EIA studies</small>
       </div>
-      <div class="impact-kpi-card green">
-        <span class="impact-kpi-value">8+ Years</span>
+      <div class="impact-kpi-card green gf-reveal">
+        <span class="impact-kpi-value" data-count-target="8" data-count-suffix="+ Years">8+ Years</span>
         <strong>Field &amp; Lab Experience</strong>
         <small>Geodetic surveying, remote sensing &amp; spatial systems engineering</small>
       </div>
-      <div class="impact-kpi-card">
-        <span class="impact-kpi-value">47 Counties</span>
+      <div class="impact-kpi-card gf-reveal">
+        <span class="impact-kpi-value" data-count-target="47" data-count-suffix=" Counties">47 Counties</span>
         <strong>+ Regional Reach</strong>
         <small>Kenya nationwide plus Uganda, Tanzania, Rwanda &amp; Zimbabwe</small>
       </div>
-      <div class="impact-kpi-card green">
-        <span class="impact-kpi-value">98%</span>
+      <div class="impact-kpi-card green gf-reveal">
+        <span class="impact-kpi-value" data-count-target="98" data-count-suffix="%">98%</span>
         <strong>Client Satisfaction</strong>
         <small>Repeat trust from counties, agribusiness, contractors &amp; NGOs</small>
       </div>
     </div>
 
-    <div class="analytics-summary-card">
+    <div class="analytics-summary-card gf-reveal">
       <div class="analytics-summary-left">
         <span class="card-kicker green">Operational Delivery Breakdown</span>
         <h3 style="margin:4px 0 8px; font-size:1.1rem;">Where Our Clients Engage GeoFrontier Most</h3>
@@ -478,19 +799,111 @@
       <div class="analytics-bars">
         <div class="analytics-bar-row">
           <div class="analytics-bar-head"><span>RTK Supply, OEM Spares &amp; Lab Calibration</span><strong>34%</strong></div>
-          <div class="analytics-track"><div class="analytics-fill sky" style="width:34%;"></div></div>
+          <div class="analytics-track"><div class="analytics-fill sky" data-bar-width="34%" style="width:34%;"></div></div>
         </div>
         <div class="analytics-bar-row">
           <div class="analytics-bar-head"><span>UAV Corridor/Farm Mapping (100+ Acres) &amp; Pilot Training</span><strong>28%</strong></div>
-          <div class="analytics-track"><div class="analytics-fill green" style="width:28%;"></div></div>
+          <div class="analytics-track"><div class="analytics-fill green" data-bar-width="28%" style="width:28%;"></div></div>
         </div>
         <div class="analytics-bar-row">
           <div class="analytics-bar-head"><span>Enterprise GIS, County Spatial Plans &amp; GIS Officer Training</span><strong>24%</strong></div>
-          <div class="analytics-track"><div class="analytics-fill sky" style="width:24%;"></div></div>
+          <div class="analytics-track"><div class="analytics-fill sky" data-bar-width="24%" style="width:24%;"></div></div>
         </div>
         <div class="analytics-bar-row">
           <div class="analytics-bar-head"><span>NEMA EIA/ESIA, Climate Risk &amp; Digital Water Informatics</span><strong>14%</strong></div>
-          <div class="analytics-track"><div class="analytics-fill green" style="width:14%;"></div></div>
+          <div class="analytics-track"><div class="analytics-fill green" data-bar-width="14%" style="width:14%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Dynamic Regional Operations Map -->
+    <div class="ops-map-grid gf-reveal" id="regionalOpsMap">
+      <div class="ops-map-panel">
+        <div class="ops-map-head">
+          <strong>Live East &amp; Southern Africa Deployment Radar</strong>
+          <span><span class="hero-live-dot" style="width:7px;height:7px;"></span> Click any active hub to inspect</span>
+        </div>
+        <div class="ops-svg-wrap">
+          <svg class="ops-map-svg" viewBox="0 0 560 280" role="img" aria-label="Interactive regional deployment map showing Nairobi HQ, Homa Bay, Coastal Corridors, Uganda, Tanzania, Rwanda, and Zimbabwe">
+            <g stroke="rgba(125,211,252,0.11)" stroke-width="1">
+              <line x1="0" y1="56" x2="560" y2="56" />
+              <line x1="0" y1="112" x2="560" y2="112" />
+              <line x1="0" y1="168" x2="560" y2="168" />
+              <line x1="0" y1="224" x2="560" y2="224" />
+              <line x1="93" y1="0" x2="93" y2="280" />
+              <line x1="186" y1="0" x2="186" y2="280" />
+              <line x1="280" y1="0" x2="280" y2="280" />
+              <line x1="373" y1="0" x2="373" y2="280" />
+              <line x1="466" y1="0" x2="466" y2="280" />
+            </g>
+            <path d="M210,36 L345,28 L430,82 L416,158 L352,216 L282,256 L220,248 L194,186 L154,132 L166,76 Z" fill="rgba(14,165,233,0.12)" stroke="rgba(125,211,252,0.34)" stroke-width="1.4" />
+            <path class="ops-route-line" d="M332,118 Q282,92 256,104" />
+            <path class="ops-route-line" d="M332,118 Q368,136 392,150" />
+            <path class="ops-route-line" d="M332,118 Q272,62 214,82" />
+            <path class="ops-route-line" d="M332,118 Q240,126 184,126" />
+            <path class="ops-route-line" d="M332,118 Q336,162 320,186" />
+            <path class="ops-route-line" d="M332,118 Q284,198 250,236" />
+
+            <g class="ops-pin active" data-ops-hub="nairobi" transform="translate(332,118)" tabindex="0" role="button" aria-label="Nairobi HQ and Calibration Lab">
+              <circle class="ops-pin-ring" r="14" />
+              <circle class="ops-pin-core" r="6.5" />
+              <text class="ops-pin-label" x="14" y="4">Nairobi HQ &amp; Lab</text>
+            </g>
+            <g class="ops-pin" data-ops-hub="homabay" transform="translate(256,104)" tabindex="0" role="button" aria-label="Homa Bay County and Victory Farms">
+              <circle class="ops-pin-ring" r="12" />
+              <circle class="ops-pin-core" r="5.5" />
+              <text class="ops-pin-label" x="-112" y="-10">Homa Bay &amp; Victory Farms</text>
+            </g>
+            <g class="ops-pin" data-ops-hub="coast" transform="translate(392,150)" tabindex="0" role="button" aria-label="Mombasa and Coastal Corridors">
+              <circle class="ops-pin-ring" r="11" />
+              <circle class="ops-pin-core" r="5" />
+              <text class="ops-pin-label" x="12" y="4">Coast &amp; Corridors</text>
+            </g>
+            <g class="ops-pin" data-ops-hub="uganda" transform="translate(214,82)" tabindex="0" role="button" aria-label="Uganda Operations">
+              <circle class="ops-pin-ring" r="11" />
+              <circle class="ops-pin-core" r="5" />
+              <text class="ops-pin-label" x="-64" y="-8">Uganda</text>
+            </g>
+            <g class="ops-pin" data-ops-hub="rwanda" transform="translate(184,126)" tabindex="0" role="button" aria-label="Rwanda GIS and Equipment Dispatch">
+              <circle class="ops-pin-ring" r="11" />
+              <circle class="ops-pin-core" r="5" />
+              <text class="ops-pin-label" x="-64" y="4">Rwanda</text>
+            </g>
+            <g class="ops-pin" data-ops-hub="tanzania" transform="translate(320,186)" tabindex="0" role="button" aria-label="Tanzania Cross-Border Surveys">
+              <circle class="ops-pin-ring" r="11" />
+              <circle class="ops-pin-core" r="5" />
+              <text class="ops-pin-label" x="12" y="5">Tanzania</text>
+            </g>
+            <g class="ops-pin" data-ops-hub="zimbabwe" transform="translate(250,236)" tabindex="0" role="button" aria-label="Zimbabwe Commercial UAV Training">
+              <circle class="ops-pin-ring" r="12" />
+              <circle class="ops-pin-core" r="5.5" />
+              <text class="ops-pin-label" x="12" y="4">Zimbabwe &bull; UAV Training</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ops-detail-card" id="opsDetailCard">
+        <div>
+          <div class="ops-hub-pills" id="opsHubButtons">
+            <button type="button" class="ops-hub-btn active" data-ops-hub="nairobi">Nairobi HQ</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="homabay">Homa Bay</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="zimbabwe">Zimbabwe</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="coast">Coast / Kenya</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="uganda">Uganda</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="tanzania">Tanzania</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="rwanda">Rwanda</button>
+          </div>
+          <span class="card-kicker green" id="opsSpotKicker">Regional Headquarters &bull; Calibration &amp; Dispatch</span>
+          <h3 id="opsSpotTitle" style="margin:4px 0 6px; font-size:1.12rem;">Nairobi Technical Lab, RTK Showroom &amp; GIS Academy</h3>
+          <img class="ops-spotlight-photo" id="opsSpotImg" src="assets/images/calibration-lab-real.jpg" alt="GeoFrontier Nairobi calibration workbench" />
+          <p id="opsSpotDesc" style="font-size:0.86rem; color:var(--ink-secondary); margin:0 0 12px; line-height:1.55;">
+            24–48 hr RTK GNSS baseline calibration, optical total station collimation, genuine OEM spares dispatch across all 47 Kenyan counties, KCAA-aligned UAV training, and executive GIS cohorts.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border-subtle);">
+          <a href="calibration.html" class="btn btn-primary btn-sm" id="opsSpotCta">Explore Nairobi Lab &rarr;</a>
+          <a href="institutional.html#proposal" class="btn btn-outline btn-sm">Request Deployment Quote</a>
         </div>
       </div>
     </div>
@@ -535,9 +948,9 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card gf-reveal">
         <div class="card-media">
-          <img src="assets/images/calibration-lab.jpg" alt="Instrumentation specialist calibrating an RTK GNSS receiver on an optical and electronic workbench" />
+          <img src="assets/images/calibration-lab-real.jpg" alt="Instrumentation specialist calibrating RTK GNSS and Total Station inside GeoFrontier Nairobi laboratory" />
           <span class="media-badge sky">Precision Technical Centre</span>
         </div>
         <div class="card-body">
@@ -548,7 +961,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card gf-reveal">
         <div class="card-media">
           <img src="assets/images/gis-training.jpg" alt="African government and NGO geospatial analysts in an executive GIS and remote sensing training lab" />
           <span class="media-badge stock">11 Advanced Tracks</span>
@@ -561,9 +974,9 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card gf-reveal">
         <div class="card-media">
-          <img src="assets/images/hero-geospatial.jpg" alt="Geospatial surveyor conducting precision RTK surveying and aerial mapping in Kenyan highlands" />
+          <img src="assets/images/robotic-corridor-field.jpg" alt="Kenyan geospatial surveyors executing robotic total station, RTK and aerial road corridor mapping" />
           <span class="media-badge stock">Consultancy &amp; Fieldwork</span>
         </div>
         <div class="card-body">
@@ -574,9 +987,9 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card gf-reveal">
         <div class="card-media">
-          <img src="assets/images/rtk-equipment.jpg" alt="Integrated RTK GNSS hardware and rugged spatial data tablet connected to digital GIS workflows" />
+          <img src="assets/images/digital-water-utility.jpg" alt="Kenyan water engineers inspecting serverless PostGIS and Mapbox Vector Tile digital pipe network" />
           <span class="media-badge sky">Enterprise Platforms</span>
         </div>
         <div class="card-body">
@@ -1182,6 +1595,6 @@
 </a>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261205c"></script>
+<script src="assets/js/main.js?v=20261205d"></script>
 </body>
 </html>

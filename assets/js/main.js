@@ -1221,6 +1221,510 @@
 
   initClientDeskChatbot();
 
+  /* ---------- Dynamic Full-Bleed 7-Division Hero Stage ---------- */
+  function initHeroShowcase() {
+    const hero = document.getElementById("heroShowcase");
+    if (!hero) return;
+
+    const slides = [
+      {
+        kicker: "Division 01 • Survey Technologies",
+        badge: "In Stock • Bench-Checked in Nairobi",
+        img: "assets/images/real/equip-5.jpg",
+        title: "RTK GNSS Boxes, Total Stations & OEM Spares",
+        desc: "Direct import of SOUTH Galaxy G7, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T, Total Stations, tripods, carbon poles, prisms & genuine OEM batteries.",
+        rate: "Complete RTK Box from KES 698,000",
+        href: "rtk-shop.html",
+        cta: "Explore RTK & Shop →"
+      },
+      {
+        kicker: "Division 02 • Calibration & Repairs Lab",
+        badge: "24–48 Hr Nairobi Lab Turnaround",
+        img: "assets/images/calibration-lab-real.jpg",
+        title: "RTK Baseline Verification, Collimation & OEM Repairs",
+        desc: "Traceable calibration certificates, IMU tilt alignment, UHF radio tuning, Total Station collimation, board-level diagnostics & annual fleet calibration contracts.",
+        rate: "RTK Calibration KES 14,000 / Unit",
+        href: "calibration.html",
+        cta: "Book Calibration Lab →"
+      },
+      {
+        kicker: "Division 03 • Enterprise Drone Hub",
+        badge: "KCAA-Aligned Pilot Training & UAV QA",
+        img: "assets/images/drone-hub.jpg",
+        title: "Enterprise Mapping Drones & Commercial Pilot Cohorts",
+        desc: "DJI Matrice 4E RTK, Mavic 3 Multispectral, Matrice 350/400 LiDAR & WingtraOne VTOL supply, airframe flight QA, gimbal calibration & 5-day / 2-week pilot training.",
+        rate: "DJI Matrice 4E RTK — KES 678,000",
+        href: "drone-hub.html",
+        cta: "Enter Drone Hub →"
+      },
+      {
+        kicker: "Division 04 • GeoFrontier GIS Academy",
+        badge: "11 Practical 5-Day & 2-Week Tracks",
+        img: "assets/images/gis-training.jpg",
+        title: "Advanced GIS, Remote Sensing & Geospatial AI Training",
+        desc: "Hands-on Nairobi lab, hybrid & onsite cohorts in QGIS, ArcGIS Pro, PostGIS/Python, Google Earth Engine, UAV Photogrammetry, Water GIS & Track 11 EIA Climate GIS.",
+        rate: "5-Day Intensive KES 25,000 – 45,000",
+        href: "training.html",
+        cta: "View 11 Academy Tracks →"
+      },
+      {
+        kicker: "Division 05 • Digital Systems & Water Informatics",
+        badge: "Serverless PostGIS & Mapbox Vector Tiles",
+        img: "assets/images/digital-water-utility.jpg",
+        title: "Enterprise GIS, LIMS/EDAMS & Digital Water Utility GIS",
+        desc: "Moving utilities and counties from static maps to live spatial intelligence—low-bandwidth PostGIS/MVT pipe networks, DMA/NRW leak analytics & municipal spatial plans.",
+        rate: "Custom Utility & County Proposals",
+        href: "climate-environmental.html#water-informatics",
+        cta: "Explore Digital Water GIS →"
+      },
+      {
+        kicker: "Division 06 • UAV Corridor Mapping & LiDAR",
+        badge: "Roads, 100+ Acre Farms & Forest Surveys",
+        img: "assets/images/robotic-corridor-field.jpg",
+        title: "Robotic Surveying, Corridor Mapping & Aerial LiDAR",
+        desc: "Centimeter-accuracy highway, pipeline, Victory Farms (100+ acres Homa Hills) & KFS forest mapping—delivering orthomosaics, DSM/DTM contours & mine volumetrics.",
+        rate: "UAV Survey Missions from KES 150,000",
+        href: "drone-hub.html#sample-drone-data",
+        cta: "View Mapping Outputs →"
+      },
+      {
+        kicker: "Division 07 • NEMA EIA, ESIA & Climate Risk",
+        badge: "NEMA-Registered Lead Experts (EMCA)",
+        img: "assets/images/eia-nema-field.jpg",
+        title: "Environmental Due Diligence, Climate Adaptation & ESG",
+        desc: "Full-cycle EIA/ESIA, SEA & Environmental Audits, multi-hazard Climate Change Risk Assessments, GHG/REDD+, Kenya Carbon Markets (2024 Regs) & TCFD/IFRS S2 advisory.",
+        rate: "Project Briefs from KES 120,000",
+        href: "climate-environmental.html",
+        cta: "Explore EIA & Climate →"
+      }
+    ];
+
+    const bgSlides = hero.querySelectorAll(".hero-bg-slide");
+    const tabs = hero.querySelectorAll(".hero-div-tab");
+    const elKicker = document.getElementById("heroStageKicker");
+    const elBadge = document.getElementById("heroStageBadge");
+    const elImg = document.getElementById("heroStageImg");
+    const elTitle = document.getElementById("heroStageTitle");
+    const elDesc = document.getElementById("heroStageDesc");
+    const elRate = document.getElementById("heroStageRate");
+    const elLink = document.getElementById("heroStageLink");
+    const prevBtn = document.getElementById("heroPrevBtn");
+    const nextBtn = document.getElementById("heroNextBtn");
+    const pauseBtn = document.getElementById("heroPauseBtn");
+
+    let current = 0;
+    let paused = false;
+    let hoverPaused = false;
+    let timer = null;
+    const INTERVAL_MS = 5500;
+
+    function restartProgressBar(activeTab) {
+      if (!activeTab) return;
+      const bar = activeTab.querySelector(".hero-div-progress");
+      if (!bar) return;
+      bar.style.animation = "none";
+      void bar.offsetWidth;
+      bar.style.animation = "";
+    }
+
+    function showSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      const s = slides[current];
+
+      bgSlides.forEach((bg, i) => {
+        bg.classList.toggle("active", i === current);
+      });
+      tabs.forEach((t, i) => {
+        const isActive = i === current;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-selected", String(isActive));
+        if (isActive) restartProgressBar(t);
+      });
+
+      if (elKicker) elKicker.textContent = s.kicker;
+      if (elBadge) elBadge.textContent = s.badge;
+      if (elImg) {
+        elImg.src = s.img;
+        elImg.alt = s.title;
+      }
+      if (elTitle) elTitle.textContent = s.title;
+      if (elDesc) elDesc.textContent = s.desc;
+      if (elRate) elRate.textContent = s.rate;
+      if (elLink) {
+        elLink.href = s.href;
+        elLink.textContent = s.cta;
+      }
+    }
+
+    function scheduleNext() {
+      clearTimeout(timer);
+      if (paused || hoverPaused) return;
+      timer = setTimeout(() => {
+        showSlide(current + 1);
+        scheduleNext();
+      }, INTERVAL_MS);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        showSlide(Number(tab.dataset.gotoSlide || 0));
+        scheduleNext();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        showSlide(current - 1);
+        scheduleNext();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        showSlide(current + 1);
+        scheduleNext();
+      });
+    }
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", () => {
+        paused = !paused;
+        hero.classList.toggle("is-paused", paused);
+        pauseBtn.setAttribute("aria-pressed", String(paused));
+        pauseBtn.innerHTML = paused ? "&#9654;" : "&#10074;&#10074;";
+        if (paused) {
+          clearTimeout(timer);
+        } else {
+          restartProgressBar(tabs[current]);
+          scheduleNext();
+        }
+      });
+    }
+
+    const stageCard = document.getElementById("heroStageCard");
+    const divRail = document.getElementById("heroDivRail");
+    [stageCard, divRail].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("mouseenter", () => {
+        hoverPaused = true;
+        hero.classList.add("is-paused");
+        clearTimeout(timer);
+      });
+      el.addEventListener("mouseleave", () => {
+        hoverPaused = false;
+        if (!paused) {
+          hero.classList.remove("is-paused");
+          scheduleNext();
+        }
+      });
+    });
+
+    showSlide(0);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      scheduleNext();
+    } else {
+      paused = true;
+      hero.classList.add("is-paused");
+    }
+  }
+
+  /* ---------- Live Sliding 2026 Price Catalog & 7-Divisions Carousel ---------- */
+  function initCatalogSlider() {
+    const viewport = document.getElementById("catalogViewport");
+    const track = document.getElementById("catalogTrack");
+    if (!viewport || !track) return;
+
+    const filterBtns = document.querySelectorAll("#catalogSliderFilters .cat-slide-pill");
+    const prevBtn = document.getElementById("catPrevBtn");
+    const nextBtn = document.getElementById("catNextBtn");
+    const pauseBtn = document.getElementById("catPauseBtn");
+    const cards = Array.from(track.querySelectorAll(".catalog-slide-card"));
+
+    let isPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isHovered = false;
+    let rafId = null;
+    let fractionalScroll = 0;
+
+    function tick() {
+      if (!isPaused && !isHovered) {
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+        if (maxScroll > 12) {
+          fractionalScroll += 0.55;
+          if (fractionalScroll >= 1) {
+            const step = Math.floor(fractionalScroll);
+            fractionalScroll -= step;
+            if (viewport.scrollLeft + step >= maxScroll - 2) {
+              viewport.scrollLeft = 0;
+            } else {
+              viewport.scrollLeft += step;
+            }
+          }
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+        const target = viewport.scrollLeft <= 10 ? maxScroll : Math.max(0, viewport.scrollLeft - 322);
+        viewport.scrollTo({ left: target, behavior: "smooth" });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+        const target = viewport.scrollLeft + 322 >= maxScroll ? 0 : viewport.scrollLeft + 322;
+        viewport.scrollTo({ left: target, behavior: "smooth" });
+      });
+    }
+
+    if (pauseBtn) {
+      if (isPaused) {
+        pauseBtn.innerHTML = "&#9654;";
+        pauseBtn.setAttribute("aria-pressed", "true");
+      }
+      pauseBtn.addEventListener("click", () => {
+        isPaused = !isPaused;
+        pauseBtn.setAttribute("aria-pressed", String(isPaused));
+        pauseBtn.innerHTML = isPaused ? "&#9654;" : "&#10074;&#10074;";
+      });
+    }
+
+    viewport.addEventListener("mouseenter", () => { isHovered = true; });
+    viewport.addEventListener("mouseleave", () => { isHovered = false; });
+    viewport.addEventListener("touchstart", () => { isHovered = true; }, { passive: true });
+    viewport.addEventListener("touchend", () => { setTimeout(() => { isHovered = false; }, 2200); }, { passive: true });
+    viewport.addEventListener("focusin", () => { isHovered = true; });
+    viewport.addEventListener("focusout", () => { isHovered = false; });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.catFilter || "all";
+        cards.forEach((c) => {
+          const match = cat === "all" || c.dataset.slideCat === cat;
+          c.style.display = match ? "" : "none";
+        });
+        viewport.scrollLeft = 0;
+      });
+    });
+
+    rafId = requestAnimationFrame(tick);
+    window.addEventListener("beforeunload", () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    });
+  }
+
+  /* ---------- Animated KPIs, Progress Bars, Scroll Reveal & Interactive Regional Map ---------- */
+  function initDynamicMetricsAndMap() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // 1. Scroll Reveal
+    const revealEls = document.querySelectorAll(".gf-reveal");
+    if (revealEls.length) {
+      if (reduced || !("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const revObs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => revObs.observe(el));
+      }
+    }
+
+    // 2. Animated Count-Up KPIs & Analytics Bars
+    const impactSec = document.getElementById("impact-analytics");
+    if (impactSec && !reduced && "IntersectionObserver" in window) {
+      const counters = impactSec.querySelectorAll("[data-count-target]");
+      const bars = impactSec.querySelectorAll(".analytics-fill[data-bar-width]");
+      bars.forEach((b) => { b.style.width = "0%"; });
+
+      let animated = false;
+      const metricObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !animated) {
+              animated = true;
+              counters.forEach((el) => {
+                const target = Number(el.dataset.countTarget || 0);
+                const suffix = el.dataset.countSuffix || "";
+                const duration = 1150;
+                const start = performance.now();
+                function step(now) {
+                  const progress = Math.min(1, (now - start) / duration);
+                  const eased = 1 - Math.pow(1 - progress, 3);
+                  el.textContent = String(Math.round(target * eased)) + suffix;
+                  if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+              });
+              bars.forEach((b, idx) => {
+                setTimeout(() => {
+                  b.style.width = b.dataset.barWidth || "0%";
+                }, idx * 110);
+              });
+              metricObs.disconnect();
+            }
+          });
+        },
+        { threshold: 0.18 }
+      );
+      metricObs.observe(impactSec);
+    }
+
+    // 3. Interactive Dynamic Regional Operations Map
+    const mapWrap = document.getElementById("regionalOpsMap");
+    if (!mapWrap) return;
+
+    const HUBS = {
+      nairobi: {
+        kicker: "Regional Headquarters • Calibration & Dispatch",
+        title: "Nairobi Technical Lab, RTK Showroom & GIS Academy",
+        img: "assets/images/calibration-lab-real.jpg",
+        desc: "24–48 hr RTK GNSS baseline calibration, optical total station collimation, genuine OEM spares dispatch across all 47 Kenyan counties, KCAA-aligned UAV training, and executive GIS cohorts.",
+        href: "calibration.html",
+        cta: "Explore Nairobi Lab →"
+      },
+      homabay: {
+        kicker: "County Spatial Planning & 100+ Acre UAV Mapping",
+        title: "Homa Bay County GIS Officers & Victory Farms (Homa Hills)",
+        img: "assets/images/robotic-corridor-field.jpg",
+        desc: "Trained Homa Bay County GIS officers, supported the Municipal Spatial Plan & 1,672-project GPS audit, and executed 100+ acre centimeter-grade aerial UAV mapping for Victory Farms around Homa Hills.",
+        href: "about.html#track-record",
+        cta: "View Track Record →"
+      },
+      zimbabwe: {
+        kicker: "Cross-Border Commercial UAV Capacity",
+        title: "Hands-On UAV Drone Training Mission in Zimbabwe",
+        img: "assets/images/drone-hub.jpg",
+        desc: "Delivered specialized commercial drone flight operations, RTK mission planning, and photogrammetry data-processing training in Zimbabwe, proving GeoFrontier's Southern Africa mobilization capability.",
+        href: "drone-hub.html#flight-training",
+        cta: "Explore Drone Training →"
+      },
+      coast: {
+        kicker: "Nationwide Kenya • Infrastructure, Forests & EIA",
+        title: "Coastal Corridors, Forest Mapping & NEMA Due Diligence",
+        img: "assets/images/eia-nema-field.jpg",
+        desc: "Supporting road corridor UAV mapping, environmental baselines, water utility PostGIS/MVT informatics, and NEMA EIA/ESIA & climate adaptation studies across all 47 Kenyan counties.",
+        href: "climate-environmental.html",
+        cta: "Explore EIA & Water GIS →"
+      },
+      uganda: {
+        kicker: "East Africa Supply & Field Engineering",
+        title: "Uganda RTK Equipment Dispatch, Spares & GIS Support",
+        img: "assets/images/real/equip-5.jpg",
+        desc: "Cross-border supply of bench-checked RTK GNSS receivers, OEM batteries, optical total stations, and technical remote sensing & GIS consulting for Ugandan infrastructure and NGO teams.",
+        href: "rtk-shop.html",
+        cta: "Browse RTK Stock →"
+      },
+      tanzania: {
+        kicker: "East Africa Geodetic & Mapping Corridors",
+        title: "Tanzania Surveying Hardware, Calibration & Remote Sensing",
+        img: "assets/images/climate-risk-adaptation.jpg",
+        desc: "Serving Tanzanian engineering firms, conservation initiatives, and utilities with RTK GNSS supply, traceable lab calibration, satellite Earth Observation, and climate vulnerability assessments.",
+        href: "institutional.html",
+        cta: "Institutional Portal →"
+      },
+      rwanda: {
+        kicker: "East Africa Spatial Systems & Capacity Building",
+        title: "Rwanda Enterprise GIS, Drone Mapping & Academy Cohorts",
+        img: "assets/images/digital-water-utility.jpg",
+        desc: "Supporting Rwandan spatial planning, digital water utility informatics, PostGIS/Web GIS architecture, and hybrid/onsite Advanced GIS & Remote Sensing executive training.",
+        href: "training.html",
+        cta: "View GIS Academy →"
+      }
+    };
+
+    const hubKeys = Object.keys(HUBS);
+    const pins = mapWrap.querySelectorAll(".ops-pin[data-ops-hub]");
+    const btns = mapWrap.querySelectorAll(".ops-hub-btn[data-ops-hub]");
+    const elKicker = document.getElementById("opsSpotKicker");
+    const elTitle = document.getElementById("opsSpotTitle");
+    const elImg = document.getElementById("opsSpotImg");
+    const elDesc = document.getElementById("opsSpotDesc");
+    const elCta = document.getElementById("opsSpotCta");
+
+    let activeIdx = 0;
+    let mapHovered = false;
+    let mapTimer = null;
+
+    function setHub(key) {
+      const data = HUBS[key];
+      if (!data) return;
+      activeIdx = Math.max(0, hubKeys.indexOf(key));
+
+      pins.forEach((p) => p.classList.toggle("active", p.dataset.opsHub === key));
+      btns.forEach((b) => b.classList.toggle("active", b.dataset.opsHub === key));
+
+      if (elKicker) elKicker.textContent = data.kicker;
+      if (elTitle) elTitle.textContent = data.title;
+      if (elImg) {
+        elImg.src = data.img;
+        elImg.alt = data.title;
+      }
+      if (elDesc) elDesc.textContent = data.desc;
+      if (elCta) {
+        elCta.href = data.href;
+        elCta.textContent = data.cta;
+      }
+    }
+
+    function nextHubLoop() {
+      clearTimeout(mapTimer);
+      if (reduced || mapHovered) return;
+      mapTimer = setTimeout(() => {
+        setHub(hubKeys[(activeIdx + 1) % hubKeys.length]);
+        nextHubLoop();
+      }, 6500);
+    }
+
+    pins.forEach((pin) => {
+      pin.addEventListener("click", () => {
+        setHub(pin.dataset.opsHub);
+        nextHubLoop();
+      });
+      pin.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setHub(pin.dataset.opsHub);
+          nextHubLoop();
+        }
+      });
+    });
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setHub(btn.dataset.opsHub);
+        nextHubLoop();
+      });
+    });
+
+    mapWrap.addEventListener("mouseenter", () => {
+      mapHovered = true;
+      clearTimeout(mapTimer);
+    });
+    mapWrap.addEventListener("mouseleave", () => {
+      mapHovered = false;
+      nextHubLoop();
+    });
+
+    setHub("nairobi");
+    nextHubLoop();
+  }
+
+  initHeroShowcase();
+  initCatalogSlider();
+  initDynamicMetricsAndMap();
+
   /* ---------- Accessible Executive Profile Modal ---------- */
   const closeAllModals = () => {
     document.querySelectorAll(".exec-modal-backdrop").forEach((modal) => {
