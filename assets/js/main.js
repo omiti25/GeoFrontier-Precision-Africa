@@ -1787,11 +1787,18 @@
           direction: "top",
           offset: [0, -8]
         });
+        const shortDesc = hub.desc.length > 118 ? hub.desc.slice(0, 115).trimEnd() + "..." : hub.desc;
         marker.bindPopup(
-          `<strong>${escapeHtml(hub.label)}</strong>${escapeHtml(hub.country)}<br/><span style="color:#7dd3fc;font-size:0.74rem;">${formatCoord(
-            hub.coords[0],
-            hub.coords[1]
-          )}</span>`
+          `<div class="gf-map-popup">` +
+            `<img class="gf-map-popup-img" src="${hub.img}" alt="${escapeHtml(hub.title)}" />` +
+            `<div class="gf-map-popup-body">` +
+              `<span class="gf-map-popup-country">${escapeHtml(hub.country)}</span>` +
+              `<h4>${escapeHtml(hub.title)}</h4>` +
+              `<p>${escapeHtml(shortDesc)}</p>` +
+              `<a class="gf-map-popup-btn" href="${hub.href}">${escapeHtml(hub.cta)}</a>` +
+            `</div>` +
+          `</div>`,
+          { maxWidth: 260, minWidth: 248 }
         );
         marker.on("click", () => {
           updateSpotlight(key, false);

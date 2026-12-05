@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261205e" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205f" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -817,18 +817,15 @@
       </div>
     </div>
 
-    <!-- Interactive Regional Operations Map (Real Country Boundaries: OSM + Satellite) -->
+    <!-- Interactive Regional Operations Map (OSM + Satellite) -->
     <div class="ops-map-grid gf-reveal" id="regionalOpsMap">
       <div class="ops-map-panel">
         <div class="ops-map-head">
-          <div>
-            <strong>East &amp; Southern Africa Deployment Map</strong>
-            <div style="font-size:0.74rem; color:#bae6fd; margin-top:2px;">Accurate country boundaries, Indian Ocean coast &amp; Great Lakes &bull; Click any dot</div>
-          </div>
+          <strong>East &amp; Southern Africa Operations Map</strong>
           <div class="ops-layer-switcher" role="group" aria-label="Switch map basemap layer">
-            <button type="button" class="ops-layer-btn active" data-map-layer="osm" aria-pressed="true">OSM Boundaries</button>
+            <button type="button" class="ops-layer-btn active" data-map-layer="osm" aria-pressed="true">OSM</button>
             <button type="button" class="ops-layer-btn" data-map-layer="satellite" aria-pressed="false">Satellite</button>
-            <button type="button" class="ops-layer-btn ghost" id="opsMapResetBtn" title="Show full East &amp; Southern Africa extent">Reset View</button>
+            <button type="button" class="ops-layer-btn ghost" id="opsMapResetBtn" title="Reset map view">Reset</button>
           </div>
         </div>
         <div class="ops-leaflet-shell">
@@ -1550,6 +1547,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261205e"></script>
+<script src="assets/js/main.js?v=20261205f"></script>
 </body>
 </html>
