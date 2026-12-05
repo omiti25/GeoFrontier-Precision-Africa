@@ -2710,6 +2710,18 @@ a.brand-chip:hover {
 }
 
 /* Client Testimonials Cards */
+.testimonials-grid-5 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.testimonials-grid-5 .testimonial-card {
+  flex: 1 1 310px;
+  max-width: 390px;
+}
+
 .testimonial-card {
   background: #ffffff;
   border: 1px solid #cfe3f4;
