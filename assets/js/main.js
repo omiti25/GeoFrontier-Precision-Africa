@@ -6,7 +6,7 @@
   const QUOTE_KEY = "geofrontier_quote_basket_v1";
   const DIV_QUOTE_KEY = "geofrontier_selected_divisions_v1";
 
-  /* ---------- Authoritative 7 Divisions Directory (Powers Quote Drawer & Chatbot) ---------- */
+  /* ---------- Authoritative 7 Divisions Directory (Powers Quote Drawer, Chatbot & MD Proposal Gate) ---------- */
   const DIVISIONS = [
     {
       id: "div1",
@@ -17,17 +17,20 @@
       deskLabel: "Equipment Procurement & Survey Technologies Desk",
       page: "rtk-shop.html",
       pageLabel: "Open RTK & Tools Shop",
+      docxTemplate: "DIV-01-RTK-GNSS-and-Survey-Equipment-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-01-RTK-GNSS-and-Survey-Equipment-Proposal-RFP-2026.pdf",
       summary:
         "We supply bench-checked GNSS/RTK receivers (SOUTH Galaxy G7, G1 Plus, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T), robotic and mechanical Total Stations (SOUTH NTS-362R6L, Leica TS07), enterprise mapping drones, and genuine OEM batteries, poles, and spare parts across Kenya and East Africa.",
-      pricing: "SOUTH Galaxy G7 from KES 365,000 | Total Stations from KES 420,000 | OEM spares from KES 12,500.",
+      pricing: "SOUTH G1 Plus Complete Box KES 698,000 | G7 IMU Box KES 948,000 | Standalone Rover KES 363,000 | Total Stations from KES 448,000 | OEM spares from KES 12,500.",
+      deliverables: "Pre-delivery Nairobi bench verification, calibration certificate, OEM warranty pack, SurvX/controller setup, and hands-on field commissioning.",
       qualifyPrompt:
-        "To narrow down the exact proforma quote for you, which hardware category do you need?",
+        "To narrow down the exact proforma quote or customized RFP for you, which hardware category do you need?",
       subChips: [
         { label: "GNSS / RTK Base & Rover Set", query: "I want a quote for an RTK GNSS Base and Rover receiver set" },
         { label: "Total Station", query: "I want a quote for a Total Station" },
         { label: "OEM Batteries & Spares", query: "I need OEM RTK batteries, poles or spare parts" },
-        { label: "Download 2026 Price Catalog (PDF)", action: "catalog" },
-        { label: "Request Formal Equipment Quote", action: "proposal", topic: "RTK & Survey Equipment Proforma Quotation" }
+        { label: "2026 Price Catalog (PDF)", action: "catalog" },
+        { label: "Request Formal Equipment Proposal / RFP", action: "proposal", topic: "RTK & Survey Equipment Supply Proposal & Proforma Quotation" }
       ]
     },
     {
@@ -39,16 +42,19 @@
       deskLabel: "Instrumentation Calibration & Repairs Specialist",
       page: "calibration.html",
       pageLabel: "Open Calibration Lab",
+      docxTemplate: "DIV-02-Calibration-Lab-and-Instrument-Servicing-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-02-Calibration-Lab-and-Instrument-Servicing-Proposal-RFP-2026.pdf",
       summary:
         "Our Nairobi Calibration & Repairs Lab handles GNSS baseline validation, IMU tilt alignment, UHF radio tuning, optical Total Station collimation, firmware servicing, hardware fault diagnostics, and traceable calibration certificates for SOUTH, Trimble, Leica, CHCNAV, and Hi-Target fleets.",
-      pricing: "Calibration & Certification from KES 15,000–35,000 per unit | Standard turnaround 24–48 hours.",
+      pricing: "RTK Calibration & Certification from KES 14,000 | Total Station Collimation from KES 18,000 | Standard turnaround 24–48 hours.",
+      deliverables: "Baseline accuracy report, IMU/collimation certificate, firmware & radio health check, OEM repair SLA, and annual fleet service contract option.",
       qualifyPrompt:
         "To route your instrument cleanly to our Calibration & Repairs Lab, what service do you need?",
       subChips: [
         { label: "RTK Calibration & Certificate", query: "I want to book RTK calibration and traceable certification" },
         { label: "Total Station Collimation", query: "I want to book Total Station collimation and servicing" },
         { label: "Hardware Fault / Repair", query: "My surveying instrument has a hardware fault and needs repair diagnostics" },
-        { label: "Book Calibration Slot Now", action: "proposal", topic: "RTK / Total Station Lab Calibration & Certification Booking" }
+        { label: "Request Lab Calibration Proposal / SLA", action: "proposal", topic: "RTK / Total Station Lab Calibration & Fleet Maintenance Proposal" }
       ]
     },
     {
@@ -60,16 +66,19 @@
       deskLabel: "Enterprise Drone Hub & Commercial Pilot Operations",
       page: "drone-hub.html",
       pageLabel: "Open Drone Hub",
+      docxTemplate: "DIV-03-Enterprise-Drone-Hub-and-KCAA-Training-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-03-Enterprise-Drone-Hub-and-KCAA-Training-Proposal-RFP-2026.pdf",
       summary:
         "We supply and support commercial RTK/PPK mapping drones (DJI Matrice 4E, Matrice 350/400 RTK, Mavic 3M, WingtraOne GEN II), alongside airframe flight testing, gimbal calibration, and hands-on 5-day and 2-week KCAA-aligned pilot and autonomous photogrammetry training cohorts.",
-      pricing: "Enterprise Mapping Drones from KES 680,000 | Pilot & UAV Mapping Cohorts from KES 45,000.",
+      pricing: "DJI Matrice 4E from KES 678,000 | Enterprise RTK UAV Fleets on Quote | Pilot & UAV Mapping Cohorts from KES 45,000.",
+      deliverables: "Airframe supply & pre-flight calibration, RTK base integration, KCAA-aligned operational SOPs, hands-on flight checkouts, and processing workflow transfer.",
       qualifyPrompt:
         "How can our Drone Hub assist you today?",
       subChips: [
         { label: "Buy Enterprise Mapping Drone", query: "I want specs and pricing for DJI Matrice or WingtraOne mapping drones" },
         { label: "5-Day / 2-Week Pilot Training", query: "I want details on KCAA-aligned drone pilot training cohorts" },
         { label: "Airframe Testing & Calibration", query: "I need enterprise drone airframe testing or gimbal calibration" },
-        { label: "Request Drone Hub Proposal", action: "proposal", topic: "Enterprise Drone Supply or KCAA Pilot Training Proposal" }
+        { label: "Request Drone Hub Proposal / RFP", action: "proposal", topic: "Enterprise Drone Supply & KCAA Pilot Training Proposal" }
       ]
     },
     {
@@ -81,9 +90,12 @@
       deskLabel: "Advanced GIS Academy & Capacity Building Desk",
       page: "training.html",
       pageLabel: "Open GIS Academy",
+      docxTemplate: "DIV-04-Advanced-GIS-and-Remote-Sensing-Academy-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-04-Advanced-GIS-and-Remote-Sensing-Academy-Proposal-RFP-2026.pdf",
       summary:
         "We deliver eleven (11) practical 5-day and 2-week technical training programmes covering QGIS & ArcGIS Pro, Python & PostGIS automation, UAV Photogrammetry, Google Earth Engine & Satellite Remote Sensing, RTK Field Surveying, Water Utility GIS, LIMS/EDAMS, and Track 11: EIA/ESIA, EA & Climate GIS.",
       pricing: "5-Day Intensive Tracks from KES 25,000–45,000 | 2-Week Executive & Institutional Custom Cohorts on Proposal.",
+      deliverables: "Full curriculum syllabus, real Kenyan geospatial lab datasets, hands-on instructor delivery (Nairobi/Onsite/Hybrid), post-course technical support, and completion certificates.",
       qualifyPrompt:
         "Which training track or cohort format are you looking at?",
       subChips: [
@@ -102,16 +114,19 @@
       deskLabel: "Chief GIS & Spatial Systems Engineer",
       page: "climate-environmental.html#gis-cartography",
       pageLabel: "Open GIS & Systems",
+      docxTemplate: "DIV-05-Enterprise-GIS-Spatial-Planning-and-LIMS-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-05-Enterprise-GIS-Spatial-Planning-and-LIMS-Proposal-RFP-2026.pdf",
       summary:
         "We design and deploy enterprise GIS platforms, PostGIS spatial databases, county and municipal spatial plans, LIMS and EDAMS utility/land integrations, mobile QField field-capture workflows, interactive Web GIS portals, and publication-grade cartographic mapping.",
       pricing: "Scoped per institution or county deliverables with a formal Technical & Financial Proposal in KES.",
+      deliverables: "Spatial database architecture (PostGIS), interactive Web GIS portal, mobile QField data collection pipelines, county/municipal spatial plan outputs, and staff handover.",
       qualifyPrompt:
         "Which spatial system or GIS engineering deliverable does your organization need?",
       subChips: [
         { label: "Web GIS Portal & PostGIS", query: "We need an enterprise Web GIS portal and PostGIS spatial database" },
         { label: "County / Municipal Spatial Plan", query: "We need support for a municipal or county spatial plan" },
         { label: "LIMS / EDAMS Integration", query: "We need LIMS or EDAMS GIS integration" },
-        { label: "Request GIS Engineering Proposal", action: "proposal", topic: "Enterprise GIS, LIMS/EDAMS or Spatial Planning Technical Proposal" }
+        { label: "Request GIS Engineering Proposal / RFP", action: "proposal", topic: "Enterprise GIS, LIMS/EDAMS & Spatial Planning Technical Proposal" }
       ]
     },
     {
@@ -123,16 +138,19 @@
       deskLabel: "Chief Remote Sensing & Photogrammetry Expert",
       page: "drone-hub.html#sample-drone-data",
       pageLabel: "Open Mapping & Sample Data",
+      docxTemplate: "DIV-06-UAV-Corridor-Mapping-LiDAR-and-Photogrammetry-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-06-UAV-Corridor-Mapping-LiDAR-and-Photogrammetry-Proposal-RFP-2026.pdf",
       summary:
         "We execute high-precision drone mapping and satellite Earth Observation surveys—delivering centimeter-accuracy corridor mapping for roads, highways, pipelines, and economic zones, forest cover and REDD+ monitoring, classified LiDAR point clouds, topographic terrain models (DSM/DTM), and volumetric mine or construction audits.",
       pricing: "UAV Corridor, Topographic & Volumetric Surveys from KES 150,000 depending on area (ha/km) and accuracy deliverables.",
+      deliverables: "RTK/PPK-controlled orthomosaics (GeoTIFF), classified LAS/LAZ point clouds, DSM/DTM & CAD contours, GCP accuracy QA report, and volumetric/corridor profiles.",
       qualifyPrompt:
         "What type of aerial mapping or Earth Observation survey are you planning?",
       subChips: [
         { label: "Road / Highway Corridor Mapping", query: "We need drone corridor mapping for a road, highway or pipeline" },
         { label: "Forest Cover & REDD+ Mapping", query: "We need forest cover monitoring or REDD+ satellite/drone mapping" },
         { label: "LiDAR, DTM & Mine Volumetrics", query: "We need LiDAR point clouds, DTM contours or mine volumetric surveys" },
-        { label: "Request UAV / RS Survey Proposal", action: "proposal", topic: "UAV Corridor Mapping, Photogrammetry or LiDAR Survey Proposal" }
+        { label: "Request UAV / LiDAR Survey Proposal", action: "proposal", topic: "UAV Corridor Mapping, Photogrammetry & LiDAR Survey Proposal" }
       ]
     },
     {
@@ -144,17 +162,20 @@
       deskLabel: "Environmental Due Diligence, ESIA & Climate Risk (NEMA Lead Expert)",
       page: "climate-environmental.html",
       pageLabel: "Open Climate, EIA & Water",
+      docxTemplate: "DIV-07-NEMA-EIA-ESIA-Climate-Risk-and-Water-GIS-Proposal-RFP-2026.docx",
+      pdfTemplate: "DIV-07-NEMA-EIA-ESIA-Climate-Risk-and-Water-GIS-Proposal-RFP-2026.pdf",
       summary:
         "We deliver full EMCA/NEMA-compliant Environmental Impact Assessments (EIA/ESIA), Strategic Environmental Assessments (SEA), annual Environmental Audits (EA), Climate Change Risk Assessments & Adaptation Planning, GHG/REDD+/Carbon Markets (2024 Regs) & ESG advisory, plus serverless PostGIS + Mapbox Vector Tile Digital Water Utility Informatics (DMA/NRW).",
       pricing: "NEMA Project Briefs from KES 120,000 | Full EIA/ESIA KES 350,000–2.5M+ | Climate Risk & Water Utility GIS on Technical Proposal.",
+      deliverables: "NEMA-registered Lead Expert (Reg. No. 1857) EIA/ESIA/EA submission dossier, EMP, climate hazard & vulnerability GIS atlas, carbon/ESG baseline, or PostGIS/MVT DMA water utility platform.",
       qualifyPrompt:
-        "Which Division 07 specialist area would you like clarification or an automated proposal on?",
+        "Which Division 07 specialist area would you like clarification or a customized proposal/RFP on?",
       subChips: [
         { label: "Climate Risk Assessment Proposal", action: "proposal", topic: "Climate Change Risk Assessment & Adaptation Planning Proposal" },
         { label: "NEMA EIA / ESIA or Audit", query: "Tell me about NEMA EIA, ESIA, SEA and Environmental Audit compliance" },
         { label: "Digital Water Utility GIS (NRW/DMA)", query: "Tell me about Digital Water Utility Informatics, PostGIS and NRW analytics" },
         { label: "Carbon Markets, REDD+ & ESG", query: "Tell me about GHG inventories, Kenya Carbon Markets 2024 and ESG advisory" },
-        { label: "Request EIA / ESIA / Water Proposal", action: "proposal", topic: "Division 07 EIA/ESIA, NEMA Audit or Digital Water Utility Proposal" }
+        { label: "Request EIA / ESIA / Water RFP Proposal", action: "proposal", topic: "Division 07 EIA/ESIA, NEMA Audit & Digital Water Utility Proposal" }
       ]
     }
   ];
@@ -508,12 +529,15 @@
     }
 
     const formLabel = payload["form-name"] || "Website Inquiry";
+    const refTag = payload.proposal_ref ? `[${payload.proposal_ref}] ` : "";
     const sendBody = Object.assign({}, payload, {
-      _subject: `GeoFrontier Precision Africa | ${formLabel} from ${payload.name || "Client"}`,
+      approval_gate:
+        "MANDATORY MD/CEO REVIEW BEFORE CLIENT DISPATCH — Nothing is released to the client until reviewed and sent from the Managing Director's Desk.",
+      _subject: `[MD APPROVAL REQUIRED] ${refTag}${formLabel} | ${payload.organization || payload.name || "Client"}`,
       _template: "table",
       _captcha: "false",
       _autoresponse:
-        "Thank you for contacting GeoFrontier Precision Africa (Nairobi, Kenya). We have received your inquiry and routed it directly to our technical & procurement desk. Our team will respond with your formal KES proforma quotation, calibration schedule, training outline, or EIA/Climate/GIS proposal within 1 business day. Direct Client Desk / WhatsApp: +254 715 789 681 | Email: info@geofrontierprecision.co.ke | Web: https://geofrontierprecision.co.ke"
+        `Thank you for contacting GeoFrontier Precision Africa (Nairobi, Kenya). ${payload.proposal_ref ? "Reference: " + payload.proposal_ref + ". " : ""}Your inquiry has been logged and routed directly to our Managing Director & Technical Desk for mandatory review and approval. No unverified quote is auto-dispatched; our executive desk will review your scope and release your formal KES technical/financial proposal or RFP response within 1 business day. Direct Desk / WhatsApp: +254 715 789 681 | Email: info@geofrontierprecision.co.ke | Web: https://geofrontierprecision.co.ke`
     });
     if (payload.email) sendBody._replyto = payload.email;
 
@@ -764,9 +788,16 @@
       return `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(summary)}`;
     }
 
-    function renderAutomatedProposalCard(divObj, prefilledTopic) {
-      const targetDiv = divObj || chatState.activeDivision || DIVISIONS[6];
-      const topic = prefilledTopic || `${targetDiv.shortName} — Technical Proposal & Proforma Quotation`;
+    function generateProposalRef(divObj) {
+      const yr = new Date().getFullYear();
+      const rand = String(Math.floor(1000 + Math.random() * 9000));
+      return `GF-RFP-${yr}-D${divObj ? divObj.num : "00"}-${rand}`;
+    }
+
+    function renderAutomatedProposalCard(divObj, prefilledTopic, defaultDocType) {
+      const targetDiv = divObj || chatState.activeDivision || DIVISIONS[0];
+      const topic = prefilledTopic || `${targetDiv.shortName} — Technical & Financial Proposal`;
+      const docType = defaultDocType || "Technical & Financial Proposal";
 
       const card = document.createElement("div");
       card.className = "gf-chat-proposal-card";
@@ -775,18 +806,28 @@
           `<option value="${escapeHtml(d.name)}" ${d.id === targetDiv.id ? "selected" : ""}>Division ${d.num}: ${escapeHtml(d.shortName)}</option>`
       ).join("");
 
+      const docOptions = [
+        "Technical & Financial Proposal",
+        "Customized RFP / Tender Response",
+        "Formal KES Proforma Quotation",
+        "Calibration / Training Schedule & SLA"
+      ]
+        .map((t) => `<option value="${escapeHtml(t)}" ${t === docType ? "selected" : ""}>${escapeHtml(t)}</option>`)
+        .join("");
+
       card.innerHTML = `
-        <h4>Automated Proposal &amp; Specialist Routing</h4>
-        <p>Routes directly to <strong>${escapeHtml(targetDiv.lead)}</strong> &amp; MD/CEO Desk with instant confirmation.</p>
+        <h4>Proposal &amp; Customized RFP Request (MD Review Gate)</h4>
+        <p>Pre-drafted from our <strong>Division ${targetDiv.num}</strong> pack and routed to our <strong>Managing Director &amp; Technical Desk</strong> for mandatory approval before release.</p>
         <form class="gf-inline-proposal-form">
           <select name="division" aria-label="Select Division">${divOptions}</select>
-          <input name="proposal_topic" type="text" required value="${escapeHtml(topic)}" placeholder="Proposal / Request Subject" />
+          <select name="document_type" aria-label="Document Type">${docOptions}</select>
+          <input name="proposal_topic" type="text" required value="${escapeHtml(topic)}" placeholder="Proposal / RFP Subject" />
           <input name="name" type="text" required placeholder="Your Full Name *" />
           <input name="organization" type="text" required placeholder="Organization / County / NGO *" />
           <input name="email" type="email" required placeholder="Your Email Address *" />
           <input name="phone" type="tel" required placeholder="Phone / WhatsApp (+254...) *" />
-          <textarea name="details" rows="2" placeholder="Project location, site size, equipment model, or timeline..."></textarea>
-          <button type="submit" class="btn btn-green btn-sm" style="width:100%;">Submit Automated Proposal Request</button>
+          <textarea name="details" rows="2" placeholder="RFP deadline, project site, acreage/km, equipment model, or deliverables..."></textarea>
+          <button type="submit" class="btn btn-green btn-sm" style="width:100%;">Route to MD Desk for Proposal Approval</button>
           <div class="form-status" style="margin-top:6px; font-size:0.75rem;"></div>
         </form>
       `;
@@ -799,26 +840,45 @@
         const btn = inlineForm.querySelector('button[type="submit"]');
         const statusEl = inlineForm.querySelector(".form-status");
         btn.disabled = true;
-        btn.textContent = "Routing Proposal Request...";
+        btn.textContent = "Routing to MD Approval Queue...";
 
         const fd = new FormData(inlineForm);
         const chosenDivName = fd.get("division") || targetDiv.name;
         const matchedDiv = DIVISIONS.find((d) => d.name === chosenDivName) || targetDiv;
+        const chosenDocType = fd.get("document_type") || docType;
+        const proposalRef = generateProposalRef(matchedDiv);
         const chatContext = chatState.history
           .slice(-6)
           .map((h) => `${h.role.toUpperCase()}: ${h.text}`)
           .join(" || ");
 
+        const preDraftedSummary = [
+          `PROPOSAL REF: ${proposalRef}`,
+          `DOCUMENT TYPE: ${chosenDocType}`,
+          `DIVISION: ${matchedDiv.name}`,
+          `DESKTOP WORD TEMPLATE (.docx): GeoFrontier-7-Division-Proposals-and-RFPs\\Editable-Word-DOCX\\${matchedDiv.docxTemplate}`,
+          `DESKTOP BRANDED PDF (.pdf): GeoFrontier-7-Division-Proposals-and-RFPs\\Branded-PDF-Templates\\${matchedDiv.pdfTemplate}`,
+          `2026 GUIDE PRICING: ${matchedDiv.pricing}`,
+          `STANDARD DELIVERABLES: ${matchedDiv.deliverables}`,
+          `NEXT ACTION FOR MD: Review client scope below, open the matching .docx template or MD Proposal Studio on your Desktop, adjust KES totals/terms if needed, and reply directly to ${fd.get("email")} or WhatsApp ${fd.get("phone")}.`
+        ].join("\n");
+
         const payload = {
-          "form-name": "client-desk-automated-proposal",
+          "form-name": `Client Desk ${chosenDocType}`,
+          proposal_ref: proposalRef,
+          approval_status: "PENDING MD/CEO REVIEW & SIGN-OFF",
+          document_type: chosenDocType,
           division: chosenDivName,
           assigned_specialist: matchedDiv.lead,
+          recommended_word_template: matchedDiv.docxTemplate,
+          recommended_pdf_template: matchedDiv.pdfTemplate,
           proposal_topic: fd.get("proposal_topic") || topic,
           name: fd.get("name"),
           organization: fd.get("organization"),
           email: fd.get("email"),
           phone: fd.get("phone"),
           message: fd.get("details") || topic,
+          pre_drafted_dossier_brief: preDraftedSummary,
           chat_summary: chatContext || "Initiated directly from Client Desk Chatbot"
         };
 
@@ -826,19 +886,19 @@
           const ok = await submitLeadPayload(payload);
           if (ok) {
             statusEl.className = "form-status success";
-            statusEl.textContent = `Logged & routed to ${matchedDiv.lead}. You will receive your formal proposal within 1 business day.`;
+            statusEl.textContent = `Queued for MD Approval (${proposalRef}). Formal approved proposal will be dispatched within 1 business day.`;
             inlineForm.querySelectorAll("input, select, textarea, button").forEach((el) => {
               el.disabled = true;
             });
             addMessage(
               "bot",
-              `<strong>Proposal Request Logged!</strong> Your request for <strong>${escapeHtml(payload.proposal_topic)}</strong> has been routed to <strong>${escapeHtml(matchedDiv.lead)}</strong> and our Nairobi Executive Desk. You will receive your formal proposal within 1 business day. If you would like immediate live follow-up, you can continue directly with our Front Office on WhatsApp below.`,
+              `<strong>Proposal Dossier Queued for Executive Review (${escapeHtml(proposalRef)})</strong><br/>Your <strong>${escapeHtml(chosenDocType)}</strong> request for <strong>${escapeHtml(payload.proposal_topic)}</strong> has been matched to our <strong>Division ${matchedDiv.num}</strong> package and routed directly to our <strong>Managing Director &amp; Technical Desk</strong> for mandatory review and approval before release. You will receive your formally approved proposal within 1 business day.`,
               {
                 links: [
                   {
-                    label: "Continue with our Front Office on WhatsApp (+254 715 789 681)",
+                    label: "Follow Up with Executive Desk on WhatsApp (+254 715 789 681)",
                     href: buildWhatsAppEscalationUrl(
-                      `${payload.proposal_topic} | Client: ${payload.name} (${payload.organization})`
+                      `Ref ${proposalRef} | ${chosenDocType}: ${payload.proposal_topic} | Client: ${payload.name} (${payload.organization})`
                     ),
                     external: true,
                     wa: true
@@ -853,10 +913,10 @@
         } catch {
           statusEl.className = "form-status error";
           statusEl.innerHTML = `Could not submit automatically. <a href="${buildWhatsAppEscalationUrl(
-            fd.get("proposal_topic")
-          )}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Send directly via WhatsApp &rarr;</a>`;
+            `${proposalRef} | ${fd.get("proposal_topic")}`
+          )}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">Send directly to MD Desk via WhatsApp &rarr;</a>`;
           btn.disabled = false;
-          btn.textContent = "Retry Automated Proposal Request";
+          btn.textContent = "Retry Routing to MD Desk";
         }
       });
     }
@@ -867,6 +927,7 @@
         divId: d.id
       }));
       chips.push({ label: "Request Automated Proposal", action: "proposal", green: true });
+      chips.push({ label: "Request Customized RFP / Tender", action: "rfp", green: true });
       chips.push({ label: "2026 Price Catalog (PDF)", action: "catalog", green: true });
       return chips;
     }
@@ -973,13 +1034,15 @@
         );
         return;
       }
-      if (chip.action === "proposal") {
-        const divObj = chatState.activeDivision || DIVISIONS[6];
+      if (chip.action === "proposal" || chip.action === "rfp") {
+        const divObj = chatState.activeDivision || DIVISIONS[0];
+        const isRfp = chip.action === "rfp";
+        const defaultType = isRfp ? "Customized RFP / Tender Response" : "Technical & Financial Proposal";
         addMessage(
           "bot",
-          `Certainly! Complete this quick automated request below—it will immediately route your inquiry for <strong>${escapeHtml(chip.topic || divObj.shortName)}</strong> to <strong>${escapeHtml(divObj.lead)}</strong> &amp; our Nairobi Executive Desk:`
+          `Certainly! Complete this request below to queue your <strong>${escapeHtml(defaultType)}</strong> for <strong>${escapeHtml(chip.topic || divObj.shortName)}</strong>. Every proposal passes through our <strong>Managing Director &amp; Technical Desk</strong> for mandatory review and final approval before release:`
         );
-        renderAutomatedProposalCard(divObj, chip.topic);
+        renderAutomatedProposalCard(divObj, chip.topic, defaultType);
         return;
       }
       if (chip.query) {
@@ -1028,13 +1091,14 @@
         return;
       }
 
-      // 2. Automated Proposal / Quote / Booking intent (e.g., "request proposal for climate risk assessment")
-      const isProposalIntent = /\b(proposal|quote|quotation|proforma|rfq|tender|book|booking|schedule|enroll|enrol|consultation|hire|engage)\b/i.test(q);
+      // 2. Automated Proposal / Customized RFP / Quote / Booking intent
+      const isProposalIntent = /\b(proposal|rfp|eoi|tor|bid|quote|quotation|proforma|rfq|tender|book|booking|schedule|enroll|enrol|consultation|hire|engage)\b/i.test(q);
+      const isRfpExplicit = /\b(rfp|tender|eoi|tor|bid)\b/i.test(q);
       const detectedDiv = detectDivisionFromText(q) || chatState.activeDivision;
 
       if (isProposalIntent && detectedDiv) {
         chatState.activeDivision = detectedDiv;
-        let customTopic = `${detectedDiv.shortName} — Technical Proposal & Quotation`;
+        let customTopic = `${detectedDiv.shortName} — ${isRfpExplicit ? "Customized RFP Response" : "Technical & Financial Proposal"}`;
         if (/climate\s*risk|adaptation/i.test(q)) {
           customTopic = "Climate Change Risk Assessment & Adaptation Proposal";
         } else if (/\b(eia|esia|nema|audit)\b/i.test(q)) {
@@ -1053,12 +1117,12 @@
 
         addMessage(
           "bot",
-          `I can automate that right away! For <strong>${escapeHtml(customTopic)}</strong> under <strong>${escapeHtml(detectedDiv.name)}</strong>, your request routes directly to <strong>${escapeHtml(detectedDiv.lead)}</strong>.<span class="gf-msg-meta">${escapeHtml(detectedDiv.pricing)}</span>Fill in your contact details below to trigger an instant automated proposal request (or jump to the division page):`,
+          `We have our pre-drafted <strong>Division ${detectedDiv.num}</strong> package ready for <strong>${escapeHtml(customTopic)}</strong>.<span class="gf-msg-meta">${escapeHtml(detectedDiv.pricing)}</span>Complete the form below to route your brief directly to our <strong>Managing Director &amp; Technical Desk</strong> for mandatory review and final approval before release:`,
           {
             links: [{ label: detectedDiv.pageLabel + " →", href: detectedDiv.page }]
           }
         );
-        renderAutomatedProposalCard(detectedDiv, customTopic);
+        renderAutomatedProposalCard(detectedDiv, customTopic, isRfpExplicit ? "Customized RFP / Tender Response" : "Technical & Financial Proposal");
         return;
       }
 
