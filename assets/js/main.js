@@ -1581,12 +1581,16 @@
       metricObs.observe(impactSec);
     }
 
-    // 3. Interactive Dynamic Regional Operations Map
+    // 3. Real Interactive Regional Operations Map (Leaflet OSM + Esri Satellite & Country Boundaries)
     const mapWrap = document.getElementById("regionalOpsMap");
     if (!mapWrap) return;
 
     const HUBS = {
       nairobi: {
+        label: "Nairobi HQ & Lab",
+        country: "Kenya",
+        coords: [-1.2921, 36.8219],
+        zoom: 7,
         kicker: "Regional Headquarters • Calibration & Dispatch",
         title: "Nairobi Technical Lab, RTK Showroom & GIS Academy",
         img: "assets/images/calibration-lab-real.jpg",
@@ -1595,6 +1599,10 @@
         cta: "Explore Nairobi Lab →"
       },
       homabay: {
+        label: "Homa Bay & Victory Farms",
+        country: "Kenya (Lake Victoria Basin)",
+        coords: [-0.5273, 34.4571],
+        zoom: 8,
         kicker: "County Spatial Planning & 100+ Acre UAV Mapping",
         title: "Homa Bay County GIS Officers & Victory Farms (Homa Hills)",
         img: "assets/images/robotic-corridor-field.jpg",
@@ -1602,23 +1610,23 @@
         href: "about.html#track-record",
         cta: "View Track Record →"
       },
-      zimbabwe: {
-        kicker: "Cross-Border Commercial UAV Capacity",
-        title: "Hands-On UAV Drone Training Mission in Zimbabwe",
-        img: "assets/images/drone-hub.jpg",
-        desc: "Delivered specialized commercial drone flight operations, RTK mission planning, and photogrammetry data-processing training in Zimbabwe, proving GeoFrontier's Southern Africa mobilization capability.",
-        href: "drone-hub.html#flight-training",
-        cta: "Explore Drone Training →"
-      },
       coast: {
-        kicker: "Nationwide Kenya • Infrastructure, Forests & EIA",
-        title: "Coastal Corridors, Forest Mapping & NEMA Due Diligence",
+        label: "Mombasa & Indian Ocean Coast",
+        country: "Kenya Coast",
+        coords: [-4.0435, 39.6682],
+        zoom: 7,
+        kicker: "Nationwide Kenya • Coastal Corridors & NEMA EIA",
+        title: "Indian Ocean Coastline, Corridors & NEMA Due Diligence",
         img: "assets/images/eia-nema-field.jpg",
-        desc: "Supporting road corridor UAV mapping, environmental baselines, water utility PostGIS/MVT informatics, and NEMA EIA/ESIA & climate adaptation studies across all 47 Kenyan counties.",
+        desc: "Supporting road corridor UAV mapping, coastal infrastructure surveys, water utility PostGIS/MVT informatics, and NEMA EIA/ESIA & climate adaptation studies across all 47 Kenyan counties.",
         href: "climate-environmental.html",
         cta: "Explore EIA & Water GIS →"
       },
       uganda: {
+        label: "Uganda (Kampala)",
+        country: "Uganda",
+        coords: [0.3476, 32.5825],
+        zoom: 7,
         kicker: "East Africa Supply & Field Engineering",
         title: "Uganda RTK Equipment Dispatch, Spares & GIS Support",
         img: "assets/images/real/equip-5.jpg",
@@ -1626,7 +1634,23 @@
         href: "rtk-shop.html",
         cta: "Browse RTK Stock →"
       },
+      rwanda: {
+        label: "Rwanda (Kigali)",
+        country: "Rwanda",
+        coords: [-1.9441, 30.0619],
+        zoom: 7,
+        kicker: "East Africa Spatial Systems & Capacity Building",
+        title: "Rwanda Enterprise GIS, Drone Mapping & Academy Cohorts",
+        img: "assets/images/digital-water-utility.jpg",
+        desc: "Supporting Rwandan spatial planning, digital water utility informatics, PostGIS/Web GIS architecture, and hybrid/onsite Advanced GIS & Remote Sensing executive training.",
+        href: "training.html",
+        cta: "View GIS Academy →"
+      },
       tanzania: {
+        label: "Tanzania",
+        country: "Tanzania",
+        coords: [-6.1630, 35.7516],
+        zoom: 6,
         kicker: "East Africa Geodetic & Mapping Corridors",
         title: "Tanzania Surveying Hardware, Calibration & Remote Sensing",
         img: "assets/images/climate-risk-adaptation.jpg",
@@ -1634,37 +1658,44 @@
         href: "institutional.html",
         cta: "Institutional Portal →"
       },
-      rwanda: {
-        kicker: "East Africa Spatial Systems & Capacity Building",
-        title: "Rwanda Enterprise GIS, Drone Mapping & Academy Cohorts",
-        img: "assets/images/digital-water-utility.jpg",
-        desc: "Supporting Rwandan spatial planning, digital water utility informatics, PostGIS/Web GIS architecture, and hybrid/onsite Advanced GIS & Remote Sensing executive training.",
-        href: "training.html",
-        cta: "View GIS Academy →"
+      zimbabwe: {
+        label: "Zimbabwe (Harare)",
+        country: "Zimbabwe",
+        coords: [-17.8292, 31.0522],
+        zoom: 6,
+        kicker: "Cross-Border Commercial UAV Capacity",
+        title: "Hands-On UAV Drone Training Mission in Zimbabwe",
+        img: "assets/images/drone-hub.jpg",
+        desc: "Delivered specialized commercial drone flight operations, RTK mission planning, and photogrammetry data-processing training in Zimbabwe, proving GeoFrontier's Southern Africa mobilization capability.",
+        href: "drone-hub.html#flight-training",
+        cta: "Explore Drone Training →"
       }
     };
 
-    const hubKeys = Object.keys(HUBS);
-    const pins = mapWrap.querySelectorAll(".ops-pin[data-ops-hub]");
     const btns = mapWrap.querySelectorAll(".ops-hub-btn[data-ops-hub]");
+    const layerBtns = mapWrap.querySelectorAll(".ops-layer-btn[data-map-layer]");
+    const resetBtn = document.getElementById("opsMapResetBtn");
+    const coordEl = document.getElementById("opsCoordReadout");
     const elKicker = document.getElementById("opsSpotKicker");
     const elTitle = document.getElementById("opsSpotTitle");
     const elImg = document.getElementById("opsSpotImg");
     const elDesc = document.getElementById("opsSpotDesc");
     const elCta = document.getElementById("opsSpotCta");
 
-    let activeIdx = 0;
-    let mapHovered = false;
-    let mapTimer = null;
+    let mapInstance = null;
+    const markers = {};
 
-    function setHub(key) {
+    function formatCoord(lat, lng) {
+      const latDir = lat >= 0 ? "N" : "S";
+      const lngDir = lng >= 0 ? "E" : "W";
+      return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
+    }
+
+    function updateSpotlight(key, flyToHub) {
       const data = HUBS[key];
       if (!data) return;
-      activeIdx = Math.max(0, hubKeys.indexOf(key));
 
-      pins.forEach((p) => p.classList.toggle("active", p.dataset.opsHub === key));
       btns.forEach((b) => b.classList.toggle("active", b.dataset.opsHub === key));
-
       if (elKicker) elKicker.textContent = data.kicker;
       if (elTitle) elTitle.textContent = data.title;
       if (elImg) {
@@ -1676,49 +1707,142 @@
         elCta.href = data.href;
         elCta.textContent = data.cta;
       }
-    }
+      if (coordEl) {
+        coordEl.textContent = `WGS84 • ${data.label}: ${formatCoord(data.coords[0], data.coords[1])}`;
+      }
 
-    function nextHubLoop() {
-      clearTimeout(mapTimer);
-      if (reduced || mapHovered) return;
-      mapTimer = setTimeout(() => {
-        setHub(hubKeys[(activeIdx + 1) % hubKeys.length]);
-        nextHubLoop();
-      }, 6500);
-    }
-
-    pins.forEach((pin) => {
-      pin.addEventListener("click", () => {
-        setHub(pin.dataset.opsHub);
-        nextHubLoop();
+      Object.entries(markers).forEach(([k, mk]) => {
+        const isActive = k === key;
+        mk.setStyle({
+          radius: isActive ? 9 : 7,
+          fillColor: isActive ? "#0284c7" : "#0f766e",
+          color: "#ffffff",
+          weight: isActive ? 3 : 2,
+          fillOpacity: 0.96
+        });
+        if (isActive) mk.bringToFront();
       });
-      pin.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setHub(pin.dataset.opsHub);
-          nextHubLoop();
+
+      if (flyToHub && mapInstance) {
+        mapInstance.flyTo(data.coords, data.zoom, { duration: 0.75 });
+        if (markers[key]) markers[key].openPopup();
+      }
+    }
+
+    const mapContainer = document.getElementById("gfRegionalLeafletMap");
+    if (mapContainer && typeof window.L !== "undefined") {
+      const L = window.L;
+      mapInstance = L.map(mapContainer, {
+        center: [-4.5, 34.8],
+        zoom: 4,
+        minZoom: 3,
+        maxZoom: 16,
+        scrollWheelZoom: false
+      });
+
+      // Layer 1: OpenStreetMap (accurate international boundaries, Indian Ocean coast, Great Lakes & cities)
+      const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "&copy; OpenStreetMap contributors"
+      });
+
+      // Layer 2: Esri World Imagery Satellite + Reference Boundaries & Place Labels
+      const esriSatImagery = L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 18,
+          attribution: "Imagery &copy; Esri, Maxar, Earthstar Geographics"
+        }
+      );
+      const esriBoundariesOverlay = L.tileLayer(
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 18,
+          attribution: "Boundaries &copy; Esri"
+        }
+      );
+      const satelliteGroup = L.layerGroup([esriSatImagery, esriBoundariesOverlay]);
+
+      // Start with OSM Boundaries by default
+      osmLayer.addTo(mapInstance);
+
+      // Fit cleanly across all 7 real geodetic deployment points (Kenya, Uganda, Rwanda, Tanzania, Zimbabwe)
+      const allCoords = Object.values(HUBS).map((h) => h.coords);
+      const regionalBounds = L.latLngBounds(allCoords).pad(0.18);
+      mapInstance.fitBounds(regionalBounds);
+
+      // Add static geodetic deployment dots inside exact country boundaries
+      Object.entries(HUBS).forEach(([key, hub]) => {
+        const isPrimary = key === "nairobi";
+        const marker = L.circleMarker(hub.coords, {
+          radius: isPrimary ? 9 : 7,
+          fillColor: isPrimary ? "#0284c7" : "#0f766e",
+          color: "#ffffff",
+          weight: isPrimary ? 3 : 2,
+          opacity: 1,
+          fillOpacity: 0.96
+        }).addTo(mapInstance);
+
+        marker.bindTooltip(hub.label, {
+          direction: "top",
+          offset: [0, -8]
+        });
+        marker.bindPopup(
+          `<strong>${escapeHtml(hub.label)}</strong>${escapeHtml(hub.country)}<br/><span style="color:#7dd3fc;font-size:0.74rem;">${formatCoord(
+            hub.coords[0],
+            hub.coords[1]
+          )}</span>`
+        );
+        marker.on("click", () => {
+          updateSpotlight(key, false);
+        });
+        markers[key] = marker;
+      });
+
+      // Live cursor coordinate readout
+      mapInstance.on("mousemove", (e) => {
+        if (coordEl) {
+          coordEl.textContent = `WGS84 Cursor: ${formatCoord(e.latlng.lat, e.latlng.lng)}`;
         }
       });
-    });
+
+      // Basemap switcher: OSM Boundaries <-> Satellite (+ Borders)
+      layerBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.mapLayer;
+          layerBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          if (target === "satellite") {
+            if (mapInstance.hasLayer(osmLayer)) mapInstance.removeLayer(osmLayer);
+            if (!mapInstance.hasLayer(satelliteGroup)) satelliteGroup.addTo(mapInstance);
+          } else {
+            if (mapInstance.hasLayer(satelliteGroup)) mapInstance.removeLayer(satelliteGroup);
+            if (!mapInstance.hasLayer(osmLayer)) osmLayer.addTo(mapInstance);
+          }
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          mapInstance.closePopup();
+          mapInstance.fitBounds(regionalBounds, { animate: true });
+          if (coordEl) {
+            coordEl.textContent = "WGS84 • Full East & Southern Africa Operational Extent";
+          }
+        });
+      }
+    }
 
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        setHub(btn.dataset.opsHub);
-        nextHubLoop();
+        updateSpotlight(btn.dataset.opsHub, true);
       });
     });
 
-    mapWrap.addEventListener("mouseenter", () => {
-      mapHovered = true;
-      clearTimeout(mapTimer);
-    });
-    mapWrap.addEventListener("mouseleave", () => {
-      mapHovered = false;
-      nextHubLoop();
-    });
-
-    setHub("nairobi");
-    nextHubLoop();
+    updateSpotlight("nairobi", false);
   }
 
   initHeroShowcase();

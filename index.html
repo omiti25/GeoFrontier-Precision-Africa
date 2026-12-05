@@ -18,7 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261205d" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205e" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -816,70 +817,23 @@
       </div>
     </div>
 
-    <!-- Interactive Dynamic Regional Operations Map -->
+    <!-- Interactive Regional Operations Map (Real Country Boundaries: OSM + Satellite) -->
     <div class="ops-map-grid gf-reveal" id="regionalOpsMap">
       <div class="ops-map-panel">
         <div class="ops-map-head">
-          <strong>Live East &amp; Southern Africa Deployment Radar</strong>
-          <span><span class="hero-live-dot" style="width:7px;height:7px;"></span> Click any active hub to inspect</span>
+          <div>
+            <strong>East &amp; Southern Africa Deployment Map</strong>
+            <div style="font-size:0.74rem; color:#bae6fd; margin-top:2px;">Accurate country boundaries, Indian Ocean coast &amp; Great Lakes &bull; Click any dot</div>
+          </div>
+          <div class="ops-layer-switcher" role="group" aria-label="Switch map basemap layer">
+            <button type="button" class="ops-layer-btn active" data-map-layer="osm" aria-pressed="true">OSM Boundaries</button>
+            <button type="button" class="ops-layer-btn" data-map-layer="satellite" aria-pressed="false">Satellite</button>
+            <button type="button" class="ops-layer-btn ghost" id="opsMapResetBtn" title="Show full East &amp; Southern Africa extent">Reset View</button>
+          </div>
         </div>
-        <div class="ops-svg-wrap">
-          <svg class="ops-map-svg" viewBox="0 0 560 280" role="img" aria-label="Interactive regional deployment map showing Nairobi HQ, Homa Bay, Coastal Corridors, Uganda, Tanzania, Rwanda, and Zimbabwe">
-            <g stroke="rgba(125,211,252,0.11)" stroke-width="1">
-              <line x1="0" y1="56" x2="560" y2="56" />
-              <line x1="0" y1="112" x2="560" y2="112" />
-              <line x1="0" y1="168" x2="560" y2="168" />
-              <line x1="0" y1="224" x2="560" y2="224" />
-              <line x1="93" y1="0" x2="93" y2="280" />
-              <line x1="186" y1="0" x2="186" y2="280" />
-              <line x1="280" y1="0" x2="280" y2="280" />
-              <line x1="373" y1="0" x2="373" y2="280" />
-              <line x1="466" y1="0" x2="466" y2="280" />
-            </g>
-            <path d="M210,36 L345,28 L430,82 L416,158 L352,216 L282,256 L220,248 L194,186 L154,132 L166,76 Z" fill="rgba(14,165,233,0.12)" stroke="rgba(125,211,252,0.34)" stroke-width="1.4" />
-            <path class="ops-route-line" d="M332,118 Q282,92 256,104" />
-            <path class="ops-route-line" d="M332,118 Q368,136 392,150" />
-            <path class="ops-route-line" d="M332,118 Q272,62 214,82" />
-            <path class="ops-route-line" d="M332,118 Q240,126 184,126" />
-            <path class="ops-route-line" d="M332,118 Q336,162 320,186" />
-            <path class="ops-route-line" d="M332,118 Q284,198 250,236" />
-
-            <g class="ops-pin active" data-ops-hub="nairobi" transform="translate(332,118)" tabindex="0" role="button" aria-label="Nairobi HQ and Calibration Lab">
-              <circle class="ops-pin-ring" r="14" />
-              <circle class="ops-pin-core" r="6.5" />
-              <text class="ops-pin-label" x="14" y="4">Nairobi HQ &amp; Lab</text>
-            </g>
-            <g class="ops-pin" data-ops-hub="homabay" transform="translate(256,104)" tabindex="0" role="button" aria-label="Homa Bay County and Victory Farms">
-              <circle class="ops-pin-ring" r="12" />
-              <circle class="ops-pin-core" r="5.5" />
-              <text class="ops-pin-label" x="-112" y="-10">Homa Bay &amp; Victory Farms</text>
-            </g>
-            <g class="ops-pin" data-ops-hub="coast" transform="translate(392,150)" tabindex="0" role="button" aria-label="Mombasa and Coastal Corridors">
-              <circle class="ops-pin-ring" r="11" />
-              <circle class="ops-pin-core" r="5" />
-              <text class="ops-pin-label" x="12" y="4">Coast &amp; Corridors</text>
-            </g>
-            <g class="ops-pin" data-ops-hub="uganda" transform="translate(214,82)" tabindex="0" role="button" aria-label="Uganda Operations">
-              <circle class="ops-pin-ring" r="11" />
-              <circle class="ops-pin-core" r="5" />
-              <text class="ops-pin-label" x="-64" y="-8">Uganda</text>
-            </g>
-            <g class="ops-pin" data-ops-hub="rwanda" transform="translate(184,126)" tabindex="0" role="button" aria-label="Rwanda GIS and Equipment Dispatch">
-              <circle class="ops-pin-ring" r="11" />
-              <circle class="ops-pin-core" r="5" />
-              <text class="ops-pin-label" x="-64" y="4">Rwanda</text>
-            </g>
-            <g class="ops-pin" data-ops-hub="tanzania" transform="translate(320,186)" tabindex="0" role="button" aria-label="Tanzania Cross-Border Surveys">
-              <circle class="ops-pin-ring" r="11" />
-              <circle class="ops-pin-core" r="5" />
-              <text class="ops-pin-label" x="12" y="5">Tanzania</text>
-            </g>
-            <g class="ops-pin" data-ops-hub="zimbabwe" transform="translate(250,236)" tabindex="0" role="button" aria-label="Zimbabwe Commercial UAV Training">
-              <circle class="ops-pin-ring" r="12" />
-              <circle class="ops-pin-core" r="5.5" />
-              <text class="ops-pin-label" x="12" y="4">Zimbabwe &bull; UAV Training</text>
-            </g>
-          </svg>
+        <div class="ops-leaflet-shell">
+          <div id="gfRegionalLeafletMap" class="gf-leaflet-map" role="region" aria-label="Interactive OpenStreetMap and Satellite map showing GeoFrontier Precision Africa deployment hubs in Kenya, Uganda, Tanzania, Rwanda, and Zimbabwe"></div>
+          <div class="ops-coord-readout" id="opsCoordReadout">WGS84 &bull; Nairobi HQ: 1.2921&deg; S, 36.8219&deg; E</div>
         </div>
       </div>
 
@@ -1594,7 +1548,8 @@
   <span>Client Desk</span>
 </a>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261205d"></script>
+<script src="assets/js/main.js?v=20261205e"></script>
 </body>
 </html>
