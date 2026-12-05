@@ -1591,9 +1591,11 @@
         country: "Kenya",
         coords: [-1.2921, 36.8219],
         zoom: 7,
+        kicker: "Regional HQ • Calibration & Dispatch",
         title: "Nairobi Technical Lab, RTK Showroom & GIS Academy",
         img: "assets/images/calibration-lab-real.jpg",
-        desc: "24–48 hr RTK calibration, total station collimation, OEM spares dispatch across all 47 counties, and GIS Academy cohorts.",
+        desc: "Local RTK GNSS baseline calibration, optical total station collimation, OEM spares supply, and executive GIS cohorts serving all 47 Kenyan counties.",
+        delivery: "24–48 hour Nairobi workbench turnaround with traceable calibration certificates, pre-configured Kenya CORS setups, and nationwide dispatch.",
         href: "calibration.html",
         cta: "Explore Nairobi Lab →"
       },
@@ -1602,9 +1604,11 @@
         country: "Kenya",
         coords: [-0.5273, 34.4571],
         zoom: 8,
+        kicker: "County Spatial Planning & 100+ Acre UAV Mapping",
         title: "Homa Bay County GIS Officers & Victory Farms (Homa Hills)",
         img: "assets/images/robotic-corridor-field.jpg",
-        desc: "Trained Homa Bay County GIS officers, supported the Municipal Spatial Plan, and mapped 100+ acres by UAV for Victory Farms.",
+        desc: "Trained Homa Bay County GIS officers, supported the Municipal Spatial Plan and 1,672-project GPS audit, and mapped over 100 acres for Victory Farms around Homa Hills.",
+        delivery: "Delivered via onsite county QGIS/PostGIS workshops, field RTK control networks, and centimeter-grade UAV orthomosaics and contours.",
         href: "about.html#track-record",
         cta: "View Track Record →"
       },
@@ -1613,9 +1617,11 @@
         country: "Kenya Coast",
         coords: [-4.0435, 39.6682],
         zoom: 7,
+        kicker: "Coastal Corridors, Water GIS & NEMA EIA",
         title: "Indian Ocean Coastline, Corridors & NEMA Due Diligence",
         img: "assets/images/eia-nema-field.jpg",
-        desc: "Coastal corridor UAV surveys, Digital Water PostGIS/MVT utility systems, and full-cycle NEMA EIA/ESIA due diligence.",
+        desc: "Coastal road corridor UAV surveys, Digital Water PostGIS/MVT utility networks, and full-cycle NEMA EIA/ESIA environmental due diligence.",
+        delivery: "Executed by combined UAV flight crews, PostGIS spatial engineers, and NEMA-registered Lead Environmental Experts.",
         href: "climate-environmental.html",
         cta: "Explore EIA & Water GIS →"
       },
@@ -1624,9 +1630,11 @@
         country: "Uganda",
         coords: [0.3476, 32.5825],
         zoom: 7,
+        kicker: "East Africa Supply & Field Engineering",
         title: "Uganda RTK Equipment Dispatch, Spares & GIS Support",
         img: "assets/images/real/equip-5.jpg",
-        desc: "Supply of bench-checked RTK GNSS kits, optical total stations, OEM batteries, and remote sensing advisory.",
+        desc: "Supplied bench-checked RTK GNSS kits, optical total stations, genuine OEM batteries, and remote sensing technical advisory for Ugandan survey teams.",
+        delivery: "Pre-calibrated in our Nairobi lab, dispatched via cross-border courier with remote NTRIP/UHF setup and warranty backstopping.",
         href: "rtk-shop.html",
         cta: "Browse RTK Stock →"
       },
@@ -1635,9 +1643,11 @@
         country: "Rwanda",
         coords: [-1.9441, 30.0619],
         zoom: 7,
+        kicker: "Enterprise GIS & Capacity Building",
         title: "Rwanda Enterprise GIS, Drone Mapping & Academy Cohorts",
         img: "assets/images/digital-water-utility.jpg",
-        desc: "Enterprise PostGIS/Web GIS platforms, water utility informatics, and practical Advanced GIS & Remote Sensing cohorts.",
+        desc: "Supported enterprise PostGIS/Web GIS platforms, water utility spatial workflows, and practical Advanced GIS & Remote Sensing cohorts.",
+        delivery: "Delivered through hands-on hybrid/onsite technical labs, serverless spatial database architectures, and live dataset exercises.",
         href: "training.html",
         cta: "View GIS Academy →"
       },
@@ -1646,9 +1656,11 @@
         country: "Tanzania",
         coords: [-6.1630, 35.7516],
         zoom: 6,
+        kicker: "Cross-Border Geodetic & Earth Observation",
         title: "Tanzania Surveying Hardware, Calibration & Remote Sensing",
         img: "assets/images/climate-risk-adaptation.jpg",
-        desc: "RTK GNSS supply, traceable instrument calibration, satellite Earth Observation, and climate risk assessments.",
+        desc: "Delivered RTK GNSS hardware, traceable instrument calibration, satellite Earth Observation workflows, and climate vulnerability assessments.",
+        delivery: "Executed via bench-verified hardware supply, satellite Sentinel-2/GEE pipelines, and structured technical handover reports.",
         href: "institutional.html",
         cta: "Institutional Portal →"
       },
@@ -1657,9 +1669,11 @@
         country: "Zimbabwe",
         coords: [-17.8292, 31.0522],
         zoom: 6,
+        kicker: "Southern Africa Commercial UAV Capacity",
         title: "Commercial UAV Drone Training — Zimbabwe",
         img: "assets/images/drone-hub.jpg",
-        desc: "Hands-on commercial drone flight operations, RTK mission planning, and photogrammetry processing training.",
+        desc: "Delivered hands-on commercial drone flight operations, RTK mission planning, and aerial photogrammetry processing training in Zimbabwe.",
+        delivery: "Mobilized GeoFrontier UAV instructors onsite for live airfield flights, RTK base linking, and end-to-end orthomosaic & DTM production.",
         href: "drone-hub.html#flight-training",
         cta: "Explore Drone Training →"
       }
@@ -1669,6 +1683,12 @@
     const layerBtns = mapWrap.querySelectorAll(".ops-layer-btn[data-map-layer]");
     const resetBtn = document.getElementById("opsMapResetBtn");
     const coordEl = document.getElementById("opsCoordReadout");
+    const elKicker = document.getElementById("opsSpotKicker");
+    const elTitle = document.getElementById("opsSpotTitle");
+    const elImg = document.getElementById("opsSpotImg");
+    const elDesc = document.getElementById("opsSpotDesc");
+    const elDelivery = document.getElementById("opsSpotDelivery");
+    const elCta = document.getElementById("opsSpotCta");
 
     let mapInstance = null;
     const markers = {};
@@ -1684,6 +1704,18 @@
       if (!data) return;
 
       btns.forEach((b) => b.classList.toggle("active", b.dataset.opsHub === key));
+      if (elKicker) elKicker.textContent = data.kicker;
+      if (elTitle) elTitle.textContent = data.title;
+      if (elImg) {
+        elImg.src = data.img;
+        elImg.alt = data.title;
+      }
+      if (elDesc) elDesc.innerHTML = `<strong>What We Did:</strong> ${escapeHtml(data.desc)}`;
+      if (elDelivery) elDelivery.innerHTML = `<strong>How We Delivered It:</strong> ${escapeHtml(data.delivery)}`;
+      if (elCta) {
+        elCta.href = data.href;
+        elCta.textContent = data.cta;
+      }
       if (coordEl) {
         coordEl.textContent = `${data.label}: ${formatCoord(data.coords[0], data.coords[1])}`;
       }

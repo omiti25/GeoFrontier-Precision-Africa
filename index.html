@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261205h" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205i" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -787,7 +787,7 @@
         <span class="card-kicker green">Operational Delivery Breakdown</span>
         <h3 style="margin:4px 0 8px; font-size:1.1rem;">Where Our Clients Engage GeoFrontier Most</h3>
         <p style="font-size:0.88rem; color:var(--ink-muted); margin:0 0 14px;">
-          Our combined hardware, Nairobi calibration workbench, UAV flight operations, and institutional GIS capacity model keeps projects running from acquisition to certified spatial output.
+          Combined hardware supply, Nairobi calibration lab, UAV flight operations, and institutional GIS capacity from acquisition to certified spatial output.
         </p>
         <div class="region-pills">
           <span class="region-pill">Kenya &bull; 47 Counties</span>
@@ -817,29 +817,47 @@
       </div>
     </div>
 
-    <!-- Interactive Regional Operations Map (OSM + Satellite) -->
-    <div class="ops-map-full gf-reveal" id="regionalOpsMap">
+    <!-- Compact Square Regional Map (Left) + Project Details & Delivery Card (Right) -->
+    <div class="ops-map-grid gf-reveal" id="regionalOpsMap">
       <div class="ops-map-panel">
         <div class="ops-map-head">
-          <strong>East &amp; Southern Africa Operations Map</strong>
+          <strong>East &amp; Southern Africa</strong>
           <div class="ops-layer-switcher" role="group" aria-label="Switch map basemap layer">
             <button type="button" class="ops-layer-btn active" data-map-layer="osm" aria-pressed="true">OSM</button>
             <button type="button" class="ops-layer-btn" data-map-layer="satellite" aria-pressed="false">Satellite</button>
             <button type="button" class="ops-layer-btn ghost" id="opsMapResetBtn" title="Reset map view">Reset</button>
           </div>
         </div>
-        <div class="ops-hub-pills ops-hub-pills-dark" id="opsHubButtons">
-          <button type="button" class="ops-hub-btn active" data-ops-hub="nairobi">Nairobi HQ</button>
-          <button type="button" class="ops-hub-btn" data-ops-hub="homabay">Homa Bay</button>
-          <button type="button" class="ops-hub-btn" data-ops-hub="coast">Mombasa Coast</button>
-          <button type="button" class="ops-hub-btn" data-ops-hub="uganda">Uganda</button>
-          <button type="button" class="ops-hub-btn" data-ops-hub="rwanda">Rwanda</button>
-          <button type="button" class="ops-hub-btn" data-ops-hub="tanzania">Tanzania</button>
-          <button type="button" class="ops-hub-btn" data-ops-hub="zimbabwe">Zimbabwe</button>
-        </div>
         <div class="ops-leaflet-shell">
-          <div id="gfRegionalLeafletMap" class="gf-leaflet-map" role="region" aria-label="Interactive OpenStreetMap and Satellite map showing GeoFrontier Precision Africa operations in Kenya, Uganda, Tanzania, Rwanda, and Zimbabwe"></div>
+          <div id="gfRegionalLeafletMap" class="gf-leaflet-map" role="region" aria-label="Interactive OpenStreetMap and Satellite map showing GeoFrontier Precision Africa project locations"></div>
           <div class="ops-coord-readout" id="opsCoordReadout">1.2921&deg; S, 36.8219&deg; E</div>
+        </div>
+      </div>
+
+      <div class="ops-detail-card" id="opsDetailCard">
+        <div>
+          <div class="ops-hub-pills" id="opsHubButtons">
+            <button type="button" class="ops-hub-btn active" data-ops-hub="nairobi">Nairobi HQ</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="homabay">Homa Bay</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="coast">Mombasa Coast</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="uganda">Uganda</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="rwanda">Rwanda</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="tanzania">Tanzania</button>
+            <button type="button" class="ops-hub-btn" data-ops-hub="zimbabwe">Zimbabwe</button>
+          </div>
+          <span class="card-kicker green" id="opsSpotKicker">Regional HQ &bull; Calibration &amp; Dispatch</span>
+          <h3 id="opsSpotTitle" style="margin:4px 0 6px; font-size:1.1rem;">Nairobi Technical Lab, RTK Showroom &amp; GIS Academy</h3>
+          <img class="ops-spotlight-photo" id="opsSpotImg" src="assets/images/calibration-lab-real.jpg" alt="GeoFrontier Nairobi calibration workbench" />
+          <p id="opsSpotDesc" style="font-size:0.86rem; color:var(--ink-secondary); margin:0 0 8px; line-height:1.52;">
+            <strong>What We Did:</strong> Local RTK GNSS baseline calibration, optical total station collimation, OEM spares supply, and executive GIS cohorts serving all 47 Kenyan counties.
+          </p>
+          <p id="opsSpotDelivery" style="font-size:0.84rem; color:var(--ink-muted); margin:0 0 12px; line-height:1.5;">
+            <strong>How We Delivered It:</strong> 24–48 hour Nairobi workbench turnaround with traceable calibration certificates, pre-configured Kenya CORS setups, and nationwide dispatch.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; padding-top:10px; border-top:1px solid var(--border-subtle);">
+          <a href="calibration.html" class="btn btn-primary btn-sm" id="opsSpotCta">Explore Nairobi Lab &rarr;</a>
+          <a href="institutional.html#proposal" class="btn btn-outline btn-sm">Request Project Quote</a>
         </div>
       </div>
     </div>
@@ -1555,6 +1573,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261205h"></script>
+<script src="assets/js/main.js?v=20261205i"></script>
 </body>
 </html>
