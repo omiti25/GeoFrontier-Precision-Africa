@@ -1,0 +1,9 @@
+.git
+.git/**
+.gitignore
+.assetsignore
+.netlify
+.netlify/**
+netlify.toml
+wrangler.jsonc
+README.md
