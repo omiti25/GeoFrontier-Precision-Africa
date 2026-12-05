@@ -3419,6 +3419,27 @@ a.brand-chip:hover {
   gap: 6px;
 }
 
+.ops-map-full {
+  margin-top: 22px;
+}
+
+.ops-hub-pills-dark {
+  margin-bottom: 12px;
+}
+
+.ops-hub-pills-dark .ops-hub-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(125, 211, 252, 0.28);
+  color: #dbeafe;
+}
+
+.ops-hub-pills-dark .ops-hub-btn.active,
+.ops-hub-pills-dark .ops-hub-btn:hover {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
 .ops-leaflet-shell {
   position: relative;
   border-radius: 14px;
@@ -3429,7 +3450,7 @@ a.brand-chip:hover {
 
 .gf-leaflet-map {
   width: 100%;
-  height: 390px;
+  height: 455px;
   z-index: 1;
 }
 
