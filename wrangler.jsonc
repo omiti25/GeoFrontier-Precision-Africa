@@ -1,0 +1,8 @@
+{
+  "name": "shrill-frog-620a",
+  "compatibility_date": "2026-12-05",
+  "keep_vars": true,
+  "assets": {
+    "directory": "."
+  }
+}
