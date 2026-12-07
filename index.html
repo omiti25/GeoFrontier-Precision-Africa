@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -243,8 +243,9 @@
             <span>Technical Lab, Live Online, Hybrid &amp; Onsite Institutional</span>
           </a>
           <div class="dropdown-footer">
-            <a href="training.html">View All Advanced Courses &rarr;</a>
-            <a href="institutional.html#proposal">Commission a GIS Project</a>
+            <a href="#gis-webmap-lab">Interactive GIS Web Map &rarr;</a>
+            <a href="training.html">All 11 Academy Tracks</a>
+            <a href="#case-studies">Verified Case Studies</a>
           </div>
         </div>
       </div>
@@ -1122,6 +1123,150 @@
         </div>
       </article>
     </div>
+
+    <!-- Interactive Technical GIS Web Map Sandbox (Illustrative Sample Layers) -->
+    <div class="gfwm-wrap gf-reveal" id="gis-webmap-lab" aria-label="Interactive Sample Technical GIS Web Map">
+      <div class="gfwm-header">
+        <div>
+          <span class="gfwm-eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            Interactive Web GIS Sandbox &bull; Illustrative Technical Demo
+          </span>
+          <h3 class="gfwm-title">Explore Sample GIS Layers, Baselines &amp; Utility Networks</h3>
+          <p class="gfwm-subtitle">Toggle sample PostGIS/GeoJSON layers, inspect vector attributes, switch basemaps, adjust transparency, and measure live geodesic distances directly in your browser.</p>
+        </div>
+        <div class="gfwm-header-actions">
+          <span class="gfwm-demo-badge">Sample Demo Vectors Only</span>
+          <a href="institutional.html#proposal" class="btn btn-green btn-sm">Request Custom Web GIS &rarr;</a>
+        </div>
+      </div>
+
+      <div class="gfwm-studio">
+        <!-- Sidebar: Layer Manager + Opacity + Feature Attribute Inspector -->
+        <aside class="gfwm-sidebar" aria-label="GIS Layer Controls and Attribute Inspector">
+          <div class="gfwm-panel-label">
+            <span>Sample Vector Layers (4)</span>
+            <button type="button" class="gfwm-mini-link" id="gfwmToggleAllBtn">Show All</button>
+          </div>
+
+          <div class="gfwm-layer-list" id="gfwmLayerList">
+            <div class="gfwm-layer-item active" data-wm-layer="uav">
+              <label class="gfwm-layer-check">
+                <input type="checkbox" data-wm-toggle="uav" checked />
+                <span class="gfwm-swatch" style="background:#10b981;"></span>
+                <span class="gfwm-layer-meta">
+                  <strong>UAV Corridor &amp; RTK Grid</strong>
+                  <small>Sample AOI, flightlines, 6 GCPs &amp; contours</small>
+                </span>
+              </label>
+              <button type="button" class="gfwm-fly-btn" data-wm-fly="uav" title="Zoom to UAV Corridor sample">Fly</button>
+            </div>
+
+            <div class="gfwm-layer-item active" data-wm-layer="water">
+              <label class="gfwm-layer-check">
+                <input type="checkbox" data-wm-toggle="water" checked />
+                <span class="gfwm-swatch" style="background:#38bdf8;"></span>
+                <span class="gfwm-layer-meta">
+                  <strong>Water Utility DMA / NRW</strong>
+                  <small>Sample DN200/DN90 pipes, valves &amp; meters</small>
+                </span>
+              </label>
+              <button type="button" class="gfwm-fly-btn" data-wm-fly="water" title="Zoom to Water DMA sample">Fly</button>
+            </div>
+
+            <div class="gfwm-layer-item active" data-wm-layer="forest">
+              <label class="gfwm-layer-check">
+                <input type="checkbox" data-wm-toggle="forest" checked />
+                <span class="gfwm-swatch" style="background:#84cc16;"></span>
+                <span class="gfwm-layer-meta">
+                  <strong>REDD+ Canopy &amp; NDVI</strong>
+                  <small>Sample canopy classes &amp; stream buffer</small>
+                </span>
+              </label>
+              <button type="button" class="gfwm-fly-btn" data-wm-fly="forest" title="Zoom to REDD+ Canopy sample">Fly</button>
+            </div>
+
+            <div class="gfwm-layer-item active" data-wm-layer="cors">
+              <label class="gfwm-layer-check">
+                <input type="checkbox" data-wm-toggle="cors" checked />
+                <span class="gfwm-swatch" style="background:#f59e0b;"></span>
+                <span class="gfwm-layer-meta">
+                  <strong>GNSS / RTK Control Net</strong>
+                  <small>Sample static baselines &amp; UHF rings</small>
+                </span>
+              </label>
+              <button type="button" class="gfwm-fly-btn" data-wm-fly="cors" title="Zoom to GNSS Control sample">Fly</button>
+            </div>
+          </div>
+
+          <div class="gfwm-opacity-box">
+            <div class="gfwm-panel-label" style="margin-bottom:6px;">
+              <label for="gfwmOpacityRange">Overlay Opacity</label>
+              <strong id="gfwmOpacityVal">85%</strong>
+            </div>
+            <input type="range" id="gfwmOpacityRange" min="30" max="100" step="5" value="85" aria-label="Adjust GIS overlay opacity" />
+          </div>
+
+          <div class="gfwm-inspector" id="gfwmInspector" aria-live="polite">
+            <div class="gfwm-panel-label" style="margin-bottom:8px;">
+              <span>Feature Attribute Inspector</span>
+              <span class="gfwm-tag-demo">DEMO</span>
+            </div>
+            <div class="gfwm-inspector-body" id="gfwmInspectorBody">
+              <p class="gfwm-inspector-empty">Click any <strong>pipe, valve, GCP marker, corridor line, NDVI polygon, or control pillar</strong> on the map to inspect its sample engineering attributes.</p>
+              <div class="gfwm-kv-grid">
+                <div><span>CRS Output</span><strong>WGS84 / UTM 37S</strong></div>
+                <div><span>Formats</span><strong>PostGIS / MVT / DXF</strong></div>
+                <div><span>Active Layers</span><strong id="gfwmActiveCount">4 / 4</strong></div>
+                <div><span>Sample Mode</span><strong>Synthetic GeoJSON</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="gfwm-disclaimer">
+            <strong>Illustrative Technical Demo:</strong> Synthetic sample vectors illustrating GeoFrontier&rsquo;s UAV photogrammetry, PostGIS/MVT water utility, Sentinel-2 REDD+, and GNSS control deliverables. No confidential client or county government records are displayed.
+          </p>
+        </aside>
+
+        <!-- Main Map Stage -->
+        <div class="gfwm-stage">
+          <div class="gfwm-toolbar">
+            <div class="gfwm-btn-group" role="group" aria-label="Switch GIS sandbox basemap">
+              <button type="button" class="gfwm-tool-btn active" data-wm-basemap="satellite" aria-pressed="true">Satellite</button>
+              <button type="button" class="gfwm-tool-btn" data-wm-basemap="osm" aria-pressed="false">OSM</button>
+              <button type="button" class="gfwm-tool-btn" data-wm-basemap="light" aria-pressed="false">Light GIS</button>
+            </div>
+            <div class="gfwm-btn-group" role="group" aria-label="GIS map tools">
+              <button type="button" class="gfwm-tool-btn" id="gfwmMeasureBtn" aria-pressed="false" title="Click points on map to measure geodesic distance">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                Measure
+              </button>
+              <button type="button" class="gfwm-tool-btn ghost" id="gfwmClearMeasureBtn" hidden>Clear</button>
+              <button type="button" class="gfwm-tool-btn ghost" id="gfwmFitAllBtn" title="Reset view to all 4 sample layers">Fit All</button>
+            </div>
+          </div>
+
+          <div class="gfwm-map-shell">
+            <div id="gfWebMapLab" class="gfwm-leaflet-canvas" role="region" aria-label="Interactive Leaflet technical GIS demo map with toggleable sample layers"></div>
+            <div class="gfwm-measure-pill" id="gfwmMeasurePill" hidden aria-live="polite">
+              Click map to start measuring &bull; Total: <strong>0 m</strong>
+            </div>
+          </div>
+
+          <div class="gfwm-statusbar">
+            <span id="gfwmWgsReadout">WGS84: 1.2520&deg; S, 36.7920&deg; E</span>
+            <span id="gfwmUtmReadout">UTM 37S: 254,320 E, 9,861,540 N</span>
+            <span id="gfwmZoomReadout">Zoom: 12</span>
+            <span class="gfwm-legend-inline">
+              <i><em style="background:#10b981;"></em>UAV</i>
+              <i><em style="background:#38bdf8;"></em>Water</i>
+              <i><em style="background:#84cc16;"></em>NDVI</i>
+              <i><em style="background:#f59e0b;"></em>GNSS</i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1273,25 +1418,209 @@
       </div>
     </div>
 
-    <!-- Highlighted Public-Sector, Agribusiness & Regional Track Record -->
-    <div style="margin-top:38px; padding-top:34px; border-top:1px solid rgba(255,255,255,0.14);">
-      <span class="eyebrow eyebrow-dark" style="margin-bottom:16px;">Selected Field, County &amp; International Engagements</span>
-      <div class="grid-3">
-        <div class="step-card" style="background:rgba(14,165,233,0.1); border-color:rgba(125,211,252,0.28); color:#fff;">
-          <span class="step-num">County Spatial Planning &amp; Training</span>
-          <h3 style="color:#fff; margin-top:0;">Homa Bay County GIS Officers &amp; Municipal Spatial Plan</h3>
-          <p style="color:#d2e7f6; font-size:0.88rem; margin:0;">Trained <strong>County Government of Homa Bay</strong> GIS officers and supported municipal spatial planning, parcel digitization, and a GPS-verified spatial audit of 1,672 public projects.</p>
+    <!-- Verified Project Case Studies (Expandable & Filterable) -->
+    <div id="case-studies" class="cs-section">
+      <div class="cs-head">
+        <div>
+          <span class="eyebrow eyebrow-dark" style="margin-bottom:8px;">Verified Field, County &amp; Regional Track Record</span>
+          <h3 class="cs-heading">Documented Project Case Studies</h3>
+          <p class="cs-sub">Real engagements delivered across Kenyan counties, agribusiness, forestry, infrastructure, and cross-border training cohorts. Expand any card for technical scope and deliverables.</p>
         </div>
-        <div class="step-card green" style="background:rgba(16,185,129,0.1); border-color:rgba(110,231,183,0.28); color:#fff;">
-          <span class="step-num">Commercial UAV Mapping &bull; 100+ Acres</span>
-          <h3 style="color:#fff; margin-top:0;">Victory Farms Aerial Drone Survey — Homa Hills</h3>
-          <p style="color:#d2e7f6; font-size:0.88rem; margin:0;">Executed precision UAV drone mapping covering <strong>over 100 acres for Victory Farms around Homa Hills, Homa Bay</strong>, delivering high-resolution orthomosaics and terrain models for site operations.</p>
+        <div class="cs-filters" role="group" aria-label="Filter verified case studies by category">
+          <button type="button" class="cs-filter-btn active" data-cs-filter="all" aria-pressed="true">All (6)</button>
+          <button type="button" class="cs-filter-btn" data-cs-filter="county" aria-pressed="false">County &amp; GIS</button>
+          <button type="button" class="cs-filter-btn" data-cs-filter="uav" aria-pressed="false">UAV &amp; Mapping</button>
+          <button type="button" class="cs-filter-btn" data-cs-filter="eia" aria-pressed="false">EIA &amp; Forestry</button>
+          <button type="button" class="cs-filter-btn" data-cs-filter="training" aria-pressed="false">Training</button>
         </div>
-        <div class="step-card" style="background:rgba(14,165,233,0.1); border-color:rgba(125,211,252,0.28); color:#fff;">
-          <span class="step-num">Cross-Border Capacity &bull; East &amp; Southern Africa</span>
-          <h3 style="color:#fff; margin-top:0;">UAV Drone Training in Zimbabwe &amp; Regional Projects</h3>
-          <p style="color:#d2e7f6; font-size:0.88rem; margin:0;">Delivered hands-on commercial <strong>UAV drone training in Zimbabwe</strong> alongside RTK supply, calibration, and geospatial mapping engagements across Kenya, Uganda, Tanzania, and Rwanda.</p>
-        </div>
+      </div>
+
+      <div class="grid-3 cs-grid" id="csGrid">
+        <!-- Case 01 -->
+        <article class="cs-card" data-cs-cat="county training">
+          <div class="cs-card-top">
+            <span class="cs-kicker sky">County Government &bull; Kenya</span>
+            <h4>Homa Bay Municipal Spatial Plan &amp; GIS Training</h4>
+            <p class="cs-summary">Technical support on the Homa Bay Municipality Local Physical &amp; Land Use Development Plan (LPLUDP), parcel digitization, and hands-on training of county GIS officers.</p>
+            <div class="cs-chips">
+              <span>LPLUDP</span><span>GIS &amp; Academy</span><span>County Gov</span>
+            </div>
+          </div>
+          <div class="cs-details" id="cs-detail-1" hidden>
+            <div class="cs-detail-row">
+              <strong>Scope &amp; Execution</strong>
+              <p>Land-use mapping, parcel digitization, topology validation, cartographic atlas production, and onsite practical QGIS/PostGIS workshops for county GIS officers.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Verified Deliverables</strong>
+              <p>Topology-checked parcel layers, zoning maps, printable planning atlas, and a trained municipal GIS technical unit.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Core Stack</strong>
+              <p>QGIS, ArcGIS Pro, PostGIS, Arc1960 / UTM 36S datum workflows.</p>
+            </div>
+            <a href="institutional.html#proposal" class="cs-cta-link">Request Similar Proposal &rarr;</a>
+          </div>
+          <button type="button" class="cs-toggle-btn" aria-expanded="false" aria-controls="cs-detail-1">
+            <span>View Technical Brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </article>
+
+        <!-- Case 02 -->
+        <article class="cs-card" data-cs-cat="county">
+          <div class="cs-card-top">
+            <span class="cs-kicker green">Public Audit &bull; Homa Bay County</span>
+            <h4>GPS-Verified Audit of 1,672 Public Projects</h4>
+            <p class="cs-summary">Systematic field verification and geospatial mapping of 1,672 county public infrastructure projects using GNSS positioning and mobile GIS data collection.</p>
+            <div class="cs-chips green">
+              <span>1,672 Projects</span><span>GNSS Audit</span><span>Mobile GIS</span>
+            </div>
+          </div>
+          <div class="cs-details" id="cs-detail-2" hidden>
+            <div class="cs-detail-row">
+              <strong>Scope &amp; Execution</strong>
+              <p>Designed and executed a county-wide GPS-enabled field survey and spatial auditing workflow for transparent executive project verification, monitoring, and accountability.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Verified Deliverables</strong>
+              <p>Geotagged 1,672-project master spatial register, structured status attributes, quality-checked coordinates, and ward-level distribution maps.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Core Stack</strong>
+              <p>GNSS field positioning, mobile GIS capture, PostGIS / GeoPackage audit QA.</p>
+            </div>
+            <a href="institutional.html#proposal" class="cs-cta-link">Request Similar Proposal &rarr;</a>
+          </div>
+          <button type="button" class="cs-toggle-btn" aria-expanded="false" aria-controls="cs-detail-2">
+            <span>View Technical Brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </article>
+
+        <!-- Case 03 -->
+        <article class="cs-card" data-cs-cat="uav">
+          <div class="cs-card-top">
+            <span class="cs-kicker green">Commercial Agribusiness &bull; Homa Hills</span>
+            <h4>Victory Farms &mdash; 100+ Acre Aerial UAV Survey</h4>
+            <p class="cs-summary">Precision commercial UAV drone mapping covering over 100 acres around Homa Hills using RTK/PPK photogrammetry workflows for farm expansion and layout engineering.</p>
+            <div class="cs-chips green">
+              <span>100+ Acres</span><span>UAV RTK</span><span>Contours</span>
+            </div>
+          </div>
+          <div class="cs-details" id="cs-detail-3" hidden>
+            <div class="cs-detail-row">
+              <strong>Scope &amp; Execution</strong>
+              <p>Autonomous RTK/PPK photogrammetry flights paired with ground control verification to map terrain slopes, drainage paths, and operational site boundaries ahead of schedule.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Verified Deliverables</strong>
+              <p>Centimeter-grade GeoTIFF orthomosaics, elevation contour sets, and DSM/DTM terrain models ready for civil engineering layout design.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Core Stack</strong>
+              <p>Enterprise RTK UAV, GNSS ground control, photogrammetry pipeline (GeoTIFF / DXF).</p>
+            </div>
+            <a href="institutional.html#proposal" class="cs-cta-link">Request Similar Proposal &rarr;</a>
+          </div>
+          <button type="button" class="cs-toggle-btn" aria-expanded="false" aria-controls="cs-detail-3">
+            <span>View Technical Brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </article>
+
+        <!-- Case 04 -->
+        <article class="cs-card" data-cs-cat="uav county">
+          <div class="cs-card-top">
+            <span class="cs-kicker sky">Special Economic Zone &bull; Kenya</span>
+            <h4>Riwa Special Economic Zone (SEZ) Mapping</h4>
+            <p class="cs-summary">High-resolution topographic and aerial spatial mapping supporting infrastructure master planning, engineering parcel demarcation, and development feasibility.</p>
+            <div class="cs-chips">
+              <span>Aerial Mapping</span><span>Topography</span><span>PDP Datasets</span>
+            </div>
+          </div>
+          <div class="cs-details" id="cs-detail-4" hidden>
+            <div class="cs-detail-row">
+              <strong>Scope &amp; Execution</strong>
+              <p>Drone topographical mapping and preparation of Part Development Plan (PDP) spatial datasets to guide utilities routing, parcel subdivision, and civil engineering design.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Verified Deliverables</strong>
+              <p>High-density topographic base maps, elevation surfaces, PDP spatial layers, and CAD-ready DXF contours.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Core Stack</strong>
+              <p>UAV photogrammetry, RTK GNSS control, AutoCAD DXF / GIS shapefiles.</p>
+            </div>
+            <a href="institutional.html#proposal" class="cs-cta-link">Request Similar Proposal &rarr;</a>
+          </div>
+          <button type="button" class="cs-toggle-btn" aria-expanded="false" aria-controls="cs-detail-4">
+            <span>View Technical Brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </article>
+
+        <!-- Case 05 -->
+        <article class="cs-card" data-cs-cat="eia">
+          <div class="cs-card-top">
+            <span class="cs-kicker green">Forestry &amp; Infrastructure &bull; Kenya</span>
+            <h4>KFS Forest Monitoring &amp; Sino Hydro ESIA Surveys</h4>
+            <p class="cs-summary">National forest cover &amp; REDD+ Earth Observation monitoring alongside Kenya Forest Service, plus civil topographical &amp; hydrological ESIA surveys (Sino Hydro).</p>
+            <div class="cs-chips green">
+              <span>REDD+ / KFS</span><span>ESIA Topo</span><span>Hydrology</span>
+            </div>
+          </div>
+          <div class="cs-details" id="cs-detail-5" hidden>
+            <div class="cs-detail-row">
+              <strong>Scope &amp; Execution</strong>
+              <p>Multi-temporal satellite land-cover classification and deforestation tracking for forest conservation, complemented by precision topographical and hydrological field baselines for infrastructure ESIAs.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Verified Deliverables</strong>
+              <p>Multi-temporal LULC maps, watershed profiles, flood/drought risk layers, ESIA spatial baselines, and verified survey logs.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Core Stack</strong>
+              <p>Sentinel-2, Landsat, Google Earth Engine, GNSS/RTK, EMCA/NEMA workflows (Lead Expert Reg. No. 1857).</p>
+            </div>
+            <a href="institutional.html#proposal" class="cs-cta-link">Request Similar Proposal &rarr;</a>
+          </div>
+          <button type="button" class="cs-toggle-btn" aria-expanded="false" aria-controls="cs-detail-5">
+            <span>View Technical Brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </article>
+
+        <!-- Case 06 -->
+        <article class="cs-card" data-cs-cat="training uav">
+          <div class="cs-card-top">
+            <span class="cs-kicker sky">Cross-Border &bull; Southern &amp; East Africa</span>
+            <h4>Commercial UAV Pilot Training &mdash; Zimbabwe &amp; Region</h4>
+            <p class="cs-summary">Mobilised GeoFrontier UAV instructors internationally to deliver hands-on commercial drone flight operations, RTK mission planning, and photogrammetry training.</p>
+            <div class="cs-chips">
+              <span>Zimbabwe</span><span>UG / TZ / RW</span><span>UAV Training</span>
+            </div>
+          </div>
+          <div class="cs-details" id="cs-detail-6" hidden>
+            <div class="cs-detail-row">
+              <strong>Scope &amp; Execution</strong>
+              <p>Onsite airfield flight drills, pre-flight safety checklists, autonomous RTK/PPK grid planning, and complete desktop photogrammetry processing across Zimbabwe and East African cohorts.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Verified Deliverables</strong>
+              <p>Field-certified commercial mapping operators, mission SOP manuals, and live orthomosaic/DTM processing workflows.</p>
+            </div>
+            <div class="cs-detail-row">
+              <strong>Core Stack</strong>
+              <p>Enterprise RTK UAV platforms, DJI Terra / Pix4D, KCAA-aligned competency standards.</p>
+            </div>
+            <a href="drone-hub.html#flight-training" class="cs-cta-link">Explore Pilot Cohorts &rarr;</a>
+          </div>
+          <button type="button" class="cs-toggle-btn" aria-expanded="false" aria-controls="cs-detail-6">
+            <span>View Technical Brief</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </article>
       </div>
     </div>
   </div>
@@ -1579,6 +1908,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261207c"></script>
+<script src="assets/js/main.js?v=20261207d"></script>
 </body>
 </html>
