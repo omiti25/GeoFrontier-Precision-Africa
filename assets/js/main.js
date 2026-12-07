@@ -12,7 +12,7 @@
       id: "div1",
       num: "01",
       shortName: "RTK & Equipment Sales",
-      name: "Division 01: RTK GNSS, Total Stations & Equipment Sales",
+      name: "RTK GNSS, Total Stations & Equipment Sales",
       lead: "our Equipment Procurement & Survey Technologies Desk",
       deskLabel: "Equipment Procurement & Survey Technologies Desk",
       page: "rtk-shop.html",
@@ -37,7 +37,7 @@
       id: "div2",
       num: "02",
       shortName: "Calibration & Repairs Lab",
-      name: "Division 02: Instrumentation Calibration & Repairs Lab",
+      name: "Accredited Calibration & Repairs Lab",
       lead: "our Instrumentation Calibration & Repairs Specialist",
       deskLabel: "Instrumentation Calibration & Repairs Specialist",
       page: "calibration.html",
@@ -61,7 +61,7 @@
       id: "div3",
       num: "03",
       shortName: "Drone Hub & Pilot Training",
-      name: "Division 03: Enterprise Drone Hub & KCAA Pilot Training",
+      name: "Enterprise Drone Hub & KCAA Pilot Training",
       lead: "our Enterprise Drone Hub & Commercial Pilot Operations Specialist",
       deskLabel: "Enterprise Drone Hub & Commercial Pilot Operations",
       page: "drone-hub.html",
@@ -85,7 +85,7 @@
       id: "div4",
       num: "04",
       shortName: "Advanced GIS Academy",
-      name: "Division 04: Advanced GIS & Remote Sensing Academy",
+      name: "GeoFrontier GIS Academy",
       lead: "our Advanced GIS Academy & Capacity Building Lead",
       deskLabel: "Advanced GIS Academy & Capacity Building Desk",
       page: "training.html",
@@ -109,7 +109,7 @@
       id: "div5",
       num: "05",
       shortName: "GIS, LIMS & Cartography",
-      name: "Division 05: Enterprise GIS, LIMS/EDAMS & Precision Cartography",
+      name: "Enterprise GIS, LIMS/EDAMS & Precision Cartography",
       lead: "our Chief GIS & Spatial Systems Engineer",
       deskLabel: "Chief GIS & Spatial Systems Engineer",
       page: "climate-environmental.html#gis-cartography",
@@ -133,7 +133,7 @@
       id: "div6",
       num: "06",
       shortName: "UAV Mapping, LiDAR & EO",
-      name: "Division 06: Aerial Photogrammetry, Corridor Mapping & LiDAR",
+      name: "Aerial Photogrammetry, Corridor Mapping & LiDAR",
       lead: "our Chief Remote Sensing & Photogrammetry Expert",
       deskLabel: "Chief Remote Sensing & Photogrammetry Expert",
       page: "drone-hub.html#sample-drone-data",
@@ -157,7 +157,7 @@
       id: "div7",
       num: "07",
       shortName: "EIA/ESIA, Climate & Water GIS",
-      name: "Division 07: EIA/ESIA, NEMA Audits, Climate Risk & Digital Water Informatics",
+      name: "EIA/ESIA, NEMA Audits, Climate Risk & Digital Water Informatics",
       lead: "our Head of Environmental Due Diligence, ESIA & Climate Risk (NEMA Lead Expert)",
       deskLabel: "Environmental Due Diligence, ESIA & Climate Risk (NEMA Lead Expert)",
       page: "climate-environmental.html",
@@ -1290,9 +1290,20 @@
     const hero = document.getElementById("heroShowcase");
     if (!hero) return;
 
+    const divIcons = {
+      rtk: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/><line x1="12" y1="14" x2="12" y2="21"/></svg>',
+      lab: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+      drone: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="7.8" y1="7.8" x2="10.5" y2="10.5"/><line x1="16.2" y1="7.8" x2="13.5" y2="10.5"/><line x1="7.8" y1="16.2" x2="10.5" y2="13.5"/><line x1="16.2" y1="16.2" x2="13.5" y2="13.5"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg>',
+      academy: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5"/></svg>',
+      gis: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+      lidar: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><polyline points="6 15 9.5 10.5 12.5 13.5 15.5 9.5 18 15"/></svg>',
+      eia: '<svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>'
+    };
+
     const slides = [
       {
-        kicker: "Division 01 • Survey Technologies",
+        icon: divIcons.rtk,
+        kicker: "Survey Technologies",
         badge: "In Stock • Bench-Checked in Nairobi",
         img: "assets/images/real/equip-5.jpg",
         title: "RTK GNSS Boxes, Total Stations & OEM Spares",
@@ -1302,17 +1313,19 @@
         cta: "Explore RTK & Shop →"
       },
       {
-        kicker: "Division 02 • Calibration & Repairs Lab",
+        icon: divIcons.lab,
+        kicker: "Calibration & Repairs Lab",
         badge: "24–48 Hr Nairobi Lab Turnaround",
         img: "assets/images/calibration-lab-real.jpg",
-        title: "RTK Baseline Verification, Collimation & OEM Repairs",
-        desc: "Traceable calibration certificates, IMU tilt alignment, UHF radio tuning, Total Station collimation, board-level diagnostics & annual fleet calibration contracts.",
+        title: "Accredited Calibration, Collimation & OEM Repairs",
+        desc: "Formal accredited calibration with traceable certificates alongside in-house verification, IMU tilt alignment, UHF tuning, Total Station collimation & annual fleet contracts.",
         rate: "RTK Calibration KES 14,000 / Unit",
         href: "calibration.html",
         cta: "Book Calibration Lab →"
       },
       {
-        kicker: "Division 03 • Enterprise Drone Hub",
+        icon: divIcons.drone,
+        kicker: "Enterprise Drone Hub",
         badge: "KCAA-Aligned Pilot Training & UAV QA",
         img: "assets/images/drone-hub.jpg",
         title: "Enterprise Mapping Drones & Commercial Pilot Cohorts",
@@ -1322,7 +1335,8 @@
         cta: "Enter Drone Hub →"
       },
       {
-        kicker: "Division 04 • GeoFrontier GIS Academy",
+        icon: divIcons.academy,
+        kicker: "GeoFrontier GIS Academy",
         badge: "11 Practical 5-Day & 2-Week Tracks",
         img: "assets/images/gis-training.jpg",
         title: "Advanced GIS, Remote Sensing & Geospatial AI Training",
@@ -1332,7 +1346,8 @@
         cta: "View 11 Academy Tracks →"
       },
       {
-        kicker: "Division 05 • Digital Systems & Water Informatics",
+        icon: divIcons.gis,
+        kicker: "Enterprise & Water GIS",
         badge: "Serverless PostGIS & Mapbox Vector Tiles",
         img: "assets/images/digital-water-utility.jpg",
         title: "Enterprise GIS, LIMS/EDAMS & Digital Water Utility GIS",
@@ -1342,7 +1357,8 @@
         cta: "Explore Digital Water GIS →"
       },
       {
-        kicker: "Division 06 • UAV Corridor Mapping & LiDAR",
+        icon: divIcons.lidar,
+        kicker: "UAV Corridor Mapping & LiDAR",
         badge: "Roads, 100+ Acre Farms & Forest Surveys",
         img: "assets/images/robotic-corridor-field.jpg",
         title: "Robotic Surveying, Corridor Mapping & Aerial LiDAR",
@@ -1352,7 +1368,8 @@
         cta: "View Mapping Outputs →"
       },
       {
-        kicker: "Division 07 • NEMA EIA, ESIA & Climate Risk",
+        icon: divIcons.eia,
+        kicker: "NEMA EIA, ESIA & Climate Risk",
         badge: "NEMA-Registered Lead Experts (EMCA)",
         img: "assets/images/eia-nema-field.jpg",
         title: "Environmental Due Diligence, Climate Adaptation & ESG",
@@ -1405,7 +1422,7 @@
         if (isActive) restartProgressBar(t);
       });
 
-      if (elKicker) elKicker.textContent = s.kicker;
+      if (elKicker) elKicker.innerHTML = s.icon + "<span>" + s.kicker + "</span>";
       if (elBadge) elBadge.textContent = s.badge;
       if (elImg) {
         elImg.src = s.img;
