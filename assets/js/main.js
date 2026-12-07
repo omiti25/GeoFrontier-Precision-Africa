@@ -21,7 +21,7 @@
       pdfTemplate: "DIV-01-RTK-GNSS-and-Survey-Equipment-Proposal-RFP-2026.pdf",
       summary:
         "We supply bench-checked GNSS/RTK receivers (SOUTH Galaxy G7, G1 Plus, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T), robotic and mechanical Total Stations (SOUTH NTS-362R6L, Leica TS07), enterprise mapping drones, and genuine OEM batteries, poles, and spare parts across Kenya and East Africa.",
-      pricing: "SOUTH G1 Plus Complete Box KES 698,000 | G7 IMU Box KES 948,000 | Standalone Rover KES 363,000 | Total Stations from KES 448,000 | OEM spares from KES 12,500.",
+      pricing: "SOUTH G1 Plus Complete Box KES 698,000 | G7 IMU Box KES 948,000 | Standalone Rover KES 363,000 | Total Stations from KES 448,000 | OEM spares from KES 5,500.",
       deliverables: "Pre-delivery Nairobi bench verification, calibration certificate, OEM warranty pack, SurvX/controller setup, and hands-on field commissioning.",
       qualifyPrompt:
         "To narrow down the exact proforma quote or customized RFP for you, which hardware category do you need?",
