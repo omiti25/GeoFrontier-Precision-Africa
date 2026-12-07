@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261207d" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261207e" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -243,8 +243,7 @@
             <span>Technical Lab, Live Online, Hybrid &amp; Onsite Institutional</span>
           </a>
           <div class="dropdown-footer">
-            <a href="#gis-webmap-lab">Interactive GIS Web Map &rarr;</a>
-            <a href="training.html">All 11 Academy Tracks</a>
+            <a href="training.html">View All Advanced Courses &rarr;</a>
             <a href="#case-studies">Verified Case Studies</a>
           </div>
         </div>
@@ -1124,149 +1123,6 @@
       </article>
     </div>
 
-    <!-- Interactive Technical GIS Web Map Sandbox (Illustrative Sample Layers) -->
-    <div class="gfwm-wrap gf-reveal" id="gis-webmap-lab" aria-label="Interactive Sample Technical GIS Web Map">
-      <div class="gfwm-header">
-        <div>
-          <span class="gfwm-eyebrow">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            Interactive Web GIS Sandbox &bull; Illustrative Technical Demo
-          </span>
-          <h3 class="gfwm-title">Explore Sample GIS Layers, Baselines &amp; Utility Networks</h3>
-          <p class="gfwm-subtitle">Toggle sample PostGIS/GeoJSON layers, inspect vector attributes, switch basemaps, adjust transparency, and measure live geodesic distances directly in your browser.</p>
-        </div>
-        <div class="gfwm-header-actions">
-          <span class="gfwm-demo-badge">Sample Demo Vectors Only</span>
-          <a href="institutional.html#proposal" class="btn btn-green btn-sm">Request Custom Web GIS &rarr;</a>
-        </div>
-      </div>
-
-      <div class="gfwm-studio">
-        <!-- Sidebar: Layer Manager + Opacity + Feature Attribute Inspector -->
-        <aside class="gfwm-sidebar" aria-label="GIS Layer Controls and Attribute Inspector">
-          <div class="gfwm-panel-label">
-            <span>Sample Vector Layers (4)</span>
-            <button type="button" class="gfwm-mini-link" id="gfwmToggleAllBtn">Show All</button>
-          </div>
-
-          <div class="gfwm-layer-list" id="gfwmLayerList">
-            <div class="gfwm-layer-item active" data-wm-layer="uav">
-              <label class="gfwm-layer-check">
-                <input type="checkbox" data-wm-toggle="uav" checked />
-                <span class="gfwm-swatch" style="background:#10b981;"></span>
-                <span class="gfwm-layer-meta">
-                  <strong>UAV Corridor &amp; RTK Grid</strong>
-                  <small>Sample AOI, flightlines, 6 GCPs &amp; contours</small>
-                </span>
-              </label>
-              <button type="button" class="gfwm-fly-btn" data-wm-fly="uav" title="Zoom to UAV Corridor sample">Fly</button>
-            </div>
-
-            <div class="gfwm-layer-item active" data-wm-layer="water">
-              <label class="gfwm-layer-check">
-                <input type="checkbox" data-wm-toggle="water" checked />
-                <span class="gfwm-swatch" style="background:#38bdf8;"></span>
-                <span class="gfwm-layer-meta">
-                  <strong>Water Utility DMA / NRW</strong>
-                  <small>Sample DN200/DN90 pipes, valves &amp; meters</small>
-                </span>
-              </label>
-              <button type="button" class="gfwm-fly-btn" data-wm-fly="water" title="Zoom to Water DMA sample">Fly</button>
-            </div>
-
-            <div class="gfwm-layer-item active" data-wm-layer="forest">
-              <label class="gfwm-layer-check">
-                <input type="checkbox" data-wm-toggle="forest" checked />
-                <span class="gfwm-swatch" style="background:#84cc16;"></span>
-                <span class="gfwm-layer-meta">
-                  <strong>REDD+ Canopy &amp; NDVI</strong>
-                  <small>Sample canopy classes &amp; stream buffer</small>
-                </span>
-              </label>
-              <button type="button" class="gfwm-fly-btn" data-wm-fly="forest" title="Zoom to REDD+ Canopy sample">Fly</button>
-            </div>
-
-            <div class="gfwm-layer-item active" data-wm-layer="cors">
-              <label class="gfwm-layer-check">
-                <input type="checkbox" data-wm-toggle="cors" checked />
-                <span class="gfwm-swatch" style="background:#f59e0b;"></span>
-                <span class="gfwm-layer-meta">
-                  <strong>GNSS / RTK Control Net</strong>
-                  <small>Sample static baselines &amp; UHF rings</small>
-                </span>
-              </label>
-              <button type="button" class="gfwm-fly-btn" data-wm-fly="cors" title="Zoom to GNSS Control sample">Fly</button>
-            </div>
-          </div>
-
-          <div class="gfwm-opacity-box">
-            <div class="gfwm-panel-label" style="margin-bottom:6px;">
-              <label for="gfwmOpacityRange">Overlay Opacity</label>
-              <strong id="gfwmOpacityVal">85%</strong>
-            </div>
-            <input type="range" id="gfwmOpacityRange" min="30" max="100" step="5" value="85" aria-label="Adjust GIS overlay opacity" />
-          </div>
-
-          <div class="gfwm-inspector" id="gfwmInspector" aria-live="polite">
-            <div class="gfwm-panel-label" style="margin-bottom:8px;">
-              <span>Feature Attribute Inspector</span>
-              <span class="gfwm-tag-demo">DEMO</span>
-            </div>
-            <div class="gfwm-inspector-body" id="gfwmInspectorBody">
-              <p class="gfwm-inspector-empty">Click any <strong>pipe, valve, GCP marker, corridor line, NDVI polygon, or control pillar</strong> on the map to inspect its sample engineering attributes.</p>
-              <div class="gfwm-kv-grid">
-                <div><span>CRS Output</span><strong>WGS84 / UTM 37S</strong></div>
-                <div><span>Formats</span><strong>PostGIS / MVT / DXF</strong></div>
-                <div><span>Active Layers</span><strong id="gfwmActiveCount">4 / 4</strong></div>
-                <div><span>Sample Mode</span><strong>Synthetic GeoJSON</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <p class="gfwm-disclaimer">
-            <strong>Illustrative Technical Demo:</strong> Synthetic sample vectors illustrating GeoFrontier&rsquo;s UAV photogrammetry, PostGIS/MVT water utility, Sentinel-2 REDD+, and GNSS control deliverables. No confidential client or county government records are displayed.
-          </p>
-        </aside>
-
-        <!-- Main Map Stage -->
-        <div class="gfwm-stage">
-          <div class="gfwm-toolbar">
-            <div class="gfwm-btn-group" role="group" aria-label="Switch GIS sandbox basemap">
-              <button type="button" class="gfwm-tool-btn active" data-wm-basemap="satellite" aria-pressed="true">Satellite</button>
-              <button type="button" class="gfwm-tool-btn" data-wm-basemap="osm" aria-pressed="false">OSM</button>
-              <button type="button" class="gfwm-tool-btn" data-wm-basemap="light" aria-pressed="false">Light GIS</button>
-            </div>
-            <div class="gfwm-btn-group" role="group" aria-label="GIS map tools">
-              <button type="button" class="gfwm-tool-btn" id="gfwmMeasureBtn" aria-pressed="false" title="Click points on map to measure geodesic distance">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
-                Measure
-              </button>
-              <button type="button" class="gfwm-tool-btn ghost" id="gfwmClearMeasureBtn" hidden>Clear</button>
-              <button type="button" class="gfwm-tool-btn ghost" id="gfwmFitAllBtn" title="Reset view to all 4 sample layers">Fit All</button>
-            </div>
-          </div>
-
-          <div class="gfwm-map-shell">
-            <div id="gfWebMapLab" class="gfwm-leaflet-canvas" role="region" aria-label="Interactive Leaflet technical GIS demo map with toggleable sample layers"></div>
-            <div class="gfwm-measure-pill" id="gfwmMeasurePill" hidden aria-live="polite">
-              Click map to start measuring &bull; Total: <strong>0 m</strong>
-            </div>
-          </div>
-
-          <div class="gfwm-statusbar">
-            <span id="gfwmWgsReadout">WGS84: 1.2520&deg; S, 36.7920&deg; E</span>
-            <span id="gfwmUtmReadout">UTM 37S: 254,320 E, 9,861,540 N</span>
-            <span id="gfwmZoomReadout">Zoom: 12</span>
-            <span class="gfwm-legend-inline">
-              <i><em style="background:#10b981;"></em>UAV</i>
-              <i><em style="background:#38bdf8;"></em>Water</i>
-              <i><em style="background:#84cc16;"></em>NDVI</i>
-              <i><em style="background:#f59e0b;"></em>GNSS</i>
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1908,6 +1764,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261207d"></script>
+<script src="assets/js/main.js?v=20261207e"></script>
 </body>
 </html>
