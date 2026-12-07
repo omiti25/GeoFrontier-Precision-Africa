@@ -1023,7 +1023,7 @@
           "Here is our complete <strong>2026 Equipment, Spares &amp; Services Price Catalog (PDF)</strong> covering RTK GNSS receivers, Total Stations, Enterprise Drones, Calibration Lab, all 11 GIS Academy tracks, Water Utility Informatics, and Division 07 NEMA EIA/ESIA pricing:",
           {
             links: [
-              { label: "Download 2026 Price Catalog (PDF) ↓", href: "GeoFrontier-Precision-Africa-Catalog-2026.pdf", external: true },
+              { label: "Download 2026 Price Catalog (PDF) ↓", href: "GeoFrontier-Precision-Africa-Catalog-2026.pdf?v=20261207", external: true },
               { label: "Open RTK & Tools Shop →", href: "rtk-shop.html" }
             ],
             chips: [
