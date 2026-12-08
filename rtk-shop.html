@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208a" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208b" />
 </head>
 <body>
 
@@ -39,7 +39,7 @@
         <div class="dropdown-panel">
           <a class="dropdown-link green-hover" href="about.html#who-we-are"><strong>Who We Are &amp; Mission</strong><span>Eastern Africa's geospatial precision partner</span></a>
           <a class="dropdown-link" href="about.html#management"><strong>Our Management &amp; Team of Experts</strong><span>Team of technical experts</span></a>
-          <a class="dropdown-link green-hover" href="about.html#track-record"><strong>Track Record</strong><span>County Gov. of Homa Bay Spatial Plan</span></a>
+          <a class="dropdown-link green-hover" href="about.html#track-record"><strong>Regional Geospatial Track Records</strong><span>Regional technical projects &amp; geospatial delivery</span></a>
           <a class="dropdown-link" href="about.html#careers"><strong>Careers &amp; Recruitment</strong><span>Drone pilots, GIS engineers &amp; calib techs</span></a>
         </div>
       </div>
@@ -151,6 +151,16 @@
         <button type="button" class="filter-pill" data-filter="software">GIS &amp; RS Software</button>
       </div>
       <button type="button" class="btn btn-green btn-sm" data-open-quote>Review Quote Basket (<span class="quote-count">0</span>)</button>
+      <div class="gf-search-row">
+        <div class="gf-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="catalogSearchInput" class="gf-search-input" placeholder="Search brand, model, channels, accuracy, or KES price..." aria-label="Search geospatial equipment catalog" />
+        </div>
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span class="gf-search-meta" id="catalogResultCount">Showing 14 of 14 items</span>
+          <a href="#spec-compare" class="btn btn-outline btn-sm">Compare Specs &darr;</a>
+        </div>
+      </div>
     </div>
 
     <!-- Section 1: RTK GNSS Receivers -->
@@ -516,6 +526,30 @@
         </div>
       </article>
     </div>
+
+    <!-- Side-by-Side Spec Comparator -->
+    <div class="gf-cmp-box" id="spec-compare">
+      <span class="eyebrow eyebrow-sky">Interactive Comparison</span>
+      <h2 class="section-title" style="margin:10px 0 4px; font-size:1.45rem;">Side-by-Side Hardware Spec Comparator</h2>
+      <p class="section-desc" style="margin:0;">Select up to three GNSS/RTK receivers or total stations to compare channels, tilt compensation, accuracy, and 2026 Kenyan catalog pricing.</p>
+
+      <div class="gf-cmp-controls">
+        <select id="cmpType" aria-label="Equipment category to compare">
+          <option value="rtk">RTK GNSS Receivers</option>
+          <option value="ts">Total Stations</option>
+        </select>
+        <select id="cmpSlotA" aria-label="First model"></select>
+        <select id="cmpSlotB" aria-label="Second model"></select>
+        <select id="cmpSlotC" aria-label="Third model"></select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table gf-cmp-table" id="gfCmpTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -596,6 +630,6 @@
 </a>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261208a"></script>
+<script src="assets/js/main.js?v=20261208b"></script>
 </body>
 </html>

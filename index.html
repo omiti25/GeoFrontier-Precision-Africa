@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208a" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,8 +87,8 @@
             <span>Team of technical experts</span>
           </a>
           <a class="dropdown-link green-hover" href="about.html#track-record">
-            <strong>County &amp; Regional Track Record</strong>
-            <span>Homa Bay Municipality Spatial Plan &amp; regional GIS</span>
+            <strong>Regional Geospatial Track Records</strong>
+            <span>Regional technical projects &amp; geospatial delivery</span>
           </a>
           <a class="dropdown-link" href="about.html#careers">
             <strong>Careers &amp; Talent Recruitment</strong>
@@ -305,7 +305,7 @@
     <div class="mobile-nav-links">
       <a href="about.html#who-we-are">Who We Are &amp; Mission</a>
       <a href="about.html#management">Our Management &amp; Team of Experts</a>
-      <a href="about.html#track-record">Homa Bay &amp; Regional Track Record</a>
+      <a href="about.html#track-record">Regional Geospatial Track Records</a>
     </div>
   </div>
   <div class="mobile-nav-group">
@@ -741,6 +741,133 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive 2026 KES Scope & Cost Estimator -->
+<section class="section section-white" id="kes-estimator" style="padding: 52px 0; border-top: 1px solid var(--border-subtle);">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:24px;">
+      <div>
+        <span class="eyebrow eyebrow-sky">Interactive Planning Tool</span>
+        <h2 class="section-title" style="margin-bottom:6px;">2026 KES Scope &amp; Rate Estimator</h2>
+        <p class="section-desc">Indicative ranges benchmarked to our 2026 Nairobi catalog and prevailing Kenyan geospatial market rates. Push any estimate straight into your Quote Basket or inquiry form.</p>
+      </div>
+      <a href="rtk-shop.html#spec-compare" class="btn btn-outline btn-sm">Compare RTK &amp; Total Stations &rarr;</a>
+    </div>
+
+    <div class="gf-est-shell" id="gfEstimator">
+      <div class="gf-est-tabs" role="tablist" aria-label="Select estimation calculator">
+        <button type="button" class="gf-est-tab active" data-est-tab="calib" role="tab" aria-selected="true">Calibration &amp; Lab SLA</button>
+        <button type="button" class="gf-est-tab" data-est-tab="uav" role="tab" aria-selected="false">UAV Mapping &amp; LiDAR</button>
+        <button type="button" class="gf-est-tab" data-est-tab="training" role="tab" aria-selected="false">GIS &amp; Drone Training</button>
+      </div>
+
+      <div class="gf-est-grid">
+        <div class="gf-est-inputs">
+          <!-- Panel 1: Calibration Lab -->
+          <div class="gf-est-panel" data-est-panel="calib">
+            <div class="gf-est-row">
+              <div class="gf-est-field">
+                <label for="estRtkUnits">RTK GNSS Receivers <span id="estRtkVal">2 units</span></label>
+                <input id="estRtkUnits" type="number" min="0" max="40" value="2" />
+                <input id="estRtkRange" type="range" min="0" max="20" value="2" aria-label="RTK GNSS receiver count" />
+              </div>
+              <div class="gf-est-field">
+                <label for="estTsUnits">Total Stations (Collimation) <span id="estTsVal">0 units</span></label>
+                <input id="estTsUnits" type="number" min="0" max="30" value="0" />
+                <input id="estTsRange" type="range" min="0" max="15" value="0" aria-label="Total station count" />
+              </div>
+            </div>
+            <div class="gf-est-row" style="margin-top:16px;">
+              <div class="gf-est-field">
+                <label for="estDiagUnits">Fault Diagnostics (Credited to Repair) <span id="estDiagVal">0 units</span></label>
+                <input id="estDiagUnits" type="number" min="0" max="20" value="0" />
+              </div>
+              <div class="gf-est-field">
+                <label for="estCalibTier">Service Turnaround</label>
+                <select id="estCalibTier">
+                  <option value="express">Express Calibration (24&ndash;48 hrs)</option>
+                  <option value="standard">Preventive Maintenance &amp; Firmware (2&ndash;4 days)</option>
+                </select>
+              </div>
+            </div>
+            <p class="gf-est-note" style="margin-top:14px;">
+              Catalog rates: RTK KES 14,000/unit (paired auto-rate KES 25,000 per base+rover pair), Total Station optical collimation &amp; EDM check KES 18,000/unit, Diagnostics KES 4,500/unit. Kenyan market fleet SLA discount applies automatically: <strong>15%</strong> for 3&ndash;5 calibrated units, <strong>20%</strong> for 6+ units.
+            </p>
+          </div>
+
+          <!-- Panel 2: UAV Mapping -->
+          <div class="gf-est-panel" data-est-panel="uav" hidden>
+            <div class="gf-est-row">
+              <div class="gf-est-field">
+                <label for="estUavType">Survey Method</label>
+                <select id="estUavType">
+                  <option value="rgb-farm">RGB Farm / Land Orthomosaic (per acre)</option>
+                  <option value="topo-eng">Engineering Topographic Photogrammetry (per acre)</option>
+                  <option value="lidar">UAV LiDAR Bare-Earth DTM / Forestry (per acre)</option>
+                  <option value="corridor">Road / Pipeline Corridor Mapping (per km)</option>
+                </select>
+              </div>
+              <div class="gf-est-field">
+                <label for="estUavSize"><em id="estUavSizeLabel" style="font-style:normal;">Site Area (Acres)</em> <span id="estUavSizeVal">50 acres</span></label>
+                <input id="estUavSize" type="number" min="1" max="5000" value="50" />
+                <input id="estUavRange" type="range" min="1" max="500" value="50" aria-label="Survey size" />
+              </div>
+            </div>
+            <div style="margin-top:16px;">
+              <span style="display:block; font-size:0.82rem; font-weight:700; color:var(--ink-primary); margin-bottom:8px;">Included &amp; Optional Deliverables</span>
+              <div class="gf-est-checks">
+                <label class="gf-est-check"><input type="checkbox" id="estUavGcp" checked /> RTK / GCP Checkpoints</label>
+                <label class="gf-est-check"><input type="checkbox" id="estUavContours" checked /> 0.25&ndash;1 m DXF Contours</label>
+                <label class="gf-est-check"><input type="checkbox" id="estUavVol" /> Stockpile / Cut-Fill Volumetrics</label>
+              </div>
+            </div>
+            <p class="gf-est-note" style="margin-top:14px;">
+              Benchmarked to Kenyan commercial UAV mapping rates (RGB farm mapping ~KES 1,500&ndash;3,500/acre; LiDAR base KES 80,000 for first 10 acres + ~KES 5,000/acre; minimum mobilization fee applies). Final quote covers KCAA/DoD clearances, terrain access, and field mobilization. Note: aerial maps supplement statutory ISK-registered title surveys.
+            </p>
+          </div>
+
+          <!-- Panel 3: Training Cohorts -->
+          <div class="gf-est-panel" data-est-panel="training" hidden>
+            <div class="gf-est-row">
+              <div class="gf-est-field">
+                <label for="estTrTrack">Program Format</label>
+                <select id="estTrTrack">
+                  <option value="gis-online">5-Day GIS / RS Track &mdash; Live Online (KES 25,000)</option>
+                  <option value="gis-hybrid">5-Day GIS / RS Track &mdash; Hybrid (KES 35,000)</option>
+                  <option value="gis-lab" selected>5-Day GIS / RS Track &mdash; Nairobi Lab (KES 45,000)</option>
+                  <option value="uav-pilot">Commercial UAV Mapping &amp; Pilot Cohort (From KES 45,000)</option>
+                  <option value="gis-2wk">2-Week Executive / Custom Institutional Cohort</option>
+                </select>
+              </div>
+              <div class="gf-est-field">
+                <label for="estTrSeats">Number of Trainees <span id="estTrSeatsVal">4 trainees</span></label>
+                <input id="estTrSeats" type="number" min="1" max="50" value="4" />
+                <input id="estTrRange" type="range" min="1" max="30" value="4" aria-label="Number of trainees" />
+              </div>
+            </div>
+            <p class="gf-est-note" style="margin-top:14px;">
+              Aligned with our 2026 catalog (5-day tracks KES 25,000&ndash;45,000 vs. KES 35,000&ndash;99,000 across regional Kenyan training institutes). UAV cohorts exclude statutory KCAA medical and exam fees. Groups of <strong>5+ trainees</strong> qualify for institutional RFQ pricing.
+            </p>
+          </div>
+        </div>
+
+        <aside class="gf-est-output" aria-live="polite">
+          <div>
+            <span class="gf-est-kicker" id="estOutKicker">Calibration Lab &bull; Indicative 2026 Rate</span>
+            <p class="gf-est-total" id="estOutTotal">KES 25,000</p>
+            <span class="gf-est-badge" id="estOutBadge">Pair Rate Applied &bull; 24&ndash;48 Hr Turnaround</span>
+            <ul class="gf-est-breakdown" id="estOutBreakdown"></ul>
+            <p class="gf-est-note" id="estOutNote">Indicative KES estimate excl. VAT &amp; courier dispatch. Formal proforma confirmed within 1 business day.</p>
+          </div>
+          <div class="gf-est-actions">
+            <button type="button" class="btn btn-primary" id="estAddQuoteBtn">+ Add Estimate to Quote Basket</button>
+            <button type="button" class="btn btn-green" id="estPrefillBtn">Pre-fill Inquiry Form &rarr;</button>
+          </div>
+        </aside>
       </div>
     </div>
   </div>
@@ -1707,6 +1834,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261208a"></script>
+<script src="assets/js/main.js?v=20261208b"></script>
 </body>
 </html>

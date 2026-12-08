@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208a" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261208b" />
 </head>
 <body>
 
@@ -37,7 +37,7 @@
         <div class="dropdown-panel">
           <a class="dropdown-link green-hover" href="about.html#who-we-are"><strong>Who We Are &amp; Mission</strong><span>Eastern Africa's geospatial precision partner</span></a>
           <a class="dropdown-link" href="about.html#management"><strong>Our Management &amp; Team of Experts</strong><span>Team of technical experts</span></a>
-          <a class="dropdown-link green-hover" href="about.html#track-record"><strong>Track Record</strong><span>County Gov. of Homa Bay Spatial Plan</span></a>
+          <a class="dropdown-link green-hover" href="about.html#track-record"><strong>Regional Geospatial Track Records</strong><span>Regional technical projects &amp; geospatial delivery</span></a>
           <a class="dropdown-link" href="about.html#careers"><strong>Careers &amp; Recruitment</strong><span>Drone pilots, GIS engineers &amp; calib techs</span></a>
         </div>
       </div>
@@ -240,6 +240,73 @@
           </div>
         </div>
       </article>
+    </div>
+
+    <!-- Interactive Drone Fleet Comparison Matrix -->
+    <div class="gf-cmp-box" id="drone-compare">
+      <span class="eyebrow eyebrow-sky">Interactive Selection Matrix</span>
+      <h2 class="section-title" style="margin:10px 0 6px; font-size:1.45rem;">Compare Enterprise Mapping Drones by Mission</h2>
+      <p class="section-desc" style="margin:0 0 14px;">Filter by your primary project workflow to highlight the recommended platform and published 2026 KES rates.</p>
+      <div class="gf-scenario-pills" id="droneScenarioPills" role="group" aria-label="Filter drones by mission type">
+        <button type="button" class="gf-scenario-pill active" data-drone-scenario="all">All Aircraft</button>
+        <button type="button" class="gf-scenario-pill" data-drone-scenario="cadastral">Cadastral &amp; Roads</button>
+        <button type="button" class="gf-scenario-pill" data-drone-scenario="lidar">Forestry &amp; LiDAR</button>
+        <button type="button" class="gf-scenario-pill" data-drone-scenario="agri">Agriculture &amp; NDVI</button>
+        <button type="button" class="gf-scenario-pill" data-drone-scenario="wide">Wide-Area County</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Aircraft</th>
+              <th>Sensor / Payload</th>
+              <th>Max Endurance</th>
+              <th>Positioning</th>
+              <th>Weather / Weight</th>
+              <th>2026 Catalog Rate</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="droneCompareBody">
+            <tr data-scenarios="cadastral">
+              <td><strong>DJI Matrice 4E</strong></td>
+              <td>20 MP 4/3 CMOS mech. shutter (0.5 s) + 1,800 m LRF</td>
+              <td>49 min</td>
+              <td>RTK (1 cm + 1 ppm H)</td>
+              <td>Compact multirotor</td>
+              <td><strong>KES 678,000</strong></td>
+              <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="DJI Matrice 4E (M4E) Enterprise Survey Drone" data-quote-category="Enterprise Drone" data-quote-price="KES 678,000">+ Quote</button></td>
+            </tr>
+            <tr data-scenarios="lidar cadastral">
+              <td><strong>DJI Matrice 400 / 350 RTK</strong></td>
+              <td>Up to 6 kg (M400) / 2.7 kg (M350); Zenmuse L2/L3 LiDAR &amp; P1</td>
+              <td>59 / 55 min</td>
+              <td>Integrated RTK</td>
+              <td>IP55 (&minus;20&deg;C to 50&deg;C)</td>
+              <td><strong>From KES 1,848,000</strong></td>
+              <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="DJI Matrice 400 / 350 RTK Heavy-Lift System" data-quote-category="Enterprise Drone" data-quote-price="From KES 1,848,000 / RFQ">+ Quote</button></td>
+            </tr>
+            <tr data-scenarios="agri">
+              <td><strong>DJI Mavic 3M Multispectral</strong></td>
+              <td>20 MP RGB mech. shutter + 4&times;5 MP Multispectral (G, R, RE, NIR)</td>
+              <td>45 min (200 ha)</td>
+              <td>Centimeter RTK</td>
+              <td>Foldable (~950 g)</td>
+              <td><strong>KES 748,000</strong></td>
+              <td><button type="button" class="btn btn-green btn-sm" data-add-quote="DJI Mavic 3M Multispectral / M3E RTK Bundle" data-quote-category="Enterprise Drone" data-quote-price="KES 748,000">+ Quote</button></td>
+            </tr>
+            <tr data-scenarios="wide cadastral">
+              <td><strong>WingtraOne GEN II VTOL</strong></td>
+              <td>42&ndash;61 MP full-frame Sony survey optics</td>
+              <td>59 min (fixed-wing)</td>
+              <td>PPK (~1 cm H)</td>
+              <td>Vertical takeoff, zero runway</td>
+              <td><strong>Official RFQ</strong></td>
+              <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="WingtraOne GEN II VTOL Mapping System" data-quote-category="Enterprise Drone" data-quote-price="Request Official RFQ">+ Quote</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </section>
@@ -453,6 +520,6 @@
 </a>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261208a"></script>
+<script src="assets/js/main.js?v=20261208b"></script>
 </body>
 </html>

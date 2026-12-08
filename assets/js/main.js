@@ -464,45 +464,61 @@
   upgradeQuoteDrawerWithDivisions();
   renderBasket();
 
-  /* ---------- Interactive Catalog Filter Pills ---------- */
+  /* ---------- Interactive Catalog Filter Pills + Live Search ---------- */
   document.querySelectorAll("[data-filter-group]").forEach((group) => {
     const targetSelector = group.dataset.filterGroup;
     const pills = group.querySelectorAll(".filter-pill");
-    const cards = document.querySelectorAll(targetSelector);
+    const cards = Array.from(document.querySelectorAll(targetSelector));
+    const searchInput = group.querySelector("#catalogSearchInput");
+    const countEl = group.querySelector("#catalogResultCount");
+
+    let activeFilter = "all";
+    let activeBrand = "";
+
+    function applyCatalogFilters() {
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      let visible = 0;
+      cards.forEach((card) => {
+        const cats = (card.dataset.category || "").split(" ");
+        const brand = (card.dataset.brand || "").toLowerCase();
+        const catMatch = activeBrand
+          ? brand === activeBrand
+          : activeFilter === "all" || cats.includes(activeFilter) || brand === activeFilter.toLowerCase();
+        const textMatch = !q || card.textContent.toLowerCase().includes(q);
+        const show = catMatch && textMatch;
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${cards.length} items`;
+      }
+    }
 
     pills.forEach((pill) => {
       pill.addEventListener("click", () => {
         pills.forEach((p) => p.classList.remove("active"));
         pill.classList.add("active");
-        const filterVal = pill.dataset.filter;
-
-        cards.forEach((card) => {
-          const cats = (card.dataset.category || "").split(" ");
-          const brand = (card.dataset.brand || "").toLowerCase();
-          const show =
-            filterVal === "all" ||
-            cats.includes(filterVal) ||
-            brand === filterVal.toLowerCase();
-          card.style.display = show ? "" : "none";
-        });
+        activeFilter = pill.dataset.filter || "all";
+        activeBrand = "";
+        applyCatalogFilters();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyCatalogFilters);
+    }
 
     const urlBrand = new URLSearchParams(window.location.search).get("brand");
     if (urlBrand) {
       const targetBrand = urlBrand.toLowerCase();
-      let matched = 0;
-      cards.forEach((card) => {
-        const brand = (card.dataset.brand || "").toLowerCase();
-        const show = brand === targetBrand;
-        if (show) matched++;
-        card.style.display = show ? "" : "none";
-      });
+      const matched = cards.filter((c) => (c.dataset.brand || "").toLowerCase() === targetBrand).length;
       if (matched > 0) {
+        activeBrand = targetBrand;
         pills.forEach((p) => p.classList.remove("active"));
         showToast(`Showing ${urlBrand.toUpperCase()} equipment | click "All Equipment" to reset`);
       }
     }
+    applyCatalogFilters();
   });
 
   /* ---------- Syllabus & FAQ Accordions ---------- */
@@ -1957,10 +1973,534 @@
     });
   }
 
+  /* ---------- Interactive 2026 KES Scope & Rate Estimator (#gfEstimator) ---------- */
+  function initKesEstimator() {
+    const root = document.getElementById("gfEstimator");
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll("[data-est-tab]"));
+    const panels = Array.from(root.querySelectorAll("[data-est-panel]"));
+    const outKicker = document.getElementById("estOutKicker");
+    const outTotal = document.getElementById("estOutTotal");
+    const outBadge = document.getElementById("estOutBadge");
+    const outBreakdown = document.getElementById("estOutBreakdown");
+    const outNote = document.getElementById("estOutNote");
+    const addQuoteBtn = document.getElementById("estAddQuoteBtn");
+    const prefillBtn = document.getElementById("estPrefillBtn");
+
+    const rtkNum = document.getElementById("estRtkUnits");
+    const rtkRange = document.getElementById("estRtkRange");
+    const rtkVal = document.getElementById("estRtkVal");
+    const tsNum = document.getElementById("estTsUnits");
+    const tsRange = document.getElementById("estTsRange");
+    const tsVal = document.getElementById("estTsVal");
+    const diagNum = document.getElementById("estDiagUnits");
+    const diagVal = document.getElementById("estDiagVal");
+    const calibTier = document.getElementById("estCalibTier");
+
+    const uavType = document.getElementById("estUavType");
+    const uavSize = document.getElementById("estUavSize");
+    const uavRange = document.getElementById("estUavRange");
+    const uavSizeLabel = document.getElementById("estUavSizeLabel");
+    const uavSizeVal = document.getElementById("estUavSizeVal");
+    const uavGcp = document.getElementById("estUavGcp");
+    const uavContours = document.getElementById("estUavContours");
+    const uavVol = document.getElementById("estUavVol");
+
+    const trTrack = document.getElementById("estTrTrack");
+    const trSeats = document.getElementById("estTrSeats");
+    const trRange = document.getElementById("estTrRange");
+    const trSeatsVal = document.getElementById("estTrSeatsVal");
+
+    const fmtKes = (n) => "KES " + Math.round(n).toLocaleString("en-KE");
+    let activeTab = "calib";
+    let lastQuote = { name: "", category: "", price: "", serviceSelect: "", summary: "" };
+
+    function renderRows(rows) {
+      if (!outBreakdown) return;
+      outBreakdown.innerHTML = rows
+        .map(([label, val]) => `<li><span>${escapeHtml(label)}</span><strong>${escapeHtml(val)}</strong></li>`)
+        .join("");
+    }
+
+    function recalc() {
+      if (activeTab === "calib") {
+        const rtk = Math.max(0, Math.min(40, parseInt(rtkNum.value, 10) || 0));
+        const ts = Math.max(0, Math.min(30, parseInt(tsNum.value, 10) || 0));
+        const diag = Math.max(0, Math.min(20, parseInt(diagNum.value, 10) || 0));
+        rtkVal.textContent = `${rtk} unit${rtk === 1 ? "" : "s"}`;
+        tsVal.textContent = `${ts} unit${ts === 1 ? "" : "s"}`;
+        diagVal.textContent = `${diag} unit${diag === 1 ? "" : "s"}`;
+
+        const pairs = Math.floor(rtk / 2);
+        const singles = rtk % 2;
+        const rtkCost = pairs * 25000 + singles * 14000;
+        const tsCost = ts * 18000;
+        const diagCost = diag * 4500;
+        const calibCount = rtk + ts;
+        const discountPct = calibCount >= 6 ? 20 : calibCount >= 3 ? 15 : 0;
+        const calibSub = rtkCost + tsCost;
+        const discountAmt = Math.round(calibSub * (discountPct / 100));
+        const total = calibSub - discountAmt + diagCost;
+        const tierLabel = calibTier.value === "standard" ? "2–4 Business Days" : "24–48 Hr Express";
+
+        const rows = [];
+        if (pairs > 0) rows.push([`RTK Base+Rover Pair (${pairs} × 25,000)`, fmtKes(pairs * 25000)]);
+        if (singles > 0) rows.push([`Single RTK Receiver (1 × 14,000)`, fmtKes(14000)]);
+        if (ts > 0) rows.push([`Total Station Collimation (${ts} × 18,000)`, fmtKes(tsCost)]);
+        if (discountPct > 0) rows.push([`Fleet SLA Discount (${discountPct}%)`, `-${fmtKes(discountAmt)}`]);
+        if (diag > 0) rows.push([`Diagnostics Fee (${diag} × 4,500, credited)`, fmtKes(diagCost)]);
+        if (rows.length === 0) rows.push(["Select at least 1 instrument", "KES 0"]);
+
+        outKicker.textContent = "Calibration Lab • 2026 Catalog Rate";
+        outTotal.textContent = total > 0 ? fmtKes(total) : "KES 0";
+        outBadge.textContent =
+          discountPct > 0
+            ? `${discountPct}% Fleet SLA Discount • ${tierLabel}`
+            : pairs > 0
+            ? `Pair Rate Applied • ${tierLabel}`
+            : `Standard Rate • ${tierLabel}`;
+        outNote.textContent =
+          "Includes baseline / collimation check and serial-traceable calibration certificate. Excl. VAT & courier dispatch.";
+        renderRows(rows);
+
+        lastQuote = {
+          name: `Calibration Estimate (${rtk} RTK, ${ts} TS${diag ? `, ${diag} Diag` : ""})`,
+          category: "Div 02 Calibration Lab",
+          price: fmtKes(total),
+          serviceSelect: "RTK Calibration, Maintenance & Repairs",
+          summary: `Calibration Lab Estimate: ${rtk} RTK receiver(s), ${ts} Total Station(s), ${diag} fault diagnostic(s), Turnaround: ${tierLabel}. Indicative total: ${fmtKes(total)}${discountPct ? ` (incl. ${discountPct}% fleet SLA discount)` : ""}.`
+        };
+      } else if (activeTab === "uav") {
+        const mode = uavType.value;
+        const isCorridor = mode === "corridor";
+        uavSizeLabel.textContent = isCorridor ? "Corridor Length (km)" : "Site Area (Acres)";
+        const size = Math.max(1, Math.min(isCorridor ? 500 : 5000, parseInt(uavSize.value, 10) || 1));
+        uavSizeVal.textContent = isCorridor ? `${size} km` : `${size} acre${size === 1 ? "" : "s"}`;
+
+        let low = 0;
+        let high = 0;
+        let methodLabel = "";
+        let outputs = "GeoTIFF Orthomosaic";
+        let gsd = "1.5–3 cm GSD";
+
+        if (mode === "rgb-farm") {
+          methodLabel = "RGB Farm / Land Orthomosaic";
+          const rateLo = size >= 200 ? 1300 : size >= 100 ? 1500 : 1800;
+          const rateHi = size >= 200 ? 2200 : size >= 100 ? 2800 : 3500;
+          low = Math.max(65000, size * rateLo);
+          high = Math.max(95000, size * rateHi);
+          outputs = "GeoTIFF Orthomosaic + Acreage Boundary";
+        } else if (mode === "topo-eng") {
+          methodLabel = "Engineering Topo Photogrammetry";
+          const rateLo = size >= 150 ? 2200 : 2800;
+          const rateHi = size >= 150 ? 3600 : 4500;
+          low = Math.max(120000, size * rateLo);
+          high = Math.max(165000, size * rateHi);
+          outputs = "Orthomosaic + DSM/DTM + DXF";
+        } else if (mode === "lidar") {
+          methodLabel = "UAV LiDAR Bare-Earth DTM";
+          const extra = Math.max(0, size - 10);
+          low = Math.max(150000, 80000 + extra * 4500);
+          high = Math.max(210000, 110000 + extra * 6000);
+          outputs = "Classified LAS/LAZ + Bare-Earth DTM";
+          gsd = "High-density LiDAR pts/m²";
+        } else {
+          methodLabel = "Road / Pipeline Corridor UAV";
+          low = Math.max(150000, size * 18000);
+          high = Math.max(210000, size * 30000);
+          outputs = "Corridor Ortho + Alignment DTM / Profiles";
+        }
+
+        let addonLow = 0;
+        let addonHigh = 0;
+        const addons = [];
+        if (uavGcp.checked) addons.push("RTK/GCP checkpoints");
+        if (uavContours.checked) {
+          addons.push("0.25–1 m DXF contours");
+          if (mode === "rgb-farm") {
+            addonLow += 15000;
+            addonHigh += 25000;
+          }
+        }
+        if (uavVol.checked) {
+          addons.push("Cut/Fill volumetrics");
+          addonLow += 20000;
+          addonHigh += 40000;
+        }
+        low += addonLow;
+        high += addonHigh;
+
+        const estDays = isCorridor
+          ? Math.max(1, Math.ceil(size / 8))
+          : Math.max(1, Math.ceil(size / (mode === "lidar" ? 80 : 160)));
+
+        outKicker.textContent = "UAV Survey • Kenyan Market Range";
+        outTotal.textContent = `${fmtKes(low)} – ${fmtKes(high)}`;
+        outBadge.textContent = `Est. ${estDays} Field Day${estDays === 1 ? "" : "s"} • ${gsd}`;
+        outNote.textContent =
+          "Indicative planning range based on Kenyan market benchmarks. Final proposal depends on location, terrain, and KCAA/DoD approvals.";
+        renderRows([
+          ["Method", methodLabel],
+          [isCorridor ? "Length" : "Area", uavSizeVal.textContent],
+          ["Core Outputs", outputs],
+          ["Options", addons.length ? addons.join(", ") : "Standard capture"]
+        ]);
+
+        lastQuote = {
+          name: `${methodLabel} (${uavSizeVal.textContent})`,
+          category: "Div 06 UAV Survey",
+          price: `${fmtKes(low)} – ${fmtKes(high)}`,
+          serviceSelect: "Enterprise Drone Supply & Testing",
+          summary: `UAV Mapping Scope: ${methodLabel}, Size: ${uavSizeVal.textContent}, Deliverables: ${outputs}${addons.length ? ` + ${addons.join(", ")}` : ""}. Indicative Kenyan market range: ${fmtKes(low)} – ${fmtKes(high)}.`
+        };
+      } else {
+        const track = trTrack.value;
+        const seats = Math.max(1, Math.min(50, parseInt(trSeats.value, 10) || 1));
+        trSeatsVal.textContent = `${seats} trainee${seats === 1 ? "" : "s"}`;
+
+        const isGroup = seats >= 5;
+        let label = "";
+        let totalText = "";
+        let perSeatText = "";
+        let note = "Includes curated East African datasets, practical exercises, and completion certificate.";
+
+        if (track === "gis-online") {
+          label = "5-Day GIS/RS — Live Online";
+          perSeatText = "KES 25,000 / trainee";
+          totalText = fmtKes(seats * 25000);
+        } else if (track === "gis-hybrid") {
+          label = "5-Day GIS/RS — Hybrid";
+          perSeatText = "KES 35,000 / trainee";
+          totalText = fmtKes(seats * 35000);
+        } else if (track === "gis-lab") {
+          label = "5-Day GIS/RS — Nairobi Lab";
+          perSeatText = "KES 45,000 / trainee";
+          totalText = fmtKes(seats * 45000);
+        } else if (track === "uav-pilot") {
+          label = "Commercial UAV Mapping & Pilot Cohort";
+          perSeatText = "From KES 45,000 / trainee";
+          totalText = `From ${fmtKes(seats * 45000)}`;
+          note = "Excludes statutory KCAA medical and exam fees. Final tuition depends on track length and flight hours.";
+        } else {
+          label = "2-Week Executive / Institutional Cohort";
+          perSeatText = "Formal Proposal (RFQ)";
+          totalText = `${fmtKes(seats * 60000)} – ${fmtKes(seats * 85000)}`;
+          note = "Indicative Kenyan institutional benchmark range (quoted formally via Technical & Financial Proposal with capstone project).";
+        }
+
+        outKicker.textContent = "GeoFrontier Academy • 2026 Tuition";
+        outTotal.textContent = totalText;
+        outBadge.textContent = isGroup
+          ? "Group RFQ Discount Eligible (5+ Trainees)"
+          : "Monthly Intake • 1st & 3rd Monday";
+        outNote.textContent = note;
+        renderRows([
+          ["Track", label],
+          ["Trainees", trSeatsVal.textContent],
+          ["Unit Rate", perSeatText],
+          ["Group Pricing", isGroup ? "Discounted via formal RFQ" : "Standard individual rate"]
+        ]);
+
+        lastQuote = {
+          name: `${label} (${seats} trainee${seats === 1 ? "" : "s"})`,
+          category: track === "uav-pilot" ? "Div 03 Drone Hub Training" : "Div 04 GIS Academy",
+          price: totalText,
+          serviceSelect:
+            track === "uav-pilot"
+              ? "Drone Flight Training (5-Day / 2-Week)"
+              : "Advanced GIS & Remote Sensing Short Course",
+          summary: `Training Estimate: ${label} for ${seats} trainee(s). Indicative fee: ${totalText}${isGroup ? " (requesting 5+ group discount)" : ""}.`
+        };
+      }
+    }
+
+    function syncPair(numEl, rangeEl) {
+      if (!numEl || !rangeEl) return;
+      numEl.addEventListener("input", () => {
+        rangeEl.value = Math.min(Number(rangeEl.max), Math.max(Number(rangeEl.min), Number(numEl.value) || 0));
+        recalc();
+      });
+      rangeEl.addEventListener("input", () => {
+        numEl.value = rangeEl.value;
+        recalc();
+      });
+    }
+
+    syncPair(rtkNum, rtkRange);
+    syncPair(tsNum, tsRange);
+    syncPair(uavSize, uavRange);
+    syncPair(trSeats, trRange);
+    [diagNum, calibTier, uavGcp, uavContours, uavVol, trTrack].forEach((el) => {
+      if (el) el.addEventListener("input", recalc);
+      if (el && el.tagName === "SELECT") el.addEventListener("change", recalc);
+    });
+    if (uavType) {
+      uavType.addEventListener("change", () => {
+        if (uavType.value === "corridor") {
+          uavRange.max = "100";
+          uavSize.value = "10";
+          uavRange.value = "10";
+        } else {
+          uavRange.max = "500";
+          if (Number(uavSize.value) <= 15) {
+            uavSize.value = "50";
+            uavRange.value = "50";
+          }
+        }
+        recalc();
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeTab = tab.dataset.estTab || "calib";
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.estPanel !== activeTab;
+        });
+        recalc();
+      });
+    });
+
+    if (addQuoteBtn) {
+      addQuoteBtn.addEventListener("click", () => {
+        if (!lastQuote.name) return;
+        addToBasket(lastQuote.name, lastQuote.category, lastQuote.price);
+        openQuoteDrawer();
+      });
+    }
+
+    if (prefillBtn) {
+      prefillBtn.addEventListener("click", () => {
+        const hub = document.getElementById("inquiry-hub");
+        const serviceEl = document.getElementById("inq-service");
+        const msgEl = document.getElementById("inq-details");
+        if (serviceEl && lastQuote.serviceSelect) serviceEl.value = lastQuote.serviceSelect;
+        if (msgEl && lastQuote.summary) msgEl.value = lastQuote.summary;
+        if (hub) hub.scrollIntoView({ behavior: "smooth" });
+        showToast("Estimate added to the inquiry form below");
+      });
+    }
+
+    recalc();
+  }
+
+  /* ---------- Side-by-Side Hardware Spec Comparator (rtk-shop.html) ---------- */
+  function initSpecComparator() {
+    const typeSel = document.getElementById("cmpType");
+    const slotA = document.getElementById("cmpSlotA");
+    const slotB = document.getElementById("cmpSlotB");
+    const slotC = document.getElementById("cmpSlotC");
+    const table = document.getElementById("gfCmpTable");
+    if (!typeSel || !slotA || !slotB || !slotC || !table) return;
+
+    const DATA = {
+      rtk: {
+        rows: [
+          ["channels", "Channels / Engine"],
+          ["constellations", "Constellations"],
+          ["tilt", "IMU Tilt / Visual"],
+          ["accuracy", "RTK Accuracy (H / V)"],
+          ["comms", "Radio & Battery"],
+          ["bestFor", "Best Suited For"],
+          ["price", "2026 Catalog (KES)"]
+        ],
+        models: [
+          {
+            id: "south-g3",
+            name: "SOUTH Galaxy G3 / INNO8",
+            channels: "1,598-ch SoC",
+            constellations: "GPS, GLONASS, Galileo, BDS-2/3, QZSS, L-Band",
+            tilt: "60° cal-free IMU (optional dual-cam laser on INNO8)",
+            accuracy: "8 mm + 1 ppm H | 15 mm + 1 ppm V",
+            comms: "UHF + NTRIP • 15 hr • IP68 • USB-C PD",
+            bestFor: "All-round cadastral, topo & county fleets",
+            price: "KES 698,000 – 948,000",
+            category: "RTK GNSS Receiver"
+          },
+          {
+            id: "chcnav-i93",
+            name: "CHCNAV i93 / i89 Visual RTK",
+            channels: "1,408 – 1,892-ch (iStar 2.0)",
+            constellations: "Full multi-constellation + PointSky L-Band",
+            tilt: "200 Hz Auto IMU + dual 3D AR stakeout cameras",
+            accuracy: "Centimeter RTK • ~1–2 cm visual point pickup",
+            comms: "4G LTE + UHF (i93) • up to 16.5 hr (i89, 750 g)",
+            bestFor: "Obstructed corners, urban corridors & AR stakeout",
+            price: "KES 1,098,000 – 1,348,000",
+            category: "RTK GNSS Receiver"
+          },
+          {
+            id: "hitarget-vrtk",
+            name: "Hi-Target vRTK / V200",
+            channels: "1,408+ ch SoC",
+            constellations: "Full multi-constellation GNSS",
+            tilt: "IMU tilt + AR camera & green laser option",
+            accuracy: "Centimeter RTK",
+            comms: "UHF + Kenya CORS NTRIP ready",
+            bestFor: "Value institutional & cadastral survey teams",
+            price: "KES 1,098,000 – 1,348,000",
+            category: "RTK GNSS Receiver"
+          },
+          {
+            id: "trimble-r980",
+            name: "Trimble R980 GNSS",
+            channels: "672-ch Dual Maxwell 7 (ProPoint™)",
+            constellations: "Full GNSS + CenterPoint RTX + IonoGuard™",
+            tilt: "30° calibration-free TIP™ IMU",
+            accuracy: "Static 3 mm + 0.1 ppm | RTK 8 mm + 1 ppm H",
+            comms: "Dual-band 450/900 MHz UHF + 4G LTE + xFill®",
+            bestFor: "Heavy canopy, geodetic control & major corridors",
+            price: "Formal RFQ",
+            category: "RTK GNSS Receiver"
+          },
+          {
+            id: "leica-gs18t",
+            name: "Leica GS18 T Rover",
+            channels: "555-ch (RTKplus)",
+            constellations: "Full GNSS + SmartLink global L-Band",
+            tilt: "Magnetically immune, cal-free IMU tilt",
+            accuracy: "Centimeter RTK + SmartLink Fill",
+            comms: "Leica Captivate & Infinity ecosystem",
+            bestFor: "Near rebar, vehicles, powerlines & fences",
+            price: "Formal RFQ",
+            category: "RTK GNSS Receiver"
+          }
+        ]
+      },
+      ts: {
+        rows: [
+          ["type", "Drive Type"],
+          ["angle", "Angular Accuracy"],
+          ["reflectorless", "Reflectorless EDM"],
+          ["prism", "Single Prism Range"],
+          ["features", "Key Features"],
+          ["bestFor", "Best Suited For"],
+          ["price", "2026 Catalog (KES)"]
+        ],
+        models: [
+          {
+            id: "south-n40",
+            name: "SOUTH N40 / N6+ / CTS-A100",
+            type: "Mechanical / Android Smart",
+            angle: "1″ to 2″",
+            reflectorless: "1,000 – 1,500 m",
+            prism: "5,000 m",
+            features: "0.3 s EDM, 4.0″ touchscreen, Auto Height laser / LandStar",
+            bestFor: "Roads, building layouts & county offices",
+            price: "KES 448,000 – 548,000",
+            category: "Total Station"
+          },
+          {
+            id: "leica-ts",
+            name: "Leica TS16 / TS07",
+            type: "Robotic (TS16) / Manual (TS07)",
+            angle: "1″ to 5″",
+            reflectorless: "Up to 1,000 m (R1000)",
+            prism: "> 3,000 m",
+            features: "ATRplus, DynamicLock tracking, AutoHeight laser",
+            bestFor: "High-precision construction & engineering",
+            price: "KES 1,248,000 – 2,398,000+",
+            category: "Total Station"
+          },
+          {
+            id: "trimble-s7",
+            name: "Trimble S7 Robotic",
+            type: "Robotic Imaging & Scanning",
+            angle: "1″ to 5″",
+            reflectorless: "800 m+ (DR Plus)",
+            prism: "Up to 5,500 m",
+            features: "MagDrive servos, SurePoint, ActiveTrack, VISION",
+            bestFor: "Single-operator highway & monitoring surveys",
+            price: "From KES 2,398,000 / RFQ",
+            category: "Total Station"
+          }
+        ]
+      }
+    };
+
+    function populateSelectors(kind) {
+      const models = DATA[kind].models;
+      [slotA, slotB, slotC].forEach((sel, idx) => {
+        sel.innerHTML = models
+          .map((m, i) => `<option value="${m.id}" ${i === idx % models.length ? "selected" : ""}>${escapeHtml(m.name)}</option>`)
+          .join("");
+      });
+      renderTable(kind);
+    }
+
+    function renderTable(kind) {
+      const cfgGroup = DATA[kind];
+      const picks = [slotA.value, slotB.value, slotC.value]
+        .map((id) => cfgGroup.models.find((m) => m.id === id))
+        .filter(Boolean);
+
+      const thead = table.querySelector("thead");
+      const tbody = table.querySelector("tbody");
+      thead.innerHTML = `<tr><th>Specification</th>${picks.map((m) => `<th class="col-head">${escapeHtml(m.name)}</th>`).join("")}</tr>`;
+      tbody.innerHTML =
+        cfgGroup.rows
+          .map(
+            ([key, label]) =>
+              `<tr><td class="spec-label">${escapeHtml(label)}</td>${picks
+                .map((m) => `<td>${key === "price" ? `<strong>${escapeHtml(m[key])}</strong>` : escapeHtml(m[key])}</td>`)
+                .join("")}</tr>`
+          )
+          .join("") +
+        `<tr><td class="spec-label">Action</td>${picks
+          .map(
+            (m) =>
+              `<td><button type="button" class="btn btn-primary btn-sm" data-cmp-quote="${escapeHtml(m.name)}" data-cmp-cat="${escapeHtml(m.category)}" data-cmp-price="${escapeHtml(m.price)}">+ Add to Quote</button></td>`
+          )
+          .join("")}</tr>`;
+
+      tbody.querySelectorAll("[data-cmp-quote]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          addToBasket(btn.dataset.cmpQuote, btn.dataset.cmpCat, btn.dataset.cmpPrice);
+        });
+      });
+    }
+
+    typeSel.addEventListener("change", () => populateSelectors(typeSel.value));
+    [slotA, slotB, slotC].forEach((sel) => sel.addEventListener("change", () => renderTable(typeSel.value)));
+    populateSelectors(typeSel.value);
+  }
+
+  /* ---------- Interactive Drone Scenario Comparison Matrix (drone-hub.html) ---------- */
+  function initDroneCompareMatrix() {
+    const pillsWrap = document.getElementById("droneScenarioPills");
+    const tbody = document.getElementById("droneCompareBody");
+    if (!pillsWrap || !tbody) return;
+
+    const pills = Array.from(pillsWrap.querySelectorAll("[data-drone-scenario]"));
+    const rows = Array.from(tbody.querySelectorAll("tr[data-scenarios]"));
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const key = pill.dataset.droneScenario || "all";
+        pills.forEach((p) => p.classList.toggle("active", p === pill));
+        rows.forEach((row) => {
+          const tags = (row.dataset.scenarios || "").split(/\s+/);
+          const match = key === "all" || tags.includes(key);
+          row.style.display = match ? "" : "none";
+          row.classList.toggle("gf-row-highlight", key !== "all" && match);
+        });
+      });
+    });
+  }
+
   initHeroShowcase();
   initCatalogSlider();
   initDynamicMetricsAndMap();
   initCaseStudies();
+  initKesEstimator();
+  initSpecComparator();
+  initDroneCompareMatrix();
 
   /* ---------- Accessible Executive Profile Modal ---------- */
   const closeAllModals = () => {
