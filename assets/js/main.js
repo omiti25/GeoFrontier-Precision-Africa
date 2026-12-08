@@ -2135,11 +2135,11 @@
           ? Math.max(1, Math.ceil(size / 8))
           : Math.max(1, Math.ceil(size / (mode === "lidar" ? 80 : 160)));
 
-        outKicker.textContent = "UAV Survey • Kenyan Market Range";
+        outKicker.textContent = "UAV Survey • Indicative Estimate";
         outTotal.textContent = `${fmtKes(low)} – ${fmtKes(high)}`;
         outBadge.textContent = `Est. ${estDays} Field Day${estDays === 1 ? "" : "s"} • ${gsd}`;
         outNote.textContent =
-          "Indicative planning range based on Kenyan market benchmarks. Final proposal depends on location, terrain, and KCAA/DoD approvals.";
+          "Final quote covers KCAA/DoD clearances, terrain access, and field mobilization.";
         renderRows([
           ["Method", methodLabel],
           [isCorridor ? "Length" : "Area", uavSizeVal.textContent],
@@ -2152,7 +2152,7 @@
           category: "Div 06 UAV Survey",
           price: `${fmtKes(low)} – ${fmtKes(high)}`,
           serviceSelect: "Enterprise Drone Supply & Testing",
-          summary: `UAV Mapping Scope: ${methodLabel}, Size: ${uavSizeVal.textContent}, Deliverables: ${outputs}${addons.length ? ` + ${addons.join(", ")}` : ""}. Indicative Kenyan market range: ${fmtKes(low)} – ${fmtKes(high)}.`
+          summary: `UAV Mapping Scope: ${methodLabel}, Size: ${uavSizeVal.textContent}, Deliverables: ${outputs}${addons.length ? ` + ${addons.join(", ")}` : ""}. Indicative estimate: ${fmtKes(low)} – ${fmtKes(high)}.`
         };
       } else {
         const track = trTrack.value;
@@ -2186,7 +2186,7 @@
           label = "2-Week Executive / Institutional Cohort";
           perSeatText = "Formal Proposal (RFQ)";
           totalText = `${fmtKes(seats * 60000)} – ${fmtKes(seats * 85000)}`;
-          note = "Indicative Kenyan institutional benchmark range (quoted formally via Technical & Financial Proposal with capstone project).";
+          note = "Quoted formally via Technical & Financial Proposal (includes capstone project).";
         }
 
         outKicker.textContent = "GeoFrontier Academy • 2026 Tuition";
