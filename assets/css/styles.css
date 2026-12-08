@@ -2112,18 +2112,52 @@ a.brand-chip:hover {
   .footer-grid {
     grid-template-columns: 1fr;
   }
-  .header-actions .btn-primary {
+  .header-actions .btn-primary,
+  .header-actions .btn-green {
     display: none;
   }
+  .brand-lockup {
+    min-width: 0;
+  }
+  .brand-text {
+    min-width: 0;
+  }
   .brand-name {
-    font-size: 1.08rem;
+    font-size: 0.96rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-tagline {
-    font-size: 0.68rem;
+    font-size: 0.64rem;
   }
   .brand-mark {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-name {
+    font-size: 0.84rem;
+  }
+  .brand-tagline {
+    font-size: 0.54rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .quote-bag-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
   }
 }
 
@@ -2862,43 +2896,8 @@ a.brand-chip:hover {
   }
 }
 
-/* ---------- Floating Quick-Call Pill Alongside Client Desk ---------- */
-.gf-call-fab {
-  position: fixed;
-  bottom: 22px;
-  right: 172px;
-  z-index: 2045;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 12px 16px;
-  border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: var(--navy-900);
-  border: 1.5px solid #93c5fd;
-  font-size: 0.84rem;
-  font-weight: 800;
-  box-shadow: 0 10px 26px rgba(9, 32, 52, 0.16);
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.gf-call-fab:hover {
-  transform: translateY(-2px);
-  background: var(--sky-700);
-  color: #ffffff;
-  border-color: var(--sky-700);
-}
-
-@media (max-width: 520px) {
-  .gf-call-fab {
-    right: 162px;
-    padding: 11px 13px;
-    font-size: 0.8rem;
-  }
-}
-
 @media print {
-  .site-header, .utility-bar, .whatsapp-fab, .gf-call-fab, .quote-drawer, .drawer-backdrop, .gf-chat-panel {
+  .site-header, .utility-bar, .whatsapp-fab, .quote-drawer, .drawer-backdrop, .gf-chat-panel {
     display: none !important;
   }
   body {

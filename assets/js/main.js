@@ -655,20 +655,6 @@
     `;
     fab.parentNode.replaceChild(launcher, fab);
 
-    // Add a compact direct Call GeoFrontier pill neatly beside Client Desk
-    if (!document.getElementById("gfCallFab")) {
-      const callFab = document.createElement("a");
-      callFab.id = "gfCallFab";
-      callFab.className = "gf-call-fab";
-      callFab.href = cfg.phone1Href || "tel:+254715789681";
-      callFab.setAttribute("aria-label", "Call GeoFrontier Precision Africa at " + (cfg.phone1Display || "+254 715 789 681"));
-      callFab.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>Call Us</span>
-      `;
-      document.body.appendChild(callFab);
-    }
-
     const panel = document.createElement("section");
     panel.id = "gfChatPanel";
     panel.className = "gf-chat-panel";
@@ -1351,7 +1337,7 @@
         badge: "Serverless PostGIS & Mapbox Vector Tiles",
         img: "assets/images/digital-water-utility.jpg",
         title: "Enterprise GIS, LIMS/EDAMS & Digital Water Utility GIS",
-        desc: "Moving utilities and counties from static maps to live spatial intelligence—low-bandwidth PostGIS/MVT pipe networks, DMA/NRW leak analytics & municipal spatial plans.",
+        desc: "Low-bandwidth serverless PostGIS and Mapbox Vector Tile (MVT) pipe networks, DMA/NRW leak analytics, LIMS/EDAMS integration & municipal spatial plans.",
         rate: "Custom Utility & County Proposals",
         href: "climate-environmental.html#water-informatics",
         cta: "Explore Digital Water GIS →"
@@ -1362,7 +1348,7 @@
         badge: "Roads, 100+ Acre Farms & Forest Surveys",
         img: "assets/images/robotic-corridor-field.jpg",
         title: "Robotic Surveying, Corridor Mapping & Aerial LiDAR",
-        desc: "Centimeter-accuracy highway, pipeline, Victory Farms (100+ acres Homa Hills) & KFS forest mapping—delivering orthomosaics, DSM/DTM contours & mine volumetrics.",
+        desc: "Centimeter-grade highway, pipeline, farm (100+ acres) & KFS forest mapping: GeoTIFF orthomosaics, DSM/DTM contours & mine volumetrics.",
         rate: "UAV Survey Missions from KES 150,000",
         href: "drone-hub.html#sample-drone-data",
         cta: "View Mapping Outputs →"
@@ -1791,8 +1777,8 @@
         elImg.src = data.img;
         elImg.alt = data.title;
       }
-      if (elDesc) elDesc.innerHTML = `<strong>What We Did:</strong> ${escapeHtml(data.desc)}`;
-      if (elDelivery) elDelivery.innerHTML = `<strong>How We Delivered It:</strong> ${escapeHtml(data.delivery)}`;
+      if (elDesc) elDesc.innerHTML = `<strong>Scope:</strong> ${escapeHtml(data.desc)}`;
+      if (elDelivery) elDelivery.innerHTML = `<strong>Delivery:</strong> ${escapeHtml(data.delivery)}`;
       if (elCta) {
         elCta.href = data.href;
         elCta.textContent = data.cta;
