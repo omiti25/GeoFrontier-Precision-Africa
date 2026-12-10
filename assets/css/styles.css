@@ -5147,8 +5147,7 @@ body.gf-transparent-nav .hero.hero-dynamic {
 }
 
 .hero.hero-dynamic .hero-stage-controls {
-  display: inline-flex !important;
-  gap: 6px;
+  display: none !important;
 }
 
 /* Continuous horizontal rolling ticker of the 7 divisions across lower hero */
@@ -5431,27 +5430,72 @@ body.gf-transparent-nav .hero.hero-dynamic {
 }
 
 .gf-faq-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   border: 1px solid var(--border-strong);
   background: #ffffff;
   color: var(--ink-secondary);
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 8px 15px;
+  padding: 10px 16px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.gf-faq-tab svg {
+  width: 16px;
+  height: 16px;
+  color: var(--sky-700);
+  flex-shrink: 0;
+  transition: color 0.18s ease;
 }
 
 .gf-faq-tab:hover {
   border-color: var(--sky-600);
   color: var(--sky-700);
+  transform: translateY(-1px);
 }
 
 .gf-faq-tab.active {
   background: var(--navy-900);
   border-color: var(--navy-900);
   color: #ffffff;
+  box-shadow: 0 6px 16px rgba(6, 22, 36, 0.18);
+}
+
+.gf-faq-tab.active svg {
+  color: #34d399;
+}
+
+.gf-faq-q-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.gf-faq-q-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(2, 132, 199, 0.10);
+  color: var(--sky-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gf-faq-q-ico svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gf-faq-list .accordion-item.open .gf-faq-q-ico {
+  background: var(--navy-900);
+  color: #34d399;
 }
 
 .gf-faq-search-bar {
@@ -5560,3 +5604,149 @@ body.gf-transparent-nav .hero.hero-dynamic {
 }
 
 
+
+
+/* Final Polish: colorless translucent animated hero, hidden slider buttons, vibrant static pages */
+.catalog-slider-nav,
+.hero-stage-controls {
+  display: none !important;
+}
+
+.hero.hero-dynamic .hero-bg-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.46) 100%) !important;
+}
+
+.hero.hero-dynamic .hero-motion-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.hero.hero-dynamic .hero-stage-card {
+  background: rgba(0, 0, 0, 0.32);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Vibrant brand color on static secondary page banners (no distracting background motion on static headers) */
+.page-hero.theme-sky {
+  background: linear-gradient(125deg, #06213a 0%, #0b4a78 58%, #065f46 100%) !important;
+  color: #ffffff;
+}
+
+.page-hero.theme-sky::after {
+  display: none !important;
+}
+
+.section .card,
+.gf-cmp-box {
+  border-top: 3px solid var(--sky-600, #0284c7);
+}
+
+.gf-spec-sheet-table th {
+  background: #f0f7fc;
+  color: #06213a;
+}
+
+.gf-pd-dialog {
+  border-top: 5px solid #0284c7;
+}
+
+
+/* === Open-Canvas Hero & Uniform Service Icons (20261213) === */
+.hero-dynamic-inner.hero-open-canvas {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.hero-editorial-stack {
+  max-width: 780px;
+}
+
+.hero-editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+
+.hero-eyebrow-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.hero-eyebrow-ico svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.hero-eyebrow-sep {
+  opacity: 0.55;
+  color: #ffffff;
+}
+
+#heroStageBadge {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+}
+
+.hero-open-canvas .hero-lead {
+  max-width: 680px;
+  min-height: 4.8em;
+  margin-bottom: 16px;
+  font-size: 1.04rem;
+  line-height: 1.58;
+}
+
+.hero-rate-strip {
+  margin-bottom: 20px;
+}
+
+.hero-rate-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(110, 231, 183, 0.52);
+  color: #d1fae5;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.gf-kicker-icon {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.gf-kicker-icon svg.gf-div-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.hero-stage-card,
+.hero-stage-controls,
+.catalog-slider-nav {
+  display: none !important;
+}

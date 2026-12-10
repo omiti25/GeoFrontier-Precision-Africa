@@ -21,7 +21,7 @@
       pdfTemplate: "DIV-01-RTK-GNSS-and-Survey-Equipment-Proposal-RFP-2026.pdf",
       summary:
         "We supply bench-checked GNSS/RTK receivers (SOUTH Galaxy G7, G1 Plus, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T), robotic and mechanical Total Stations (SOUTH NTS-362R6L, Leica TS07), enterprise mapping drones, and genuine OEM batteries, poles, and spare parts across Kenya and East Africa.",
-      pricing: "SOUTH G1 Plus Complete Box KES 698,000 | G7 IMU Box KES 948,000 | Standalone Rover KES 363,000 | Total Stations from KES 448,000 | OEM spares from KES 5,500.",
+      pricing: "SOUTH Galaxy RTK Kits KES 700,000–1,200,000 | Standalone Rover KES 363,000 | Total Stations from KES 350,000 | Garmin GPS from KES 19,800 | OEM spares from KES 5,500.",
       deliverables: "Pre-delivery Nairobi bench verification, calibration certificate, OEM warranty pack, SurvX/controller setup, and hands-on field commissioning.",
       qualifyPrompt:
         "To narrow down the exact proforma quote or customized RFP for you, which hardware category do you need?",
@@ -94,7 +94,7 @@
       pdfTemplate: "DIV-04-Advanced-GIS-and-Remote-Sensing-Academy-Proposal-RFP-2026.pdf",
       summary:
         "We deliver eleven (11) practical 5-day and 2-week technical training programmes covering QGIS & ArcGIS Pro, Python & PostGIS automation, UAV Photogrammetry, Google Earth Engine & Satellite Remote Sensing, RTK Field Surveying, Water Utility GIS, LIMS/EDAMS, and Track 11: EIA/ESIA, EA & Climate GIS.",
-      pricing: "5-Day Intensive Tracks from KES 25,000–45,000 | 2-Week Executive & Institutional Custom Cohorts on Proposal.",
+      pricing: "5-Day Intensive Tracks KES 35,000–65,000 | 2-Week KES 70,000–115,000 | 2-Week Executive & Institutional Custom Cohorts on Proposal.",
       deliverables: "Full curriculum syllabus, real Kenyan geospatial lab datasets, hands-on instructor delivery (Nairobi/Onsite/Hybrid), post-course technical support, and completion certificates.",
       qualifyPrompt:
         "Which training track or cohort format are you looking at?",
@@ -169,13 +169,13 @@
       pricing: "NEMA Project Briefs from KES 120,000 | Full EIA/ESIA KES 350,000–2.5M+ | Climate Risk & Water Utility GIS on Technical Proposal.",
       deliverables: "NEMA-registered Lead Expert (Reg. No. 1857) EIA/ESIA/EA submission dossier, EMP, climate hazard & vulnerability GIS atlas, carbon/ESG baseline, or PostGIS/MVT DMA water utility platform.",
       qualifyPrompt:
-        "Which Division 07 specialist area would you like clarification or a customized proposal/RFP on?",
+        "Which climate, EIA, or water informatics specialist area would you like clarification or a customized proposal/RFP on?",
       subChips: [
         { label: "Climate Risk Assessment Proposal", action: "proposal", topic: "Climate Change Risk Assessment & Adaptation Planning Proposal" },
         { label: "NEMA EIA / ESIA or Audit", query: "Tell me about NEMA EIA, ESIA, SEA and Environmental Audit compliance" },
         { label: "Digital Water Utility GIS (NRW/DMA)", query: "Tell me about Digital Water Utility Informatics, PostGIS and NRW analytics" },
         { label: "Carbon Markets, REDD+ & ESG", query: "Tell me about GHG inventories, Kenya Carbon Markets 2024 and ESG advisory" },
-        { label: "Request EIA / ESIA / Water RFP Proposal", action: "proposal", topic: "Division 07 EIA/ESIA, NEMA Audit & Digital Water Utility Proposal" }
+        { label: "Request EIA / ESIA / Water RFP Proposal", action: "proposal", topic: "EIA/ESIA, NEMA Audit & Digital Water Utility Proposal" }
       ]
     }
   ];
@@ -1022,11 +1022,11 @@
       if (chip.action === "catalog") {
         addMessage(
           "bot",
-          "Here is our complete <strong>2026 Equipment, Spares &amp; Services Price Catalog (PDF)</strong> covering RTK GNSS receivers, Total Stations, Enterprise Drones, Calibration Lab, all 11 GIS Academy tracks, Water Utility Informatics, and Division 07 NEMA EIA/ESIA pricing:",
+          "Here is our complete <strong>2026 Equipment, Spares &amp; Services Price Catalog</strong> covering RTK GNSS receivers, Total Stations, Garmin handheld GPS, Enterprise Drones, Calibration Lab, all 11 GIS Academy tracks, Water Utility Informatics, and NEMA EIA/ESIA pricing:",
           {
             links: [
-              { label: "Download 2026 Price Catalog (PDF) ↓", href: "GeoFrontier-Precision-Africa-Catalog-2026.pdf?v=20261207", external: true },
-              { label: "Open RTK & Tools Shop →", href: "rtk-shop.html" }
+              { label: "Open Updated 2026 Full Catalog →", href: "catalog-2026.html" },
+              { label: "Download Brochure Catalog (PDF) ↓", href: "GeoFrontier-Precision-Africa-Catalog-2026.pdf?v=20261207", external: true }
             ],
             chips: [
               { label: "Request Custom Proforma Quote", action: "proposal", topic: "Equipment & Services Proforma Quote", green: true },
@@ -1159,9 +1159,9 @@
         chatState.activeDivision = DIVISIONS[6];
         addMessage(
           "bot",
-          "<strong>Climate Change Risk Assessments &amp; Adaptation Planning (Division 07)</strong><br/>Handled by our <strong>NEMA-Registered Lead Environmental &amp; Climate Risk Experts</strong>, we deliver drought, flood, and high-wind hazard reviews, climate downscaling, Climate Lens Assessments, infrastructure vulnerability mapping, and adaptation funding frameworks across Kenya and East Africa.<br/>Would you like me to generate an <strong>automated Climate Risk Assessment proposal request</strong> now?",
+          "<strong>Climate Change Risk Assessments &amp; Adaptation Planning</strong><br/>Handled by our <strong>NEMA-Registered Lead Environmental &amp; Climate Risk Experts</strong>, we deliver drought, flood, and high-wind hazard reviews, climate downscaling, Climate Lens Assessments, infrastructure vulnerability mapping, and adaptation funding frameworks across Kenya and East Africa.<br/>Would you like me to generate an <strong>automated Climate Risk Assessment proposal request</strong> now?",
           {
-            links: [{ label: "View Division 07 Page →", href: "climate-environmental.html" }],
+            links: [{ label: "View Climate, EIA & Water Page →", href: "climate-environmental.html" }],
             chips: [
               { label: "Request Climate Risk Proposal Now", action: "proposal", topic: "Climate Change Risk Assessment & Adaptation Proposal", green: true },
               { label: "Connect with our Front Office on WhatsApp", query: "connect me to front office on whatsapp" }
@@ -1175,7 +1175,7 @@
         chatState.activeDivision = DIVISIONS[6];
         addMessage(
           "bot",
-          "<strong>Digital Water &amp; Water Utility Informatics (Division 07)</strong><br/>We deploy low-bandwidth serverless <strong>PostGIS + Mapbox Vector Tile (MVT) / MapLibre GL</strong> water utility platforms, RTK/QField field asset capture, DMA &amp; Non-Revenue Water (NRW) analytics, and EDAMS/LIMS billing linkage.<br/>Would you like a tailored utility informatics proposal or live demo?",
+          "<strong>Digital Water &amp; Water Utility Informatics</strong><br/>We deploy low-bandwidth serverless <strong>PostGIS + Mapbox Vector Tile (MVT) / MapLibre GL</strong> water utility platforms, RTK/QField field asset capture, DMA &amp; Non-Revenue Water (NRW) analytics, and EDAMS/LIMS billing linkage.<br/>Would you like a tailored utility informatics proposal or live demo?",
           {
             links: [{ label: "View Digital Water Pillar →", href: "climate-environmental.html#water-informatics" }],
             chips: [
@@ -1191,7 +1191,7 @@
         chatState.activeDivision = DIVISIONS[6];
         addMessage(
           "bot",
-          "<strong>GHG Emissions, REDD+, Carbon Markets &amp; Corporate ESG (Division 07)</strong><br/>We deliver Scope 1–3 GHG inventories, satellite + drone REDD+ MRV verification, advisory aligned with Kenya's <strong>Climate Change (Carbon Markets) Regulations (2024)</strong>, 2050 Net-Zero pathways, and TCFD / IFRS S2 reporting.",
+          "<strong>GHG Emissions, REDD+, Carbon Markets &amp; Corporate ESG</strong><br/>We deliver Scope 1–3 GHG inventories, satellite + drone REDD+ MRV verification, advisory aligned with Kenya's <strong>Climate Change (Carbon Markets) Regulations (2024)</strong>, 2050 Net-Zero pathways, and TCFD / IFRS S2 reporting.",
           {
             links: [{ label: "View Carbon & ESG Pillar →", href: "climate-environmental.html" }],
             chips: [
@@ -1304,9 +1304,9 @@
 
     const slides = [
       {
-        divNum: "DIV 01 / 07",
         headLineA: "PRECISION <span class=\"accent-sky\">SURVEY &amp; GNSS</span>",
         headLineB: "<span class=\"accent-green\">TECHNOLOGIES</span> FOR AFRICA",
+        lead: "Direct supply of SOUTH, CHCNAV, Hi-Target, SingularXYZ, Trimble, Leica, Topcon &amp; Sokkia RTK GNSS kits, robotic and mechanical total stations, and Garmin handheld GPS receivers with OEM spares and local support.",
         ambient: "RTK GNSS bases &amp; rovers &bull; robotic total stations &bull; Garmin handheld GPS &bull; OEM spares",
         icon: divIcons.rtk,
         kicker: "Survey Technologies",
@@ -1314,14 +1314,14 @@
         img: "assets/images/real/equip-5.jpg",
         title: "RTK GNSS Boxes, Total Stations, Garmin GPS &amp; Spares",
         desc: "Direct supply of SOUTH, CHCNAV, Hi-Target, Trimble, Leica &amp; Topcon/Sokkia survey kits plus Garmin eTrex, GPSMAP &amp; Montana handheld GPS receivers.",
-        rate: "Garmin from KES 19,800 | RTK from KES 698,000",
+        rate: "Garmin from KES 19,800 | RTK from KES 175,000",
         href: "rtk-shop.html",
         cta: "Explore RTK &amp; Shop &rarr;"
       },
       {
-        divNum: "DIV 02 / 07",
         headLineA: "INSTRUMENT <span class=\"accent-sky\">CALIBRATION</span>",
         headLineB: "<span class=\"accent-green\">&amp; COLLIMATION</span> SUPPORT",
+        lead: "Serial-traceable calibration certificates with RTK GNSS baseline verification, IMU tilt alignment, optical and EDM total station collimation, UHF radio tuning, and board-level OEM repairs in 24&ndash;48 hours.",
         ambient: "GNSS baseline tests &bull; IMU tilt alignment &bull; total station EDM &amp; optical checks &bull; firmware care",
         icon: divIcons.lab,
         kicker: "Calibration & Repairs Lab",
@@ -1334,9 +1334,9 @@
         cta: "Book Calibration &rarr;"
       },
       {
-        divNum: "DIV 03 / 07",
         headLineA: "ENTERPRISE <span class=\"accent-sky\">AERIAL</span>",
         headLineB: "<span class=\"accent-green\">INTELLIGENCE</span> &amp; DRONE HUB",
+        lead: "Enterprise mapping, thermal, and agricultural drones &mdash; DJI Matrice 4E/4T, Mavic 3M, Autel EVO Max 4T, Matrice 350/400 RTK, Agras T50, DJI Dock 3 &amp; WingtraOne VTOL &mdash; plus Remote Pilot (RPL) training from KES 130,000.",
         ambient: "mapping &bull; inspection &bull; agriculture spraying &bull; thermal monitoring &bull; KCAA pilot readiness",
         icon: divIcons.drone,
         kicker: "Enterprise Drone Hub",
@@ -1349,9 +1349,9 @@
         cta: "Enter Drone Hub &rarr;"
       },
       {
-        divNum: "DIV 04 / 07",
         headLineA: "ADVANCED <span class=\"accent-sky\">GIS, PYTHON</span>",
         headLineB: "<span class=\"accent-green\">&amp; REMOTE SENSING</span> ACADEMY",
+        lead: "Eleven practical 5-day and 2-week cohorts in QGIS, ArcGIS Pro, PostGIS, Python scripting, Google Earth Engine, UAV photogrammetry, Water GIS, and EIA climate analysis &mdash; classroom, hybrid, or onsite.",
         ambient: "QGIS &amp; ArcGIS Pro &bull; PostGIS spatial databases &bull; Google Earth Engine &bull; UAV photogrammetry",
         icon: divIcons.academy,
         kicker: "GeoFrontier GIS Academy",
@@ -1359,14 +1359,14 @@
         img: "assets/images/gis-training.jpg",
         title: "Advanced GIS, Remote Sensing &amp; Geospatial AI Training",
         desc: "Hands-on classroom, hybrid &amp; onsite cohorts in QGIS, ArcGIS Pro, PostGIS/Python, Google Earth Engine, UAV Photogrammetry, Water GIS &amp; EIA Climate GIS.",
-        rate: "5-Day Intensive KES 25,000 – 45,000",
+        rate: "5-Day Intensive KES 35,000 – 65,000",
         href: "training.html",
         cta: "View 11 Academy Tracks &rarr;"
       },
       {
-        divNum: "DIV 05 / 07",
         headLineA: "ENTERPRISE <span class=\"accent-sky\">SPATIAL &amp;</span>",
         headLineB: "<span class=\"accent-green\">DIGITAL WATER</span> UTILITY GIS",
+        lead: "Low-bandwidth serverless PostGIS and Mapbox Vector Tile (MVT) pipe networks, DMA/NRW leak analytics, LIMS/EDAMS integration, and county spatial planning systems engineered for utilities and agencies.",
         ambient: "PostGIS architecture &bull; Mapbox Vector Tiles &bull; NRW leak analytics &bull; LIMS &amp; county planning",
         icon: divIcons.gis,
         kicker: "Enterprise & Water GIS",
@@ -1379,9 +1379,9 @@
         cta: "Explore Digital Water GIS &rarr;"
       },
       {
-        divNum: "DIV 06 / 07",
         headLineA: "UAV CORRIDOR <span class=\"accent-sky\">MAPPING</span>",
         headLineB: "<span class=\"accent-green\">&amp; AERIAL LIDAR</span> SURVEYS",
+        lead: "Centimeter-grade highway, pipeline, 100+ acre estate, and forest aerial surveys delivering GeoTIFF orthomosaics, bare-earth LiDAR DTMs, engineering contours, and quarry volumetric models.",
         ambient: "highways &amp; pipelines &bull; 100+ acre estates &bull; forest bare-earth DTMs &bull; quarry volumetrics",
         icon: divIcons.lidar,
         kicker: "UAV Corridor Mapping & LiDAR",
@@ -1394,9 +1394,9 @@
         cta: "View Mapping Outputs &rarr;"
       },
       {
-        divNum: "DIV 07 / 07",
         headLineA: "NEMA EIA, <span class=\"accent-sky\">CLIMATE RISK</span>",
         headLineB: "<span class=\"accent-green\">&amp; ESG ADVISORY</span> SERVICES",
+        lead: "EMCA EIA/ESIA, SEA, and Environmental Audits led by NEMA-registered Lead Experts, alongside multi-hazard climate risk assessments, GHG/REDD+ MRV, Kenya Carbon Markets (2024), and TCFD/IFRS S2 advisory.",
         ambient: "EMCA compliance &bull; multi-hazard climate modeling &bull; carbon markets &amp; REDD+ &bull; IFRS S2 readiness",
         icon: divIcons.eia,
         kicker: "NEMA EIA, ESIA & Climate Risk",
@@ -1412,10 +1412,11 @@
 
     const bgSlides = hero.querySelectorAll(".hero-bg-slide");
     const tabs = hero.querySelectorAll(".hero-div-tab");
-    const elDivNum = document.getElementById("heroDivCounter");
+    const elDivIcon = document.getElementById("heroDivEyebrowIcon");
     const elDivName = document.getElementById("heroDivEyebrowText");
     const elHeadA = document.getElementById("heroDynamicLineA");
     const elHeadB = document.getElementById("heroDynamicLineB");
+    const elLead = document.getElementById("heroLead");
     const elAmbient = document.getElementById("heroAmbientPhrase");
     const elKicker = document.getElementById("heroStageKicker");
     const elBadge = document.getElementById("heroStageBadge");
@@ -1464,7 +1465,7 @@
         if (isActive) restartProgressBar(t);
       });
 
-      if (elDivNum) elDivNum.textContent = s.divNum;
+      if (elDivIcon) elDivIcon.innerHTML = s.icon;
       if (elDivName) elDivName.textContent = s.kicker;
       if (elHeadA) {
         elHeadA.innerHTML = s.headLineA;
@@ -1473,6 +1474,10 @@
       if (elHeadB) {
         elHeadB.innerHTML = s.headLineB;
         pulseReveal(elHeadB);
+      }
+      if (elLead) {
+        elLead.innerHTML = s.lead;
+        pulseReveal(elLead);
       }
       if (elAmbient) {
         elAmbient.innerHTML = s.ambient;
@@ -2120,7 +2125,7 @@
 
         lastQuote = {
           name: `Calibration Estimate (${rtk} RTK, ${ts} TS${diag ? `, ${diag} Diag` : ""})`,
-          category: "Div 02 Calibration Lab",
+          category: "Calibration Lab",
           price: fmtKes(total),
           serviceSelect: "RTK Calibration, Maintenance & Repairs",
           summary: `Calibration Lab Estimate: ${rtk} RTK receiver(s), ${ts} Total Station(s), ${diag} fault diagnostic(s), Turnaround: ${tierLabel}. Indicative total: ${fmtKes(total)}${discountPct ? ` (incl. ${discountPct}% fleet SLA discount)` : ""}.`
@@ -2203,7 +2208,7 @@
 
         lastQuote = {
           name: `${methodLabel} (${uavSizeVal.textContent})`,
-          category: "Div 06 UAV Survey",
+          category: "UAV Survey",
           price: `${fmtKes(low)} – ${fmtKes(high)}`,
           serviceSelect: "Enterprise Drone Supply & Testing",
           summary: `UAV Mapping Scope: ${methodLabel}, Size: ${uavSizeVal.textContent}, Deliverables: ${outputs}${addons.length ? ` + ${addons.join(", ")}` : ""}. Indicative estimate: ${fmtKes(low)} – ${fmtKes(high)}.`
@@ -2258,7 +2263,7 @@
 
         lastQuote = {
           name: `${label} (${seats} trainee${seats === 1 ? "" : "s"})`,
-          category: track === "uav-pilot" ? "Div 03 Drone Hub Training" : "Div 04 GIS Academy",
+          category: track === "uav-pilot" ? "Drone Hub Training" : "GIS Academy",
           price: totalText,
           serviceSelect:
             track === "uav-pilot"
@@ -2447,7 +2452,7 @@
             prism: "5,000 m",
             features: "0.3 s EDM, 4.0″ touchscreen, Auto Height laser / LandStar",
             bestFor: "Roads, building layouts & county offices",
-            price: "KES 448,000 – 548,000",
+            price: "KES 450,000 – 550,000",
             category: "Total Station"
           },
           {
@@ -2459,7 +2464,7 @@
             prism: "> 3,000 m",
             features: "ATRplus, DynamicLock tracking, AutoHeight laser",
             bestFor: "High-precision construction & engineering",
-            price: "KES 1,248,000 – 2,398,000+",
+            price: "KES 1,250,000 – 2,400,000+",
             category: "Total Station"
           },
           {
@@ -2471,7 +2476,7 @@
             prism: "Up to 5,500 m",
             features: "MagDrive servos, SurePoint, ActiveTrack, VISION",
             bestFor: "Single-operator highway & monitoring surveys",
-            price: "From KES 2,398,000 / RFQ",
+            price: "From KES 2,400,000+",
             category: "Total Station"
           },
           {
@@ -2483,7 +2488,7 @@
             prism: "Up to 3,500 m",
             features: "Leica FlexField OS, dual-axis comp., IP66, laser plummet",
             bestFor: "Cadastral boundaries, plots & general construction",
-            price: "Request Official RFQ",
+            price: "KES 900,000 – 1,300,000",
             category: "Total Station"
           },
           {
@@ -2495,7 +2500,7 @@
             prism: "4,000 – 6,000 m",
             features: "RED-tech EDM, IP66 dust/waterproof, USB flash storage",
             bestFor: "Civil contractors, roadworks & Kenyan survey firms",
-            price: "Request Official RFQ",
+            price: "KES 750,000 – 985,000",
             category: "Total Station"
           },
           {
@@ -2507,7 +2512,7 @@
             prism: "4,000 – 6,000 m",
             features: "Coaxial red laser EDM, TSshield, dual-axis comp., IP66",
             bestFor: "Setting out, topo surveys & county engineering teams",
-            price: "Request Official RFQ",
+            price: "KES 750,000 – 950,000",
             category: "Total Station"
           },
           {
@@ -2519,7 +2524,7 @@
             prism: "3,000 – 5,000 m",
             features: "HTS-720 adds 5.5″ Android display, camera stakeout & CAD",
             bestFor: "Cost-effective cadastral & building layout crews",
-            price: "Request Official RFQ",
+            price: "KES 350,000 – 420,000",
             category: "Total Station"
           },
           {
@@ -2531,7 +2536,7 @@
             prism: "Up to 5,000 m",
             features: "Nikon optics, autofocus, Trimble Access onboard, L2P",
             bestFor: "Engineering crews already on Trimble Access",
-            price: "Request Official RFQ",
+            price: "KES 1,000,000 – 1,450,000",
             category: "Total Station"
           },
           {
@@ -2543,7 +2548,7 @@
             prism: "Up to 5,000 m",
             features: "Bluetooth, SD/USB transfer, fast EDM, rugged keypad",
             bestFor: "Entry-level practices, training labs & subcontract crews",
-            price: "Request Official RFQ",
+            price: "KES 350,000 – 400,000",
             category: "Total Station"
           }
         ]
@@ -2761,7 +2766,8 @@
       const items = Array.from(wrap.querySelectorAll(".accordion-item[data-faq-div]"));
       if (!items.length) return;
 
-      let activeDiv = "all";
+      const activeTabEl = wrap.querySelector("[data-faq-tab].active") || tabs[0];
+      let activeDiv = activeTabEl ? activeTabEl.getAttribute("data-faq-tab") || "all" : "all";
 
       function applyFaqFilter(ensureOneOpen) {
         const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
@@ -2772,7 +2778,13 @@
           const textMatch = !q || item.textContent.toLowerCase().includes(q);
           const show = divMatch && textMatch;
           item.style.display = show ? "" : "none";
-          if (show) visibleItems.push(item);
+          if (!show) {
+            item.classList.remove("open");
+            const trig = item.querySelector(".accordion-trigger");
+            if (trig) trig.setAttribute("aria-expanded", "false");
+          } else {
+            visibleItems.push(item);
+          }
         });
 
         if (ensureOneOpen && visibleItems.length && !visibleItems.some((el) => el.classList.contains("open"))) {
@@ -2910,7 +2922,7 @@
     }
 
     // Index all catalog cards and inject a sleek "Specs" button
-    document.querySelectorAll(".catalog-card").forEach((card, idx) => {
+    document.querySelectorAll(".catalog-card, #drone-fleet .card").forEach((card, idx) => {
       const quoteBtn = card.querySelector("[data-add-quote]");
       const title = (card.querySelector("h3") || {}).textContent?.trim() || "Geospatial Instrument";
       const summary = (card.querySelector(".card-body > p") || {}).textContent?.trim() || "";
@@ -2978,7 +2990,9 @@
     [
       { sel: "#more-rtk-models tbody tr", img: "assets/images/real/equip-2.jpg", cat: "RTK GNSS Receiver" },
       { sel: "#kenyaTotalStationsBody tr", img: "assets/images/total-station-precision.jpg", cat: "Total Station" },
-      { sel: "#garminPriceBody tr", img: "assets/images/rtk-equipment.jpg", cat: "Handheld GPS" }
+      { sel: "#garminPriceBody tr", img: "assets/images/rtk-equipment.jpg", cat: "Handheld GPS" },
+      { sel: "#controllers tbody tr", img: "assets/images/drone-hub.jpg", cat: "Remote Controller" },
+      { sel: "#droneCompareBody tr", img: "assets/images/drone-heavy-lidar.jpg", cat: "Enterprise Drone" }
     ].forEach((cfg) => {
       const table = document.querySelector(cfg.sel)?.closest("table");
       const headers = table ? Array.from(table.querySelectorAll("thead th")).map((th) => th.textContent.trim()) : [];
