@@ -70,7 +70,7 @@
       pdfTemplate: "DIV-03-Enterprise-Drone-Hub-and-KCAA-Training-Proposal-RFP-2026.pdf",
       summary:
         "We supply and support commercial RTK/PPK mapping drones (DJI Matrice 4E, Matrice 350/400 RTK, Mavic 3M, WingtraOne GEN II), alongside airframe flight testing, gimbal calibration, and hands-on 5-day and 2-week KCAA-aligned pilot and autonomous photogrammetry training cohorts.",
-      pricing: "DJI Matrice 4E from KES 678,000 | Enterprise RTK UAV Fleets on Quote | Pilot & UAV Mapping Cohorts from KES 45,000.",
+      pricing: "DJI Matrice 4E from KES 678,000 | Enterprise RTK UAV Fleets on Quote | Commercial UAV Mapping & Pilot Cohorts from KES 130,000 (excl. KCAA/medical fees).",
       deliverables: "Airframe supply & pre-flight calibration, RTK base integration, KCAA-aligned operational SOPs, hands-on flight checkouts, and processing workflow transfer.",
       qualifyPrompt:
         "How can our Drone Hub assist you today?",
@@ -1304,86 +1304,119 @@
 
     const slides = [
       {
+        divNum: "DIV 01 / 07",
+        headLineA: "PRECISION <span class=\"accent-sky\">SURVEY &amp; GNSS</span>",
+        headLineB: "<span class=\"accent-green\">TECHNOLOGIES</span> FOR AFRICA",
+        ambient: "RTK GNSS bases &amp; rovers &bull; robotic total stations &bull; Garmin handheld GPS &bull; OEM spares",
         icon: divIcons.rtk,
         kicker: "Survey Technologies",
-        badge: "In Stock • Bench-Checked in Nairobi",
+        badge: "Bench-Checked &bull; Kenya &amp; East Africa",
         img: "assets/images/real/equip-5.jpg",
-        title: "RTK GNSS Boxes, Total Stations & OEM Spares",
-        desc: "Direct import of SOUTH Galaxy G7, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T, Total Stations, tripods, carbon poles, prisms & genuine OEM batteries.",
-        rate: "Complete RTK Box from KES 698,000",
+        title: "RTK GNSS Boxes, Total Stations, Garmin GPS &amp; Spares",
+        desc: "Direct supply of SOUTH, CHCNAV, Hi-Target, Trimble, Leica &amp; Topcon/Sokkia survey kits plus Garmin eTrex, GPSMAP &amp; Montana handheld GPS receivers.",
+        rate: "Garmin from KES 19,800 | RTK from KES 698,000",
         href: "rtk-shop.html",
-        cta: "Explore RTK & Shop →"
+        cta: "Explore RTK &amp; Shop &rarr;"
       },
       {
+        divNum: "DIV 02 / 07",
+        headLineA: "INSTRUMENT <span class=\"accent-sky\">CALIBRATION</span>",
+        headLineB: "<span class=\"accent-green\">&amp; COLLIMATION</span> SUPPORT",
+        ambient: "GNSS baseline tests &bull; IMU tilt alignment &bull; total station EDM &amp; optical checks &bull; firmware care",
         icon: divIcons.lab,
         kicker: "Calibration & Repairs Lab",
-        badge: "24–48 Hr Nairobi Lab Turnaround",
+        badge: "24–48 Hr Express Turnaround",
         img: "assets/images/calibration-lab-real.jpg",
-        title: "Accredited Calibration, Collimation & OEM Repairs",
-        desc: "Formal accredited calibration with traceable certificates alongside in-house verification, IMU tilt alignment, UHF tuning, Total Station collimation & annual fleet contracts.",
+        title: "Calibration, Collimation &amp; OEM Repairs",
+        desc: "Serial-traceable calibration certificates alongside in-house verification, IMU tilt alignment, UHF tuning, Total Station collimation &amp; annual fleet contracts.",
         rate: "RTK Calibration KES 14,000 / Unit",
         href: "calibration.html",
-        cta: "Book Calibration Lab →"
+        cta: "Book Calibration &rarr;"
       },
       {
+        divNum: "DIV 03 / 07",
+        headLineA: "ENTERPRISE <span class=\"accent-sky\">AERIAL</span>",
+        headLineB: "<span class=\"accent-green\">INTELLIGENCE</span> &amp; DRONE HUB",
+        ambient: "mapping &bull; inspection &bull; agriculture spraying &bull; thermal monitoring &bull; KCAA pilot readiness",
         icon: divIcons.drone,
         kicker: "Enterprise Drone Hub",
-        badge: "KCAA-Aligned Pilot Training & UAV QA",
+        badge: "KCAA-Aligned Pilot Training &amp; UAV QA",
         img: "assets/images/drone-hub.jpg",
-        title: "Enterprise Mapping Drones & Commercial Pilot Cohorts",
-        desc: "DJI Matrice 4E RTK, Mavic 3 Multispectral, Matrice 350/400 LiDAR & WingtraOne VTOL supply, airframe flight QA, gimbal calibration & 5-day / 2-week pilot training.",
+        title: "Enterprise Mapping Drones &amp; Commercial Pilot Cohorts",
+        desc: "DJI Matrice 4E/4T, Mavic 3 Multispectral, Matrice 350/400 RTK, Agras T50, DJI Dock 3 &amp; WingtraOne VTOL supply, airframe QA &amp; 5-day / 2-week pilot cohorts.",
         rate: "DJI Matrice 4E RTK — KES 678,000",
         href: "drone-hub.html",
-        cta: "Enter Drone Hub →"
+        cta: "Enter Drone Hub &rarr;"
       },
       {
+        divNum: "DIV 04 / 07",
+        headLineA: "ADVANCED <span class=\"accent-sky\">GIS, PYTHON</span>",
+        headLineB: "<span class=\"accent-green\">&amp; REMOTE SENSING</span> ACADEMY",
+        ambient: "QGIS &amp; ArcGIS Pro &bull; PostGIS spatial databases &bull; Google Earth Engine &bull; UAV photogrammetry",
         icon: divIcons.academy,
         kicker: "GeoFrontier GIS Academy",
-        badge: "11 Practical 5-Day & 2-Week Tracks",
+        badge: "11 Practical 5-Day &amp; 2-Week Tracks",
         img: "assets/images/gis-training.jpg",
-        title: "Advanced GIS, Remote Sensing & Geospatial AI Training",
-        desc: "Hands-on Nairobi lab, hybrid & onsite cohorts in QGIS, ArcGIS Pro, PostGIS/Python, Google Earth Engine, UAV Photogrammetry, Water GIS & Track 11 EIA Climate GIS.",
+        title: "Advanced GIS, Remote Sensing &amp; Geospatial AI Training",
+        desc: "Hands-on classroom, hybrid &amp; onsite cohorts in QGIS, ArcGIS Pro, PostGIS/Python, Google Earth Engine, UAV Photogrammetry, Water GIS &amp; EIA Climate GIS.",
         rate: "5-Day Intensive KES 25,000 – 45,000",
         href: "training.html",
-        cta: "View 11 Academy Tracks →"
+        cta: "View 11 Academy Tracks &rarr;"
       },
       {
+        divNum: "DIV 05 / 07",
+        headLineA: "ENTERPRISE <span class=\"accent-sky\">SPATIAL &amp;</span>",
+        headLineB: "<span class=\"accent-green\">DIGITAL WATER</span> UTILITY GIS",
+        ambient: "PostGIS architecture &bull; Mapbox Vector Tiles &bull; NRW leak analytics &bull; LIMS &amp; county planning",
         icon: divIcons.gis,
         kicker: "Enterprise & Water GIS",
-        badge: "Serverless PostGIS & Mapbox Vector Tiles",
+        badge: "Serverless PostGIS &amp; Vector Tiles",
         img: "assets/images/digital-water-utility.jpg",
-        title: "Enterprise GIS, LIMS/EDAMS & Digital Water Utility GIS",
-        desc: "Low-bandwidth serverless PostGIS and Mapbox Vector Tile (MVT) pipe networks, DMA/NRW leak analytics, LIMS/EDAMS integration & municipal spatial plans.",
-        rate: "Custom Utility & County Proposals",
+        title: "Enterprise GIS, LIMS/EDAMS &amp; Digital Water Utility GIS",
+        desc: "Low-bandwidth serverless PostGIS and Mapbox Vector Tile (MVT) pipe networks, DMA/NRW leak analytics, LIMS/EDAMS integration &amp; municipal spatial plans.",
+        rate: "Custom Utility &amp; County Proposals",
         href: "climate-environmental.html#water-informatics",
-        cta: "Explore Digital Water GIS →"
+        cta: "Explore Digital Water GIS &rarr;"
       },
       {
+        divNum: "DIV 06 / 07",
+        headLineA: "UAV CORRIDOR <span class=\"accent-sky\">MAPPING</span>",
+        headLineB: "<span class=\"accent-green\">&amp; AERIAL LIDAR</span> SURVEYS",
+        ambient: "highways &amp; pipelines &bull; 100+ acre estates &bull; forest bare-earth DTMs &bull; quarry volumetrics",
         icon: divIcons.lidar,
         kicker: "UAV Corridor Mapping & LiDAR",
-        badge: "Roads, 100+ Acre Farms & Forest Surveys",
+        badge: "Roads, Farms &amp; Forest Surveys",
         img: "assets/images/robotic-corridor-field.jpg",
-        title: "Robotic Surveying, Corridor Mapping & Aerial LiDAR",
-        desc: "Centimeter-grade highway, pipeline, farm (100+ acres) & KFS forest mapping: GeoTIFF orthomosaics, DSM/DTM contours & mine volumetrics.",
+        title: "Robotic Surveying, Corridor Mapping &amp; Aerial LiDAR",
+        desc: "Centimeter-grade highway, pipeline, farm (100+ acres) &amp; KFS forest mapping: GeoTIFF orthomosaics, DSM/DTM contours &amp; mine volumetrics.",
         rate: "UAV Survey Missions from KES 150,000",
         href: "drone-hub.html#sample-drone-data",
-        cta: "View Mapping Outputs →"
+        cta: "View Mapping Outputs &rarr;"
       },
       {
+        divNum: "DIV 07 / 07",
+        headLineA: "NEMA EIA, <span class=\"accent-sky\">CLIMATE RISK</span>",
+        headLineB: "<span class=\"accent-green\">&amp; ESG ADVISORY</span> SERVICES",
+        ambient: "EMCA compliance &bull; multi-hazard climate modeling &bull; carbon markets &amp; REDD+ &bull; IFRS S2 readiness",
         icon: divIcons.eia,
         kicker: "NEMA EIA, ESIA & Climate Risk",
         badge: "NEMA-Registered Lead Experts (EMCA)",
         img: "assets/images/eia-nema-field.jpg",
-        title: "Environmental Due Diligence, Climate Adaptation & ESG",
-        desc: "Full-cycle EIA/ESIA, SEA & Environmental Audits, multi-hazard Climate Change Risk Assessments, GHG/REDD+, Kenya Carbon Markets (2024 Regs) & TCFD/IFRS S2 advisory.",
+        title: "Environmental Due Diligence, Climate Adaptation &amp; ESG",
+        desc: "Full-cycle EIA/ESIA, SEA &amp; Environmental Audits, multi-hazard Climate Change Risk Assessments, GHG/REDD+, Kenya Carbon Markets (2024 Regs) &amp; TCFD/IFRS S2 advisory.",
         rate: "Project Briefs from KES 120,000",
         href: "climate-environmental.html",
-        cta: "Explore EIA & Climate →"
+        cta: "Explore EIA &amp; Climate &rarr;"
       }
     ];
 
     const bgSlides = hero.querySelectorAll(".hero-bg-slide");
     const tabs = hero.querySelectorAll(".hero-div-tab");
+    const elDivNum = document.getElementById("heroDivCounter");
+    const elDivName = document.getElementById("heroDivEyebrowText");
+    const elHeadA = document.getElementById("heroDynamicLineA");
+    const elHeadB = document.getElementById("heroDynamicLineB");
+    const elAmbient = document.getElementById("heroAmbientPhrase");
     const elKicker = document.getElementById("heroStageKicker");
     const elBadge = document.getElementById("heroStageBadge");
     const elImg = document.getElementById("heroStageImg");
@@ -1395,11 +1428,18 @@
     const nextBtn = document.getElementById("heroNextBtn");
     const pauseBtn = document.getElementById("heroPauseBtn");
 
+    function pulseReveal(el) {
+      if (!el) return;
+      el.classList.remove("gf-anim-enter");
+      void el.offsetWidth;
+      el.classList.add("gf-anim-enter");
+    }
+
     let current = 0;
     let paused = false;
     let hoverPaused = false;
     let timer = null;
-    const INTERVAL_MS = 5500;
+    const INTERVAL_MS = 4500;
 
     function restartProgressBar(activeTab) {
       if (!activeTab) return;
@@ -1424,18 +1464,32 @@
         if (isActive) restartProgressBar(t);
       });
 
+      if (elDivNum) elDivNum.textContent = s.divNum;
+      if (elDivName) elDivName.textContent = s.kicker;
+      if (elHeadA) {
+        elHeadA.innerHTML = s.headLineA;
+        pulseReveal(elHeadA);
+      }
+      if (elHeadB) {
+        elHeadB.innerHTML = s.headLineB;
+        pulseReveal(elHeadB);
+      }
+      if (elAmbient) {
+        elAmbient.innerHTML = s.ambient;
+        pulseReveal(elAmbient);
+      }
       if (elKicker) elKicker.innerHTML = s.icon + "<span>" + s.kicker + "</span>";
-      if (elBadge) elBadge.textContent = s.badge;
+      if (elBadge) elBadge.innerHTML = s.badge;
       if (elImg) {
         elImg.src = s.img;
-        elImg.alt = s.title;
+        elImg.alt = s.kicker;
       }
-      if (elTitle) elTitle.textContent = s.title;
-      if (elDesc) elDesc.textContent = s.desc;
+      if (elTitle) elTitle.innerHTML = s.title;
+      if (elDesc) elDesc.innerHTML = s.desc;
       if (elRate) elRate.textContent = s.rate;
       if (elLink) {
         elLink.href = s.href;
-        elLink.textContent = s.cta;
+        elLink.innerHTML = s.cta;
       }
     }
 
@@ -2179,9 +2233,9 @@
           totalText = fmtKes(seats * 45000);
         } else if (track === "uav-pilot") {
           label = "Commercial UAV Mapping & Pilot Cohort";
-          perSeatText = "From KES 45,000 / trainee";
-          totalText = `From ${fmtKes(seats * 45000)}`;
-          note = "Excludes statutory KCAA medical and exam fees. Final tuition depends on track length and flight hours.";
+          perSeatText = "From KES 130,000 / trainee";
+          totalText = `From ${fmtKes(seats * 130000)}`;
+          note = "Excludes Class 3 aviation medical and statutory KCAA exam/licensing fees. Final tuition depends on rating and flight hours.";
         } else {
           label = "2-Week Executive / Institutional Cohort";
           perSeatText = "Formal Proposal (RFQ)";
@@ -2419,6 +2473,187 @@
             bestFor: "Single-operator highway & monitoring surveys",
             price: "From KES 2,398,000 / RFQ",
             category: "Total Station"
+          },
+          {
+            id: "leica-ts03",
+            name: "Leica FlexLine TS03",
+            type: "Manual Mechanical",
+            angle: "1″ / 2″ / 3″ / 5″",
+            reflectorless: "500 m (R500) / 1,000 m",
+            prism: "Up to 3,500 m",
+            features: "Leica FlexField OS, dual-axis comp., IP66, laser plummet",
+            bestFor: "Cadastral boundaries, plots & general construction",
+            price: "Request Official RFQ",
+            category: "Total Station"
+          },
+          {
+            id: "topcon-gm50",
+            name: "Topcon GM-50 / GM-100",
+            type: "Manual Mechanical",
+            angle: "1″ / 2″ / 5″",
+            reflectorless: "Up to 500 m (GM-50) / 1,000 m (GM-100)",
+            prism: "4,000 – 6,000 m",
+            features: "RED-tech EDM, IP66 dust/waterproof, USB flash storage",
+            bestFor: "Civil contractors, roadworks & Kenyan survey firms",
+            price: "Request Official RFQ",
+            category: "Total Station"
+          },
+          {
+            id: "sokkia-im50",
+            name: "Sokkia iM-50 / iM-100",
+            type: "Manual Mechanical",
+            angle: "1″ / 2″ / 5″",
+            reflectorless: "500 m (iM-50) / 1,000 m (iM-100)",
+            prism: "4,000 – 6,000 m",
+            features: "Coaxial red laser EDM, TSshield, dual-axis comp., IP66",
+            bestFor: "Setting out, topo surveys & county engineering teams",
+            price: "Request Official RFQ",
+            category: "Total Station"
+          },
+          {
+            id: "hitarget-hts720",
+            name: "Hi-Target HTS-521L10 / HTS-720",
+            type: "Mechanical / Android Smart",
+            angle: "2″",
+            reflectorless: "Up to 1,000 m",
+            prism: "3,000 – 5,000 m",
+            features: "HTS-720 adds 5.5″ Android display, camera stakeout & CAD",
+            bestFor: "Cost-effective cadastral & building layout crews",
+            price: "Request Official RFQ",
+            category: "Total Station"
+          },
+          {
+            id: "trimble-c5",
+            name: "Trimble C5 Mechanical",
+            type: "Manual Mechanical",
+            angle: "1″ / 2″ / 3″ / 5″",
+            reflectorless: "Up to 800 m",
+            prism: "Up to 5,000 m",
+            features: "Nikon optics, autofocus, Trimble Access onboard, L2P",
+            bestFor: "Engineering crews already on Trimble Access",
+            price: "Request Official RFQ",
+            category: "Total Station"
+          },
+          {
+            id: "foif-rts102",
+            name: "FOIF RTS102 / Kolida KTS-442UT",
+            type: "Manual Mechanical",
+            angle: "2″",
+            reflectorless: "1,000 m",
+            prism: "Up to 5,000 m",
+            features: "Bluetooth, SD/USB transfer, fast EDM, rugged keypad",
+            bestFor: "Entry-level practices, training labs & subcontract crews",
+            price: "Request Official RFQ",
+            category: "Total Station"
+          }
+        ]
+      },
+      gps: {
+        rows: [
+          ["series", "Series / Class"],
+          ["gnss", "GNSS Tracking"],
+          ["display", "Display & Interface"],
+          ["sensors", "Sensors / Comms"],
+          ["battery", "Battery / Power"],
+          ["bestFor", "Best For"],
+          ["price", "Indicative Kenya Price (Excl. VAT)"]
+        ],
+        models: [
+          {
+            id: "garmin-etrex10",
+            name: "Garmin eTrex 10 / eTrex SE",
+            series: "Entry Rugged Handheld",
+            gnss: "GPS + GLONASS (SE adds multi-GNSS)",
+            display: "2.2″ monochrome sunlight-readable",
+            sensors: "IPX7 rugged; SE adds Bluetooth + Garmin Explore",
+            battery: "2× AA (~25 hrs / up to 168 hrs SE)",
+            bestFor: "Field enumerators, waypoints & basic parcel checks",
+            price: "KES 19,800 – 25,000",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-etrex22x",
+            name: "Garmin eTrex 22x",
+            series: "Color Mapping Handheld",
+            gnss: "GPS + GLONASS",
+            display: "2.2″ color sunlight-readable (240×320)",
+            sensors: "8 GB internal + microSD, TopoActive maps, IPX7",
+            battery: "2× AA (up to 25 hrs)",
+            bestFor: "NGO surveys, forestry plots & agricultural mapping",
+            price: "KES 22,400 – 28,500",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-etrex32x",
+            name: "Garmin eTrex 32x",
+            series: "Color Mapping + ABC Sensors",
+            gnss: "GPS + GLONASS",
+            display: "2.2″ color sunlight-readable (240×320)",
+            sensors: "3-axis tilt compass + barometric altimeter + 8 GB",
+            battery: "2× AA (up to 25 hrs)",
+            bestFor: "Conservation, EIA fieldwork & hilly terrain tracking",
+            price: "KES 26,000 – 39,000",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-65s",
+            name: "Garmin GPSMAP 65s",
+            series: "Multi-Band Survey/GIS Handheld",
+            gnss: "Multi-band (L1/L5) + Multi-GNSS (GPS/GLO/GAL/QZSS)",
+            display: "2.6″ color transflective, button-operated",
+            sensors: "3-axis compass, barometric altimeter, 16 GB, BT",
+            battery: "2× AA (up to 16 hrs)",
+            bestFor: "Under-canopy forestry, counties & water utility assets",
+            price: "KES 46,500 – 58,000",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-67",
+            name: "Garmin GPSMAP 67",
+            series: "Pro Multi-Band Long-Endurance",
+            gnss: "Multi-band + Multi-GNSS (GPS/GLO/GAL/QZSS/IRNSS)",
+            display: "3.0″ color sunlight-readable, rugged buttons",
+            sensors: "ABC sensors, Wi-Fi/BT, LED flashlight, MIL-STD-810",
+            battery: "Internal Li-Ion (up to 180 hrs GPS mode)",
+            bestFor: "Multi-day GIS campaigns & remote corridor reconnaissance",
+            price: "KES 80,000 – 83,000",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-67i",
+            name: "Garmin GPSMAP 67i (inReach)",
+            series: "Pro Multi-Band + Satellite SOS",
+            gnss: "Multi-band + Multi-GNSS",
+            display: "3.0″ color sunlight-readable, rugged buttons",
+            sensors: "Two-way Iridium inReach SOS & messaging + ABC sensors",
+            battery: "Internal Li-Ion (up to 165 hrs w/ inReach tracking)",
+            bestFor: "Off-grid northern Kenya, parks & remote EIA teams",
+            price: "KES 80,000 – 85,000",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-montana700",
+            name: "Garmin Montana 700",
+            series: "Large Touchscreen Field GPS",
+            gnss: "GPS + Galileo (+ GLONASS)",
+            display: "5.0″ glove-friendly dual-orientation touchscreen",
+            sensors: "ABC sensors, 16 GB + microSD, IPX7 / MIL-STD-810",
+            battery: "Rechargeable Li-Ion (up to 18 hrs) or AA pack",
+            bestFor: "Vehicle-mounted & field map inspection workflows",
+            price: "KES 75,000 – 83,000",
+            category: "Handheld GPS"
+          },
+          {
+            id: "garmin-montana700i",
+            name: "Garmin Montana 700i / 750i",
+            series: "Flagship Touchscreen + inReach",
+            gnss: "GPS + Galileo (+ GLONASS)",
+            display: "5.0″ glove-friendly touchscreen (750i adds 8 MP cam)",
+            sensors: "Two-way inReach satellite SOS + messaging + City Nav",
+            battery: "Rechargeable Li-Ion (up to 18 hrs GPS mode)",
+            bestFor: "Institutional expeditions, wildlife & remote security",
+            price: "KES 92,000 – 115,000+",
+            category: "Handheld GPS"
           }
         ]
       }
@@ -2494,13 +2729,403 @@
     });
   }
 
+  /* ---------- Generic Filterable Table Pills (Total Stations & Garmin GPS) ---------- */
+  function initTablePillFilters() {
+    document.querySelectorAll("[data-table-filter-group]").forEach((group) => {
+      const targetId = group.getAttribute("data-table-filter-group");
+      const tbody = targetId ? document.getElementById(targetId) : null;
+      if (!tbody) return;
+      const pills = Array.from(group.querySelectorAll("[data-row-filter]"));
+      const rows = Array.from(tbody.querySelectorAll("tr[data-row-tags]"));
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const key = pill.getAttribute("data-row-filter") || "all";
+          pills.forEach((p) => p.classList.toggle("active", p === pill));
+          rows.forEach((row) => {
+            const tags = (row.getAttribute("data-row-tags") || "").split(/\s+/);
+            const show = key === "all" || tags.includes(key);
+            row.style.display = show ? "" : "none";
+          });
+        });
+      });
+    });
+  }
+
+  /* ---------- Division-Separated Interactive FAQ Tabs & Search ---------- */
+  function initDivisionFaq() {
+    document.querySelectorAll("[data-faq-wrap]").forEach((wrap) => {
+      const tabs = Array.from(wrap.querySelectorAll("[data-faq-tab]"));
+      const searchInput = wrap.querySelector("[data-faq-search]");
+      const countEl = wrap.querySelector("[data-faq-count]");
+      const emptyEl = wrap.querySelector("[data-faq-empty]");
+      const items = Array.from(wrap.querySelectorAll(".accordion-item[data-faq-div]"));
+      if (!items.length) return;
+
+      let activeDiv = "all";
+
+      function applyFaqFilter(ensureOneOpen) {
+        const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        let visibleItems = [];
+        items.forEach((item) => {
+          const divs = (item.getAttribute("data-faq-div") || "").split(/\s+/);
+          const divMatch = activeDiv === "all" || divs.includes(activeDiv);
+          const textMatch = !q || item.textContent.toLowerCase().includes(q);
+          const show = divMatch && textMatch;
+          item.style.display = show ? "" : "none";
+          if (show) visibleItems.push(item);
+        });
+
+        if (ensureOneOpen && visibleItems.length && !visibleItems.some((el) => el.classList.contains("open"))) {
+          visibleItems[0].classList.add("open");
+          const trig = visibleItems[0].querySelector(".accordion-trigger");
+          if (trig) trig.setAttribute("aria-expanded", "true");
+        }
+        if (countEl) {
+          countEl.textContent = `Showing ${visibleItems.length} of ${items.length} questions`;
+        }
+        if (emptyEl) {
+          emptyEl.style.display = visibleItems.length ? "none" : "block";
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeDiv = tab.getAttribute("data-faq-tab") || "all";
+          tabs.forEach((t) => {
+            const on = t === tab;
+            t.classList.toggle("active", on);
+            t.setAttribute("aria-selected", String(on));
+          });
+          applyFaqFilter(true);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", () => applyFaqFilter(false));
+      }
+
+      applyFaqFilter(false);
+    });
+  }
+
+  /* ---------- Transparent Overlay Header Scroll Toggle (Homepage) ---------- */
+  function initTransparentHeader() {
+    if (!document.body.classList.contains("gf-transparent-nav")) return;
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const vid = document.getElementById("heroBgVideo");
+    if (vid && vid.dataset.videoSrc) {
+      fetch(vid.dataset.videoSrc, { method: "HEAD" })
+        .then((r) => {
+          if (!r.ok) {
+            vid.remove();
+            return;
+          }
+          vid.src = vid.dataset.videoSrc;
+          vid.addEventListener("canplay", () => vid.classList.add("is-ready"), { once: true });
+        })
+        .catch(() => vid.remove());
+    }
+  }
+
+  /* ---------- Enterprise Product Detail & Tabbed Spec Sheet Modal (rtk-shop.html) ---------- */
+  function initProductSpecModal() {
+    const backdrop = document.getElementById("gfProductModal");
+    if (!backdrop) return;
+
+    const closeBtn = document.getElementById("gfPdClose");
+    const elCrumb = document.getElementById("gfPdCrumb");
+    const elImg = document.getElementById("gfPdImg");
+    const elImgNote = document.getElementById("gfPdImgNote");
+    const elTitle = document.getElementById("gfPdTitle");
+    const elSummary = document.getElementById("gfPdSummary");
+    const elRateLabel = document.getElementById("gfPdRateLabel");
+    const elRateVal = document.getElementById("gfPdRateVal");
+    const elQuoteBtn = document.getElementById("gfPdQuoteBtn");
+    const elWaBtn = document.getElementById("gfPdWaBtn");
+    const elSku = document.getElementById("gfPdSku");
+    const elCat = document.getElementById("gfPdCat");
+    const elBrand = document.getElementById("gfPdBrand");
+    const elSupply = document.getElementById("gfPdSupply");
+    const elDescBody = document.getElementById("gfPdDescBody");
+    const elSpecTbody = document.getElementById("gfPdSpecTbody");
+    const elInBox = document.getElementById("gfPdInBox");
+    const elFaq = document.getElementById("gfPdFaq");
+    const elRelGrid = document.getElementById("gfPdRelated");
+    const tabBtns = Array.from(backdrop.querySelectorAll("[data-pd-tab]"));
+    const tabPanels = Array.from(backdrop.querySelectorAll("[data-pd-panel]"));
+
+    const catalogItems = [];
+
+    function makeSku(prefix, name, idx) {
+      const slug = name.replace(/[^A-Za-z0-9]+/g, "").toUpperCase().slice(0, 6);
+      return `GF-${prefix}-${slug || "EQ"}${String(idx + 1).padStart(2, "0")}`;
+    }
+
+    function boxContentsFor(cat) {
+      const c = cat.toLowerCase();
+      if (c.includes("drone") || c.includes("dock")) {
+        return "Aircraft / system unit per quoted configuration, remote controller, intelligent flight battery & charger, spare propellers, protective carry case, manufacturer documentation, and KCAA regulatory onboarding checklist. Exact accessories itemized on official proforma invoice.";
+      }
+      if (c.includes("total station")) {
+        return "Total station main unit, tribrach, rechargeable battery & charger, lens cap & rain cover, plumb/adjustment tool kit, hard padded carrying case, data cable/USB manual, and pre-delivery optical check sheet. Tripods and prisms quoted per bundle.";
+      }
+      if (c.includes("handheld gps")) {
+        return "Garmin handheld GPS unit, USB data/charging cable (or battery compartment cover for AA models), quick-start manual, and VAT-itemized proforma invoice & OEM warranty card.";
+      }
+      if (c.includes("rtk") || c.includes("gnss")) {
+        return "GNSS receiver(s) (standalone rover or Base + Rover per quote), UHF/GNSS antennas, rechargeable batteries & chargers, rugged hard transport case, and orientation documentation. Field controller, tripod, tribrach & carbon pole included in complete box quotes.";
+      }
+      return "Supplied strictly as itemized in your formal GeoFrontier Precision Africa KES proforma quotation with manufacturer documentation and support guidance.";
+    }
+
+    function faqsFor(cat) {
+      const c = cat.toLowerCase();
+      if (c.includes("drone") || c.includes("dock")) {
+        return [
+          ["Is KCAA clearance required in Kenya?", "Yes. Importing and flying commercial drones in Kenya requires KCAA import permit, registration, Remote Pilot License (RPL), insurance, and ROC. Autonomous docks require special KCAA BVLOS approval."],
+          ["Do you support pilot training & pre-deployment testing?", "Yes. Our Drone Hub provides 5-day and 2-week practical cohorts, RTK/PPK link checks, and airframe QA testing."]
+        ];
+      }
+      if (c.includes("total station")) {
+        return [
+          ["How often should a total station be calibrated?", "Every 6 to 12 months, after any impact/heavy transit vibration, or ahead of road/engineering tender mobilization."],
+          ["Can you issue an official tender proforma & datasheet?", "Yes — add the model to your Quote Basket and request datasheets, angular accuracy variant (1″/2″/3″/5″), and proforma invoice."]
+        ];
+      }
+      if (c.includes("handheld gps")) {
+        return [
+          ["Is a Garmin handheld suitable for legal cadastral boundaries?", "No. Handheld GPS gives meter-level accuracy (~3–5 m), ideal for scouting, forestry, NGOs & EIA points. Use RTK GNSS or a total station for centimeter cadastral work."],
+          ["Do indicative prices include 16% VAT?", "Indicative Kenya market ranges shown typically exclude 16% VAT. Request a proforma quote for confirmed VAT-inclusive and bulk pricing."]
+        ];
+      }
+      return [
+        ["What warranty applies?", "Standard OEM warranty is typically 12 months against manufacturing defects (brand-specific terms stated on your proforma quotation)."],
+        ["Do you provide Kenya CORS / UHF setup & calibration?", "Yes — we configure NTRIP CORS and UHF radio profiles and issue serial-traceable verification/calibration documentation on request."]
+      ];
+    }
+
+    // Index all catalog cards and inject a sleek "Specs" button
+    document.querySelectorAll(".catalog-card").forEach((card, idx) => {
+      const quoteBtn = card.querySelector("[data-add-quote]");
+      const title = (card.querySelector("h3") || {}).textContent?.trim() || "Geospatial Instrument";
+      const summary = (card.querySelector(".card-body > p") || {}).textContent?.trim() || "";
+      const kicker = (card.querySelector(".card-kicker") || {}).textContent?.trim() || "";
+      const imgEl = card.querySelector(".card-media img");
+      const priceLabel = (card.querySelector(".price-label") || {}).textContent?.trim() || "Indicative Reference";
+      const priceVal = (card.querySelector(".price-value") || {}).textContent?.trim() || (quoteBtn?.dataset.quotePrice || "Official RFQ");
+      const category = quoteBtn?.dataset.quoteCategory || card.dataset.category || "Geospatial Hardware";
+      const brand = (card.dataset.brand || kicker.split("•")[0] || "GeoFrontier").trim().toUpperCase();
+      const bullets = Array.from(card.querySelectorAll(".spec-list li")).map((li) => li.textContent.trim());
+      const rows = [
+        ["Brand / Manufacturer", brand],
+        ["Category", category],
+        ["Configuration / Series", kicker || category]
+      ];
+      bullets.forEach((b, bi) => {
+        const parts = b.split(":");
+        if (parts.length >= 2 && parts[0].length <= 32) {
+          rows.push([parts[0].trim(), parts.slice(1).join(":").trim()]);
+        } else {
+          rows.push([`Key Specification ${bi + 1}`, b]);
+        }
+      });
+      rows.push(["Reference Price / Supply", `${priceVal} (${priceLabel})`]);
+      rows.push(["Support & Warranty", "Standard 12-month OEM defect warranty; local verification & support"]);
+
+      const item = {
+        idx,
+        sku: makeSku("EQ", title, idx),
+        title,
+        summary,
+        category,
+        brand,
+        priceLabel,
+        priceVal,
+        quoteName: quoteBtn?.dataset.addQuote || title,
+        img: imgEl ? imgEl.getAttribute("src") : "assets/images/rtk-equipment.jpg",
+        imgAlt: imgEl ? imgEl.getAttribute("alt") : title,
+        imgNote: priceLabel.toLowerCase().includes("illustrative") || (imgEl?.alt || "").toLowerCase().includes("illustrative")
+          ? "Illustrative preview — official OEM product photo ready to update."
+          : "Product visual preview — exact kit contents confirmed on proforma quote.",
+        bullets,
+        rows,
+        supply: priceVal.toLowerCase().includes("rfq") ? "Order-to-Import / Official RFQ" : "Available via Proforma / Order"
+      };
+      const itemIndex = catalogItems.push(item) - 1;
+
+      if (quoteBtn && !card.querySelector(".gf-specs-link-btn")) {
+        const specBtn = document.createElement("button");
+        specBtn.type = "button";
+        specBtn.className = "btn btn-outline btn-sm gf-specs-link-btn";
+        specBtn.textContent = "Specs";
+        specBtn.addEventListener("click", () => openModal(itemIndex));
+        const wrap = document.createElement("div");
+        wrap.style.display = "flex";
+        wrap.style.gap = "8px";
+        wrap.style.alignItems = "center";
+        quoteBtn.parentNode.insertBefore(wrap, quoteBtn);
+        wrap.appendChild(specBtn);
+        wrap.appendChild(quoteBtn);
+      }
+    });
+
+    // Also enable "Specs" click buttons on directory rows (#more-rtk-models, #kenyaTotalStationsBody, #garminPriceBody)
+    [
+      { sel: "#more-rtk-models tbody tr", img: "assets/images/real/equip-2.jpg", cat: "RTK GNSS Receiver" },
+      { sel: "#kenyaTotalStationsBody tr", img: "assets/images/total-station-precision.jpg", cat: "Total Station" },
+      { sel: "#garminPriceBody tr", img: "assets/images/rtk-equipment.jpg", cat: "Handheld GPS" }
+    ].forEach((cfg) => {
+      const table = document.querySelector(cfg.sel)?.closest("table");
+      const headers = table ? Array.from(table.querySelectorAll("thead th")).map((th) => th.textContent.trim()) : [];
+      document.querySelectorAll(cfg.sel).forEach((tr) => {
+        const tds = Array.from(tr.querySelectorAll("td"));
+        const quoteBtn = tr.querySelector("[data-add-quote]");
+        if (!tds.length || !quoteBtn) return;
+        const title = tds[0].textContent.trim();
+        const brand = title.split(/\s+/)[0].toUpperCase();
+        const priceVal = tds[tds.length - 2]?.textContent.trim() || quoteBtn.dataset.quotePrice || "Official RFQ";
+        const rows = [["Brand", brand], ["Model", title], ["Category", cfg.cat]];
+        for (let i = 1; i < tds.length - 1; i++) {
+          if (headers[i]) rows.push([headers[i], tds[i].textContent.trim()]);
+        }
+        rows.push(["Warranty & QA", "Standard OEM terms stated on formal KES proforma; calibration optional"]);
+        const item = {
+          sku: makeSku(cfg.cat.slice(0, 2).toUpperCase(), title, catalogItems.length),
+          title,
+          summary: `${title} — supplied across Kenya and East Africa via GeoFrontier Precision Africa with formal KES proforma quotation, datasheets, and optional technical orientation or calibration.`,
+          category: quoteBtn.dataset.quoteCategory || cfg.cat,
+          brand,
+          priceLabel: "Indicative Kenya Reference / Supply",
+          priceVal,
+          quoteName: quoteBtn.dataset.addQuote || title,
+          img: cfg.img,
+          imgAlt: `${title} (illustrative category preview)`,
+          imgNote: "Illustrative category preview — official OEM unit photo added upon supplier media release.",
+          bullets: rows.slice(3, -1).map(([k, v]) => `${k}: ${v}`),
+          rows,
+          supply: "Proforma Quote / Order-to-Import"
+        };
+        const itemIndex = catalogItems.push(item) - 1;
+        const nameCell = tds[0];
+        nameCell.style.cursor = "pointer";
+        nameCell.title = "Click to view description & technical specifications";
+        const link = document.createElement("button");
+        link.type = "button";
+        link.style.cssText = "display:block; margin-top:3px; padding:0; border:none; background:none; color:var(--sky-700); font-size:0.74rem; font-weight:700; cursor:pointer; text-decoration:underline;";
+        link.textContent = "View specs & details";
+        link.addEventListener("click", () => openModal(itemIndex));
+        nameCell.appendChild(link);
+      });
+    });
+
+    let currentItem = null;
+
+    function setTab(name) {
+      tabBtns.forEach((b) => {
+        const on = b.dataset.pdTab === name;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      tabPanels.forEach((p) => p.classList.toggle("active", p.dataset.pdPanel === name));
+    }
+
+    function openModal(index) {
+      const it = catalogItems[index];
+      if (!it) return;
+      currentItem = it;
+      elCrumb.innerHTML = `Home &rsaquo; RTK &amp; Tools Shop &rsaquo; ${escapeHtml(it.category)} &rsaquo; <strong>${escapeHtml(it.title)}</strong>`;
+      elImg.src = it.img;
+      elImg.alt = it.imgAlt;
+      elImgNote.textContent = it.imgNote;
+      elTitle.textContent = it.title;
+      elSummary.textContent = it.summary;
+      elRateLabel.textContent = it.priceLabel;
+      elRateVal.textContent = it.priceVal;
+      elSku.textContent = it.sku;
+      elCat.textContent = it.category;
+      elBrand.textContent = it.brand;
+      elSupply.textContent = it.supply;
+
+      if (elWaBtn) {
+        const msg = encodeURIComponent(`Hello GeoFrontier Precision Africa, I'd like a formal quotation and datasheet for: ${it.title} (${it.priceVal}).`);
+        elWaBtn.href = `https://wa.me/${(window.GEOFRONTIER_CONFIG && window.GEOFRONTIER_CONFIG.whatsappNumber) || "254715789681"}?text=${msg}`;
+      }
+
+      elDescBody.innerHTML = `<p>${escapeHtml(it.summary)}</p>` +
+        (it.bullets.length ? `<ul class="gf-uav-bullets">${it.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : "");
+
+      elSpecTbody.innerHTML = it.rows
+        .map(([k, v]) => `<tr><th scope="row">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+        .join("");
+
+      elInBox.textContent = boxContentsFor(it.category);
+      elFaq.innerHTML = faqsFor(it.category)
+        .map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`)
+        .join("");
+
+      const related = catalogItems
+        .map((c, i) => ({ c, i }))
+        .filter(({ c, i }) => i !== index && c.category === it.category)
+        .slice(0, 4);
+      elRelGrid.innerHTML = related
+        .map(
+          ({ c, i }) =>
+            `<button type="button" class="gf-pd-rel-card" data-open-rel="${i}"><img src="${escapeHtml(c.img)}" alt="${escapeHtml(c.title)}" loading="lazy" /><strong>${escapeHtml(c.title)}</strong><span>${escapeHtml(c.priceVal)}</span></button>`
+        )
+        .join("");
+      elRelGrid.querySelectorAll("[data-open-rel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openModal(Number(btn.dataset.openRel));
+          backdrop.scrollTop = 0;
+        });
+      });
+
+      setTab("specs");
+      backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
+      backdrop.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    tabBtns.forEach((b) => b.addEventListener("click", () => setTab(b.dataset.pdTab)));
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    if (elQuoteBtn) {
+      elQuoteBtn.addEventListener("click", () => {
+        if (!currentItem) return;
+        addToBasket(currentItem.quoteName, currentItem.category, currentItem.priceVal);
+        closeModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+    });
+  }
+
+  initTransparentHeader();
   initHeroShowcase();
+  initProductSpecModal();
   initCatalogSlider();
   initDynamicMetricsAndMap();
   initCaseStudies();
   initKesEstimator();
   initSpecComparator();
   initDroneCompareMatrix();
+  initTablePillFilters();
+  initDivisionFaq();
 
   /* ---------- Accessible Executive Profile Modal ---------- */
   const closeAllModals = () => {

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211" />
 </head>
 <body>
 
@@ -224,6 +224,62 @@
   </div>
 </section>
 
+<!-- Division 02 FAQ: RTK GNSS & Total Station Calibration -->
+<section class="gf-faq-section" id="calibration-faq">
+  <div class="container" data-faq-wrap>
+    <span class="eyebrow eyebrow-sky">Division 02 &bull; Calibration &amp; Repairs FAQ</span>
+    <h2 class="section-title" style="margin-top:8px;">Frequently Asked Questions: RTK &amp; Total Station Calibration</h2>
+    <p class="section-desc">Practical answers on calibration intervals, baseline checks, optical collimation, certificates, and field troubleshooting. <a href="index.html#faq" style="color:var(--sky-700); font-weight:600;">View all 7-division FAQs &rarr;</a></p>
+
+    <div class="gf-faq-controls">
+      <div class="gf-faq-tabs" role="tablist" aria-label="Filter calibration FAQs">
+        <button type="button" class="gf-faq-tab active" data-faq-tab="all" role="tab" aria-selected="true">All Calibration FAQs</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="rtk" role="tab" aria-selected="false">RTK GNSS Calibration</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="ts" role="tab" aria-selected="false">Total Station Collimation</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="logistics" role="tab" aria-selected="false">Turnaround &amp; Certificates</button>
+      </div>
+    </div>
+
+    <div class="accordion gf-faq-list">
+      <div class="accordion-item open" data-faq-div="rtk">
+        <button type="button" class="accordion-trigger" aria-expanded="true">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">RTK GNSS</span><span>What signs tell me my RTK base or rover needs calibration or servicing?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Common warning signs include unusually slow RTK fix times in open sky, repeatable horizontal or elevation offsets when checking a known control monument, erratic tilt readings when using the IMU, shortened internal UHF radio range (often linked to a loose TNC port, worn coax, or PA stage fault), rapid battery drain, or moisture fogging ports after field rain.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="rtk">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">RTK GNSS</span><span>Should I bring both the base, rover, and controller for RTK calibration?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Yes &mdash; sending the full kit (base, rover, UHF whips, tribrach, and controller with chargers) allows us to verify antenna heights, UHF frequency pairing/transmit power, NTRIP profiles, firmware compatibility, and true base-to-rover differential baselines end to end. Individual standalone rovers can also be verified over network RTK / known baseline control.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="ts">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Total Station</span><span>What does total station calibration and collimation include?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">We perform Face I / Face II angular tests and collimation adjustment (horizontal collimation &amp; vertical index), trunnion axis &amp; dual-axis compensator calibration, optical/laser plummet centering, tribrach level verification, EDM baseline distance check (prism &amp; reflectorless constants), cleaning of optics and motion clamps, and issue pre/post adjustment documentation.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="ts">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Total Station</span><span>Which total station and optical brands do you service?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">We service all widely used brands in Kenya and East Africa: <strong>Leica</strong> (TS03/TS07/TS10/TS16), <strong>Trimble</strong> (C5/M3/S5/S7), <strong>Topcon</strong> (GM-50/100/GT), <strong>Sokkia</strong> (iM-50/100/iX), <strong>SOUTH</strong> (N6+/N40), <strong>CHCNAV</strong>, <strong>Hi-Target</strong>, <strong>FOIF</strong>, <strong>Kolida</strong>, <strong>Stonex</strong>, and <strong>Nikon</strong>, as well as automatic/digital dumpy levels.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="logistics">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Turnaround &amp; Certificates</span><span>How much does calibration cost and how long is the certificate valid?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Indicative 2026 catalog rates are <strong>KES 14,000 per RTK GNSS unit</strong> and <strong>from KES 18,000 per total station</strong>, with <strong>15&ndash;20% fleet discounts</strong> on 3+ units or annual SLAs. Standard certificates carry a <strong>12-month recommended validity</strong> (some high-tolerance road/dam contracts mandate 6-month intervals). Turnaround is typically 24&ndash;48 hours for express calibration.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Book Calibration / Repair Form (Netlify Forms) -->
 <section class="section section-white" id="book-calibration">
   <div class="container split-panel" style="align-items:start;">
@@ -263,12 +319,19 @@
             <select id="cal-brand" name="instrument_brand" required>
               <option value="">Select brand...</option>
               <option value="SOUTH">SOUTH Surveying</option>
-              <option value="Trimble">Trimble Geospatial</option>
-              <option value="Leica">Leica Geosystems</option>
+              <option value="Trimble">Trimble Geospatial (R8s, R980, C5, S7)</option>
+              <option value="Leica">Leica Geosystems (GS18 T, TS03/07/16/20/60)</option>
+              <option value="Topcon">Topcon (GM-50/100, GT Series)</option>
+              <option value="Sokkia">Sokkia (iM-50/100, iX Series)</option>
               <option value="CHCNAV">CHCNAV</option>
-              <option value="Hi-Target">Hi-Target</option>
-              <option value="ComNav">ComNav</option>
-              <option value="DJI RTK Drone">DJI Enterprise RTK Drone</option>
+              <option value="Hi-Target">Hi-Target (V90, V200, vRTK, HTS)</option>
+              <option value="ComNav / SinoGNSS">ComNav / SinoGNSS (T10 / T10Plus)</option>
+              <option value="SingularXYZ">SingularXYZ (E1, X1, Y1)</option>
+              <option value="SMAJAYU">SMAJAYU (R26 / SMA26 PLUS)</option>
+              <option value="APEKS">APEKS GNSS RTK</option>
+              <option value="FOIF / Kolida / Stonex / Nikon">FOIF / Kolida / Stonex / Nikon</option>
+              <option value="Garmin Handheld GPS">Garmin Handheld GPS (eTrex / GPSMAP / Montana)</option>
+              <option value="DJI RTK Drone">DJI Enterprise / Agras RTK Drone</option>
               <option value="Other">Other Brand</option>
             </select>
           </div>
@@ -348,6 +411,6 @@
 </a>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261208b"></script>
+<script src="assets/js/main.js?v=20261211"></script>
 </body>
 </html>

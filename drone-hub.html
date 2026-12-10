@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211" />
 </head>
 <body>
 
@@ -242,17 +242,73 @@
       </article>
     </div>
 
+    <!-- Editorial Alternating Showcase: Additional High-Demand Kenya UAV Platforms -->
+    <div style="margin-top:44px; padding-top:32px; border-top:1px solid var(--border-subtle);" id="kenya-expanded-uavs">
+      <div class="gf-display-kicker" aria-hidden="true">KENYA FLEET</div>
+      <h2 class="section-title" style="margin-bottom:6px;">Additional High-Demand Enterprise &amp; Agricultural Drones in Kenya</h2>
+      <p class="section-desc" style="margin-bottom:20px;">Supplied on an order-to-import basis with formal KES proforma quotes, manufacturer datasheets, and KCAA regulatory onboarding guidance.</p>
+
+      <div class="gf-uav-row">
+        <div class="gf-uav-copy">
+          <span class="card-kicker">Precision Agriculture &bull; Market Leader in Kenya</span>
+          <h3>DJI Agras T50 Spraying &amp; Spreading Drone</h3>
+          <p class="gf-uav-sub">Heavy-Duty Crop Protection for Estates &amp; Commercial Farms</p>
+          <p>Widely deployed across Rift Valley grain farms, Naivasha/Thika horticulture, and Kenyan tea, coffee, and sugarcane estates for automated spraying and granular spreading with lower water and chemical use.</p>
+          <ul class="gf-uav-bullets">
+            <li>Up to 40 kg liquid spraying payload or 50 kg dry fertilizer/seed spreading capacity</li>
+            <li>Dual atomizing spray system with phased-array radar &amp; binocular obstacle sensing</li>
+            <li>Pairs seamlessly with DJI Mavic 3M NDVI prescription maps for variable-rate application</li>
+          </ul>
+          <div class="gf-uav-cta-row">
+            <div class="price-tag"><span class="price-label">Order-to-Import Kit</span><span class="price-value">Request Official RFQ</span></div>
+            <button type="button" class="btn btn-green btn-sm gf-pill-btn" data-add-quote="DJI Agras T50 Agricultural Spray & Spread Drone" data-quote-category="Enterprise Drone" data-quote-price="Order-to-Import RFQ">Add to Quote &rarr;</button>
+          </div>
+        </div>
+        <div class="gf-uav-media">
+          <div class="gf-uav-frame">
+            <img src="assets/images/drone-multispectral.jpg" alt="Precision agriculture UAV deployed over Kenyan farmland (illustrative preview)" loading="lazy" />
+          </div>
+          <span class="gf-uav-photo-note">Illustrative fleet image &bull; official Agras T50 unit photo can be swapped on request.</span>
+        </div>
+      </div>
+
+      <div class="gf-uav-row reverse">
+        <div class="gf-uav-copy">
+          <span class="card-kicker">Thermal Inspection, Security &amp; Search-and-Rescue</span>
+          <h3>DJI Matrice 4T (M4T) Thermal Enterprise</h3>
+          <p class="gf-uav-sub">Multi-Sensor Thermal, Low-Light &amp; Laser Rangefinder Platform</p>
+          <p>Compact companion to the Matrice 4E built for powerline/solar thermal inspection, perimeter security, wildlife anti-poaching patrols, emergency response, and disaster assessment.</p>
+          <ul class="gf-uav-bullets">
+            <li>Radiometric thermal camera + wide/medium-tele/telephoto RGB + NIR auxiliary illumination</li>
+            <li>Integrated 1,800 m laser rangefinder &amp; centimeter-grade RTK module</li>
+            <li>Fast rapid-launch portability for county disaster, energy &amp; conservation units</li>
+          </ul>
+          <div class="gf-uav-cta-row">
+            <div class="price-tag"><span class="price-label">Order-to-Import Thermal Kit</span><span class="price-value">Request Official RFQ</span></div>
+            <button type="button" class="btn btn-primary btn-sm gf-pill-btn" data-add-quote="DJI Matrice 4T (M4T) Thermal Enterprise Drone" data-quote-category="Enterprise Drone" data-quote-price="Order-to-Import RFQ">Add to Quote &rarr;</button>
+          </div>
+        </div>
+        <div class="gf-uav-media">
+          <div class="gf-uav-frame">
+            <img src="assets/images/drone-hub.jpg" alt="Compact multi-sensor enterprise RTK drone ready for mission launch (illustrative preview)" loading="lazy" />
+          </div>
+          <span class="gf-uav-photo-note">Illustrative fleet image &bull; official M4T unit photo can be swapped on request.</span>
+        </div>
+      </div>
+    </div>
+
     <!-- Interactive Drone Fleet Comparison Matrix -->
     <div class="gf-cmp-box" id="drone-compare">
       <span class="eyebrow eyebrow-sky">Interactive Selection Matrix</span>
-      <h2 class="section-title" style="margin:10px 0 6px; font-size:1.45rem;">Compare Enterprise Mapping Drones by Mission</h2>
-      <p class="section-desc" style="margin:0 0 14px;">Filter by your primary project workflow to highlight the recommended platform and published 2026 KES rates.</p>
+      <h2 class="section-title" style="margin:10px 0 6px; font-size:1.45rem;">Compare Enterprise Mapping, Spray &amp; Inspection Drones by Mission</h2>
+      <p class="section-desc" style="margin:0 0 14px;">Filter by your primary Kenyan project workflow to highlight the recommended platform and indicative rates.</p>
       <div class="gf-scenario-pills" id="droneScenarioPills" role="group" aria-label="Filter drones by mission type">
         <button type="button" class="gf-scenario-pill active" data-drone-scenario="all">All Aircraft</button>
         <button type="button" class="gf-scenario-pill" data-drone-scenario="cadastral">Cadastral &amp; Roads</button>
         <button type="button" class="gf-scenario-pill" data-drone-scenario="lidar">Forestry &amp; LiDAR</button>
         <button type="button" class="gf-scenario-pill" data-drone-scenario="agri">Agriculture &amp; NDVI</button>
-        <button type="button" class="gf-scenario-pill" data-drone-scenario="wide">Wide-Area County</button>
+        <button type="button" class="gf-scenario-pill" data-drone-scenario="thermal">Thermal &amp; Inspection</button>
+        <button type="button" class="gf-scenario-pill" data-drone-scenario="wide">Wide-Area / Autonomous</button>
       </div>
       <div class="table-wrap">
         <table class="data-table">
@@ -260,16 +316,16 @@
             <tr>
               <th>Aircraft</th>
               <th>Sensor / Payload</th>
-              <th>Max Endurance</th>
+              <th>Max Endurance / Capacity</th>
               <th>Positioning</th>
-              <th>Weather / Weight</th>
-              <th>2026 Catalog Rate</th>
+              <th>Weather / Compliance</th>
+              <th>2026 Rate / Supply</th>
               <th></th>
             </tr>
           </thead>
           <tbody id="droneCompareBody">
             <tr data-scenarios="cadastral">
-              <td><strong>DJI Matrice 4E</strong></td>
+              <td><strong>DJI Matrice 4E (M4E)</strong></td>
               <td>20 MP 4/3 CMOS mech. shutter (0.5 s) + 1,800 m LRF</td>
               <td>49 min</td>
               <td>RTK (1 cm + 1 ppm H)</td>
@@ -277,9 +333,18 @@
               <td><strong>KES 678,000</strong></td>
               <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="DJI Matrice 4E (M4E) Enterprise Survey Drone" data-quote-category="Enterprise Drone" data-quote-price="KES 678,000">+ Quote</button></td>
             </tr>
-            <tr data-scenarios="lidar cadastral">
+            <tr data-scenarios="thermal">
+              <td><strong>DJI Matrice 4T (M4T)</strong></td>
+              <td>Thermal + triple RGB zoom + NIR light + 1,800 m LRF</td>
+              <td>Compact multirotor</td>
+              <td>Integrated RTK</td>
+              <td>Order-to-Import / KCAA</td>
+              <td><strong>Official RFQ</strong></td>
+              <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="DJI Matrice 4T (M4T) Thermal Enterprise Drone" data-quote-category="Enterprise Drone" data-quote-price="Order-to-Import RFQ">+ Quote</button></td>
+            </tr>
+            <tr data-scenarios="lidar cadastral thermal">
               <td><strong>DJI Matrice 400 / 350 RTK</strong></td>
-              <td>Up to 6 kg (M400) / 2.7 kg (M350); Zenmuse L2/L3 LiDAR &amp; P1</td>
+              <td>Up to 6 kg (M400) / 2.7 kg (M350); Zenmuse L2/L3 LiDAR, P1 &amp; H-series</td>
               <td>59 / 55 min</td>
               <td>Integrated RTK</td>
               <td>IP55 (&minus;20&deg;C to 50&deg;C)</td>
@@ -295,6 +360,15 @@
               <td><strong>KES 748,000</strong></td>
               <td><button type="button" class="btn btn-green btn-sm" data-add-quote="DJI Mavic 3M Multispectral / M3E RTK Bundle" data-quote-category="Enterprise Drone" data-quote-price="KES 748,000">+ Quote</button></td>
             </tr>
+            <tr data-scenarios="agri">
+              <td><strong>DJI Agras T50</strong></td>
+              <td>Dual atomizing crop spray + dry spreader system</td>
+              <td>40 kg spray / 50 kg spread</td>
+              <td>Centimeter RTK + radar</td>
+              <td>Requires KCAA ROC / Ag permit</td>
+              <td><strong>Official RFQ</strong></td>
+              <td><button type="button" class="btn btn-green btn-sm" data-add-quote="DJI Agras T50 Agricultural Spray & Spread Drone" data-quote-category="Enterprise Drone" data-quote-price="Order-to-Import RFQ">+ Quote</button></td>
+            </tr>
             <tr data-scenarios="wide cadastral">
               <td><strong>WingtraOne GEN II VTOL</strong></td>
               <td>42&ndash;61 MP full-frame Sony survey optics</td>
@@ -304,8 +378,49 @@
               <td><strong>Official RFQ</strong></td>
               <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="WingtraOne GEN II VTOL Mapping System" data-quote-category="Enterprise Drone" data-quote-price="Request Official RFQ">+ Quote</button></td>
             </tr>
+            <tr data-scenarios="wide thermal">
+              <td><strong>DJI Dock 3 (M4D / M4TD)</strong></td>
+              <td>Autonomous drone-in-a-box for remote scheduled flights</td>
+              <td>24/7 automated charging</td>
+              <td>RTK base integration</td>
+              <td>Special KCAA BVLOS approval</td>
+              <td><strong>Institutional RFQ</strong></td>
+              <td><button type="button" class="btn btn-primary btn-sm" data-add-quote="DJI Dock 3 with Matrice 4D / 4TD Autonomous System" data-quote-category="Autonomous UAV Dock" data-quote-price="Institutional RFQ">+ Quote</button></td>
+            </tr>
           </tbody>
         </table>
+      </div>
+      <p class="gf-market-note">Alternative ecosystems such as Autel EVO Max 4T / EVO II Dual can also be quoted on request for institutional tenders. All commercial UAV imports and operations in Kenya require Kenya Civil Aviation Authority (KCAA) authorization.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Dark Alternating Band: Autonomous & Remote Drone-in-a-Box Operations -->
+<section class="gf-uav-band dark" id="autonomous-docks">
+  <div class="container">
+    <span class="eyebrow eyebrow-dark">Autonomous &amp; Remote Site Monitoring</span>
+    <h2 class="section-title" style="margin-top:8px;">Autonomous Drone-in-a-Box Operations (Institutional RFQ)</h2>
+    <div class="gf-uav-row">
+      <div class="gf-uav-copy">
+        <span class="card-kicker" style="color:#6ee7b7;">Automated Infrastructure &amp; Mine Patrols</span>
+        <h3>DJI Dock 3 + Matrice 4D / 4TD Series</h3>
+        <p class="gf-uav-sub">Scheduled Remote Inspections for Energy, Dams, Mines &amp; Conservancies</p>
+        <p>Enables centralized flight scheduling, weather-sealed automated charging, and rapid cloud data review for high-value remote assets — scoped end-to-end on institutional RFQ.</p>
+        <ul class="gf-uav-bullets">
+          <li>Automated takeoff, mission execution, landing, rapid battery cooling &amp; telemetry uplink</li>
+          <li>Choice of Matrice 4D (mapping optics) or Matrice 4TD (thermal + low-light inspection)</li>
+          <li>Deployed subject to project site assessment &amp; special KCAA BVLOS regulatory clearance in Kenya</li>
+        </ul>
+        <div class="gf-uav-cta-row">
+          <div class="price-tag"><span class="price-label" style="color:#94a3b8;">Turnkey Institutional Project</span><span class="price-value" style="color:#ffffff;">Direct Import RFQ</span></div>
+          <button type="button" class="btn btn-green btn-sm gf-pill-btn" data-add-quote="DJI Dock 3 with Matrice 4D / 4TD Autonomous System" data-quote-category="Autonomous UAV Dock" data-quote-price="Institutional RFQ">Request Feasibility &amp; Quote &rarr;</button>
+        </div>
+      </div>
+      <div class="gf-uav-media">
+        <div class="gf-uav-frame">
+          <img src="assets/images/drone-heavy-lidar.jpg" alt="Enterprise industrial drone performing corridor monitoring (illustrative preview)" loading="lazy" />
+        </div>
+        <span class="gf-uav-photo-note">Illustrative operational image &bull; official DJI Dock 3 media available inside institutional RFP pack.</span>
       </div>
     </div>
   </div>
@@ -420,6 +535,62 @@
   </div>
 </section>
 
+<!-- Division 03 FAQ: Drones, Flying, KCAA & Maintenance -->
+<section class="gf-faq-section" id="drone-faq">
+  <div class="container" data-faq-wrap>
+    <span class="eyebrow eyebrow-sky">Division 03 &bull; Drone Hub FAQ</span>
+    <h2 class="section-title" style="margin-top:8px;">Frequently Asked Questions: Enterprise Drones, Flying &amp; Maintenance</h2>
+    <p class="section-desc">Key regulatory, technical, and maintenance questions asked by surveyors, agribusinesses, NGOs, and county drone teams in Kenya. <a href="index.html#faq" style="color:var(--sky-700); font-weight:600;">View all 7-division FAQs &rarr;</a></p>
+
+    <div class="gf-faq-controls">
+      <div class="gf-faq-tabs" role="tablist" aria-label="Filter drone FAQs">
+        <button type="button" class="gf-faq-tab active" data-faq-tab="all" role="tab" aria-selected="true">All Drone FAQs</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="selection" role="tab" aria-selected="false">Aircraft &amp; Supply</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="kcaa" role="tab" aria-selected="false">Flying &amp; KCAA Compliance</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="care" role="tab" aria-selected="false">Maintenance &amp; Calibration</button>
+      </div>
+    </div>
+
+    <div class="accordion gf-faq-list">
+      <div class="accordion-item open" data-faq-div="selection">
+        <button type="button" class="accordion-trigger" aria-expanded="true">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Aircraft &amp; Supply</span><span>Which enterprise drones are most widely used in Kenya right now?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">In Kenya, <strong>DJI Agras T50</strong> (and T30/T40) leads commercial agricultural spraying; <strong>DJI Mavic 3 Multispectral (M3M)</strong> is the standard for crop scouting and NDVI; <strong>DJI Matrice 4E</strong> and <strong>Matrice 350 RTK / 400</strong> lead engineering, photogrammetry, thermal (with M4T or H-series), and LiDAR surveys; and <strong>WingtraOne GEN II VTOL</strong> leads vast-acreage fixed-wing mapping. <strong>DJI Dock 3</strong> and Autel EVO Max 4T are also quoted on institutional RFQ.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="kcaa">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Flying &amp; KCAA</span><span>What licenses and approvals are required to fly commercially in Kenya?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Commercial operations require KCAA import clearance and registration of the airframe, a valid <strong>Remote Pilot License (RPL)</strong> trained through a KCAA-approved Training Organization (UTO), third-party aviation insurance, and operations under a <strong>Remote Air Operator Certificate (ROC)</strong>. Restricted airspace, night ops, agricultural spraying, and autonomous BVLOS drone docks require specific KCAA authorization.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="care">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Maintenance</span><span>How often should propellers, batteries, IMUs, and gimbals be serviced?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Inspect propellers, arm locks, cooling vents, and sensor lenses before every flight day, replacing any chipped or imbalanced blade immediately. Keep smart batteries stored at 40&ndash;60% charge and audit cycle count/cell resistance monthly. Recalibrate the compass when moving to a significantly new operating region or after magnetic interference warnings, and schedule full IMU, gimbal, vision-sensor, and RTK checkups every 6 months or ~100&ndash;200 flight hours (per OEM schedule).</div>
+      </div>
+      <div class="accordion-item" data-faq-div="care">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Maintenance</span><span>Do RTK mapping drones connect to Kenyan CORS or existing survey base stations?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Yes. DJI Enterprise RTK aircraft connect over mobile internet via <strong>Custom Network RTK (NTRIP/CORS)</strong> or locally to compatible reference base stations (e.g., DJI D-RTK or survey GNSS bases streaming RTCM 3.x), or can be processed via <strong>PPK</strong> using static RINEX logs from a nearby tripod GNSS base when operating off-grid without reliable 4G signal.</div>
+      </div>
+      <div class="accordion-item" data-faq-div="kcaa">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Flying &amp; Training</span><span>What wind and rain conditions can enterprise drones safely fly in?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Always follow each aircraft&rsquo;s OEM envelope: heavy-lift platforms like Matrice 350/400 RTK carry an <strong>IP55</strong> dust/rain rating for light rain and highland gusts, while compact mappers like Mavic 3M and Matrice 4E are designed for dry conditions with moderate winds. Never launch during lightning/thunderstorms, heavy downpours, or low-visibility mist, and allow extra reserve battery margin at high Kenyan altitudes (e.g., 1,600&ndash;2,500 m ASL) where thinner air slightly lowers lift efficiency.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Enroll Form -->
 <section class="section section-green" id="enroll-drone">
   <div class="container split-panel" style="align-items:start;">
@@ -431,7 +602,7 @@
       </p>
       <div class="why-box green">
         <strong>Standard Cohort Tuition &amp; Institutional Rates (2026 Catalog KES)</strong>
-        5-Day &amp; 2-Week Commercial UAV Mapping &amp; KCAA-Aligned Pilot Cohorts: <strong>From KES 45,000</strong> per trainee (exact tuition depends on track length &amp; practical flight hours; statutory KCAA medical and exam fees excluded). Group &amp; institutional RFQ discounts apply for 5+ trainees.
+        5-Day &amp; 2-Week Commercial UAV Mapping &amp; KCAA-Aligned Pilot Cohorts: <strong>From KES 130,000</strong> per trainee (exact tuition depends on track length, airframe rating &amp; practical flight hours; Class 3 aviation medical and statutory KCAA exam/licensing fees excluded). Group &amp; institutional RFQ discounts apply for 5+ trainees.
       </div>
     </div>
 
@@ -520,6 +691,6 @@
 </a>
 
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261208b"></script>
+<script src="assets/js/main.js?v=20261211"></script>
 </body>
 </html>

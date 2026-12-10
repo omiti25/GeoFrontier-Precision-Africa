@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261208b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,7 +51,7 @@
   }
   </script>
 </head>
-<body>
+<body class="gf-transparent-nav">
 
 <!-- Sticky Header & All-Inclusive Mega Dropdown Navigation -->
 <header class="site-header">
@@ -377,23 +377,57 @@
     <div class="hero-bg-slide" data-slide-idx="6">
       <img src="assets/images/eia-nema-field.jpg" alt="Environmental specialists conducting NEMA EIA, ESIA and climate risk due diligence fieldwork" />
     </div>
+    <video class="hero-bg-video" id="heroBgVideo" data-video-src="assets/video/hero-reel.mp4" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
+  <div class="hero-atmosphere-tint" aria-hidden="true"></div>
   <div class="hero-bg-scrim" aria-hidden="true"></div>
+  <div class="hero-motion-layer" aria-hidden="true">
+    <div class="hero-motion-grid"></div>
+    <svg class="hero-flight-svg" viewBox="0 0 1440 820" preserveAspectRatio="none">
+      <path class="hero-flight-path" d="M-40 190 C 280 90, 620 280, 980 140 S 1340 210, 1500 120" />
+      <path class="hero-flight-path alt" d="M-40 520 C 320 620, 740 390, 1120 490 S 1360 410, 1500 460" />
+    </svg>
+    <svg class="hero-flight-drone drone-a" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="4" y1="7" x2="20" y2="7" /><line x1="44" y1="7" x2="60" y2="7" />
+      <line x1="12" y1="7" x2="12" y2="14" /><line x1="52" y1="7" x2="52" y2="14" />
+      <path d="M12 14 H52" />
+      <rect x="23" y="11" width="18" height="8" rx="3" fill="currentColor" fill-opacity="0.25" />
+      <circle cx="32" cy="22" r="2.5" fill="#34d399" stroke="none" />
+      <path d="M21 19 L17 27 M43 19 L47 27" />
+    </svg>
+    <svg class="hero-flight-drone drone-b" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="6" y1="8" x2="20" y2="8" /><line x1="44" y1="8" x2="58" y2="8" />
+      <line x1="13" y1="8" x2="13" y2="14" /><line x1="51" y1="8" x2="51" y2="14" />
+      <path d="M13 14 H51" />
+      <rect x="24" y="12" width="16" height="7" rx="3" fill="currentColor" fill-opacity="0.25" />
+      <circle cx="32" cy="21" r="2.2" fill="#38bdf8" stroke="none" />
+    </svg>
+  </div>
 
   <div class="container hero-dynamic-inner">
     <div>
-      <h1 style="margin-top: 0;">
-        GeoFrontier <span class="accent-sky">Precision Africa</span><br />
-        <span class="accent-green">RTK Calib, Drone Hub</span> &amp; GIS Solutions
-      </h1>
+      <div class="hero-editorial-wrap">
+        <div class="hero-editorial-eyebrow">
+          <span class="hero-live-dot" aria-hidden="true"></span>
+          <span class="hero-div-counter" id="heroDivCounter">DIV 01 / 07</span>
+          <span>GeoFrontier Precision Africa &bull; <span id="heroDivEyebrowText">Survey Technologies</span></span>
+        </div>
+        <h1 class="hero-kinetic-h1">
+          <span class="hero-kinetic-line" id="heroDynamicLineA">PRECISION <span class="accent-sky">SURVEY &amp; GNSS</span></span>
+          <span class="hero-kinetic-line" id="heroDynamicLineB"><span class="accent-green">TECHNOLOGIES</span> FOR AFRICA</span>
+        </h1>
+      </div>
       <p class="hero-lead">
-        Kenyan-registered geospatial engineering company in Nairobi. Direct import and 24&ndash;48 hr lab calibration of GNSS/RTK receivers, total stations, and enterprise mapping UAVs, plus aerial surveying, PostGIS/LIMS engineering, NEMA EIA/ESIA compliance, and 11-track GIS training across East Africa.
+        Kenyan-registered geospatial engineering company delivering RTK GNSS receivers, total stations, Garmin handheld GPS, enterprise mapping &amp; agricultural drones, calibration &amp; collimation, aerial LiDAR surveys, PostGIS/water utility GIS, NEMA EIA/ESIA compliance, and 11-track GIS training across East Africa.
       </p>
       <div class="hero-cta-row">
-        <a href="#live-catalog-slider" class="btn btn-primary btn-lg">2026 Price Guide</a>
-        <a href="calibration.html#book-calibration" class="btn btn-green btn-lg">Book Calibration Lab</a>
-        <a href="GeoFrontier-Precision-Africa-Company-Profile.pdf?v=20261207c" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg">Company Profile (PDF) &#8599;</a>
-        <a href="GeoFrontier-Precision-Africa-Catalog-2026.pdf?v=20261207" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg">2026 Catalog (PDF) &#8599;</a>
+        <a href="#live-catalog-slider" class="btn btn-primary btn-lg gf-pill-btn">2026 Price Guide</a>
+        <a href="drone-hub.html" class="btn btn-green btn-lg gf-pill-btn">Enterprise Drone Hub</a>
+        <a href="#faq" class="btn btn-outline-light btn-lg gf-pill-btn">Division FAQs</a>
+        <a href="GeoFrontier-Precision-Africa-Catalog-2026.pdf?v=20261207" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg gf-pill-btn">2026 Catalog (PDF) &#8599;</a>
+      </div>
+      <div class="hero-ambient-phrase" id="heroAmbientPhrase" aria-live="polite">
+        RTK GNSS bases &amp; rovers &bull; robotic total stations &bull; Garmin handheld GPS &bull; OEM spares
       </div>
       <div class="hero-trust-strip">
         <div class="trust-metric">
@@ -409,6 +443,7 @@
           <span>Hardware, UAV, GIS, Academy &amp; NEMA</span>
         </div>
       </div>
+      <a href="#live-catalog-slider" class="hero-scroll-cue">Scroll to explore divisions &amp; equipment &darr;</a>
     </div>
 
     <!-- Live Active Division Spotlight Card -->
@@ -423,17 +458,37 @@
       </div>
       <div class="hero-stage-thumb">
         <img id="heroStageImg" src="assets/images/real/equip-5.jpg" alt="SOUTH RTK GNSS Base and Rover Kits" />
-        <span class="hero-stage-thumb-badge" id="heroStageBadge">In Stock &bull; Bench-Checked in Nairobi</span>
+        <span class="hero-stage-thumb-badge" id="heroStageBadge">Bench-Checked &bull; Kenya &amp; East Africa</span>
       </div>
-      <h2 id="heroStageTitle">RTK GNSS Boxes, Total Stations &amp; OEM Spares</h2>
-      <p id="heroStageDesc">Direct import of SOUTH Galaxy G7, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T, Total Stations, tripods, carbon poles, prisms &amp; genuine OEM batteries.</p>
+      <h2 id="heroStageTitle">RTK GNSS Boxes, Total Stations, Garmin GPS &amp; Spares</h2>
+      <p id="heroStageDesc">Direct supply of SOUTH, CHCNAV, Hi-Target, Trimble, Leica &amp; Topcon/Sokkia survey kits plus Garmin eTrex, GPSMAP &amp; Montana handheld GPS receivers.</p>
       <div class="hero-stage-meta">
-        <span class="hero-stage-rate" id="heroStageRate">Complete RTK Box from KES 698,000</span>
+        <span class="hero-stage-rate" id="heroStageRate">Garmin from KES 19,800 | RTK from KES 698,000</span>
         <div class="hero-stage-actions">
-          <a href="rtk-shop.html" class="btn btn-primary btn-sm" id="heroStageLink">Explore Division &rarr;</a>
+          <a href="rtk-shop.html" class="btn btn-primary btn-sm gf-pill-btn" id="heroStageLink">Explore RTK &amp; Shop &rarr;</a>
         </div>
       </div>
     </aside>
+  </div>
+
+  <!-- Continuous Rolling 7-Division Background Ticker -->
+  <div class="hero-ambient-marquee" aria-hidden="true">
+    <div class="hero-marquee-track">
+      <span class="hero-marquee-item">01 Survey Technologies &amp; Garmin GPS</span>
+      <span class="hero-marquee-item">02 RTK &amp; Total Station Calibration</span>
+      <span class="hero-marquee-item">03 Enterprise Drone Hub &amp; KCAA Pilots</span>
+      <span class="hero-marquee-item">04 GIS &amp; Remote Sensing Academy</span>
+      <span class="hero-marquee-item">05 Enterprise &amp; Digital Water GIS</span>
+      <span class="hero-marquee-item">06 UAV Corridor Mapping &amp; LiDAR</span>
+      <span class="hero-marquee-item">07 NEMA EIA, ESIA &amp; Climate Risk</span>
+      <span class="hero-marquee-item">01 Survey Technologies &amp; Garmin GPS</span>
+      <span class="hero-marquee-item">02 RTK &amp; Total Station Calibration</span>
+      <span class="hero-marquee-item">03 Enterprise Drone Hub &amp; KCAA Pilots</span>
+      <span class="hero-marquee-item">04 GIS &amp; Remote Sensing Academy</span>
+      <span class="hero-marquee-item">05 Enterprise &amp; Digital Water GIS</span>
+      <span class="hero-marquee-item">06 UAV Corridor Mapping &amp; LiDAR</span>
+      <span class="hero-marquee-item">07 NEMA EIA, ESIA &amp; Climate Risk</span>
+    </div>
   </div>
 
   <!-- Interactive 7-Division Selector Rail (with Catalog Symbologies) -->
@@ -489,8 +544,10 @@
       <a class="brand-chip" href="rtk-shop.html?brand=chcnav#rtk-receivers">CHCNAV</a>
       <a class="brand-chip" href="rtk-shop.html?brand=hitarget#rtk-receivers">Hi-Target</a>
       <a class="brand-chip" href="rtk-shop.html?brand=hitarget#rtk-receivers">ComNav</a>
-      <a class="brand-chip" href="rtk-shop.html?brand=dji#drone-hardware">DJI Enterprise RTK</a>
+      <a class="brand-chip" href="rtk-shop.html?brand=dji#drone-hardware">DJI Enterprise &amp; Agras</a>
       <a class="brand-chip" href="rtk-shop.html?brand=wingtra#drone-hardware">Wingtra VTOL</a>
+      <a class="brand-chip" href="rtk-shop.html#kenya-total-stations">Topcon &amp; Sokkia</a>
+      <a class="brand-chip" href="rtk-shop.html#garmin-gps">Garmin Handheld GPS</a>
     </div>
   </div>
 </section>
@@ -690,11 +747,29 @@
 
         <article class="catalog-slide-card" data-slide-cat="services">
           <div class="catalog-slide-media">
+            <img src="assets/images/drone-hub.jpg" alt="Commercial UAV Mapping and KCAA-Aligned Remote Pilot Training" loading="lazy" />
+            <span class="catalog-div-chip green"><svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><line x1="7.8" y1="7.8" x2="10.5" y2="10.5"/><line x1="16.2" y1="7.8" x2="13.5" y2="10.5"/><line x1="7.8" y1="16.2" x2="10.5" y2="13.5"/><line x1="16.2" y1="16.2" x2="13.5" y2="13.5"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg><span>Drone Hub Training</span></span>
+          </div>
+          <div class="catalog-slide-body">
+            <h3>Commercial UAV Mapping &amp; Pilot Training</h3>
+            <p>KCAA-aligned remote pilot &amp; autonomous RTK/PPK mapping cohorts, airfield practicals, safety SOPs &amp; photogrammetry workflows.</p>
+            <div class="catalog-slide-foot">
+              <div class="catalog-price-box">
+                <small>Per Trainee (excl. KCAA/Med.)</small>
+                <strong>From KES 130,000</strong>
+              </div>
+              <button type="button" class="btn btn-green btn-sm" data-add-quote="Commercial UAV Mapping & Pilot Training Cohort" data-quote-category="Div 03 Drone Hub Training" data-quote-price="From KES 130,000">+ Quote</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="catalog-slide-card" data-slide-cat="services">
+          <div class="catalog-slide-media">
             <img src="assets/images/gis-training.jpg" alt="Advanced GIS and Remote Sensing Academy 11 Practical Tracks" loading="lazy" />
             <span class="catalog-div-chip green"><svg class="gf-div-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5"/></svg><span>GeoFrontier GIS Academy</span></span>
           </div>
           <div class="catalog-slide-body">
-            <h3>Advanced GIS &amp; UAV Training (11 Tracks)</h3>
+            <h3>Advanced GIS &amp; RS Academy (11 Tracks)</h3>
             <p>5-day &amp; 2-week practical cohorts in QGIS, ArcGIS Pro, PostGIS/Python, Google Earth Engine, UAV Photogrammetry &amp; EIA GIS.</p>
             <div class="catalog-slide-foot">
               <div class="catalog-price-box">
@@ -839,7 +914,7 @@
                   <option value="gis-online">5-Day GIS / RS Track &mdash; Live Online (KES 25,000)</option>
                   <option value="gis-hybrid">5-Day GIS / RS Track &mdash; Hybrid (KES 35,000)</option>
                   <option value="gis-lab" selected>5-Day GIS / RS Track &mdash; Nairobi Lab (KES 45,000)</option>
-                  <option value="uav-pilot">Commercial UAV Mapping &amp; Pilot Cohort (From KES 45,000)</option>
+                  <option value="uav-pilot">Commercial UAV Mapping &amp; Pilot Cohort (From KES 130,000)</option>
                   <option value="gis-2wk">2-Week Executive / Custom Institutional Cohort</option>
                 </select>
               </div>
@@ -850,7 +925,7 @@
               </div>
             </div>
             <p class="gf-est-note" style="margin-top:14px;">
-              5-day GIS/RS tracks: KES 25,000&ndash;45,000 per participant. UAV cohorts exclude statutory KCAA medical and exam fees. Groups of <strong>5+ trainees</strong> qualify for institutional RFQ pricing.
+              5-day GIS/RS tracks: KES 25,000&ndash;45,000 per participant. Commercial UAV mapping &amp; pilot training starts from KES 130,000 per trainee (excl. Class 3 aviation medical &amp; statutory KCAA exam/licensing fees). Groups of <strong>5+ trainees</strong> qualify for institutional RFQ pricing.
             </p>
           </div>
         </div>
@@ -1629,6 +1704,220 @@
   </div>
 </section>
 
+<!-- Master Division-Separated Frequently Asked Questions -->
+<section class="gf-faq-section" id="faq" aria-label="Frequently Asked Questions by Division">
+  <div class="container" data-faq-wrap>
+    <div class="gf-display-kicker" aria-hidden="true">CLIENT FAQ</div>
+    <span class="eyebrow eyebrow-sky">Answers Across All 7 Divisions</span>
+    <h2 class="section-title" style="margin-top:8px;">Frequently Asked Questions</h2>
+    <p class="section-desc">Filter client questions by GeoFrontier division or type a keyword &mdash; covering equipment sales &amp; Garmin GPS, RTK &amp; total station calibration, enterprise drone operations &amp; KCAA compliance, GIS training, enterprise water GIS, UAV corridor mapping, and NEMA EIA/climate advisory.</p>
+
+    <div class="gf-faq-controls">
+      <div class="gf-faq-tabs" role="tablist" aria-label="Filter FAQs by division">
+        <button type="button" class="gf-faq-tab active" data-faq-tab="all" role="tab" aria-selected="true">All Divisions</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="sales" role="tab" aria-selected="false">Div 01 &bull; Sales, RTK, Total Stations &amp; GPS</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="calibration" role="tab" aria-selected="false">Div 02 &bull; RTK &amp; Total Station Calibration</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="drones" role="tab" aria-selected="false">Div 03 &bull; Drone Hub, Flying &amp; Maintenance</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="academy" role="tab" aria-selected="false">Div 04 &bull; GIS &amp; RS Academy</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="enterprise-gis" role="tab" aria-selected="false">Div 05 &bull; Enterprise &amp; Water GIS</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="mapping" role="tab" aria-selected="false">Div 06 &bull; UAV Corridor &amp; LiDAR</button>
+        <button type="button" class="gf-faq-tab" data-faq-tab="eia" role="tab" aria-selected="false">Div 07 &bull; NEMA EIA &amp; Climate</button>
+      </div>
+      <div class="gf-faq-search-bar">
+        <input type="search" class="gf-faq-search-input" data-faq-search placeholder="Search FAQs (e.g. KCAA, CORS, Garmin, collimation, warranty, MAF, Agras)..." aria-label="Search frequently asked questions" />
+        <span class="gf-faq-count" data-faq-count></span>
+      </div>
+    </div>
+
+    <div class="accordion gf-faq-list">
+      <!-- DIV 01: Equipment Sales, RTK, Total Stations & Garmin GPS -->
+      <div class="accordion-item open" data-faq-div="sales">
+        <button type="button" class="accordion-trigger" aria-expanded="true">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 01 &bull; Equipment Sales</span><span>What is included in a complete RTK GNSS base-and-rover box kit?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">A standard complete box typically includes two GNSS receivers (Base + Rover), rugged Android field controller with survey software (e.g., SurvX / LandStar), UHF antennas, chargers and batteries, aluminum tripod, optical tribrach with adapter, carbon-fiber rover pole with controller bracket, hard waterproof carrying cases, and baseline verification/orientation prior to handover. Exact accessories are itemized on your formal proforma invoice.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="sales">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 01 &bull; Equipment Sales</span><span>Do I need a Garmin handheld GPS or an RTK GNSS receiver?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Choose a <strong>Garmin handheld GPS</strong> (e.g., eTrex 22x/32x, GPSMAP 65s/67, or Montana 700, indicative KES 19,800&ndash;115,000+ excl. VAT) when meter-level accuracy (~3&ndash;5 m) is sufficient &mdash; such as forestry plots, NGO surveys, EIA sampling points, utility asset scouting, and remote patrols. Choose a dual/multi-frequency <strong>RTK GNSS receiver</strong> (centimeter-level, ~8 mm + 1 ppm H) for legal cadastral boundaries, beacon picking, road engineering, topography, and drone Ground Control Points (GCPs).</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="sales">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 01 &bull; Equipment Sales</span><span>Which total stations are most commonly supported and supplied in Kenya?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Across Kenyan survey practices, contractors, and counties, the most common models include <strong>Leica FlexLine TS03 / TS07 / TS10 &amp; TS16 Robotic</strong>, <strong>Trimble C5 &amp; S5/S7 Robotic</strong>, <strong>Topcon GM-50 / GM-100 &amp; GT Series</strong>, <strong>Sokkia iM-50 / iM-100 &amp; iX Series</strong>, <strong>SOUTH N6+ / N40</strong>, <strong>CHCNAV CTS-A100</strong>, <strong>Hi-Target HTS-521L10 / HTS-720</strong>, <strong>FOIF RTS102</strong>, <strong>Kolida KTS-442UT</strong>, <strong>Stonex R20</strong>, and <strong>Nikon N/K Series</strong>. See the full filterable directory on our <a href="rtk-shop.html#kenya-total-stations" style="color:var(--sky-700); font-weight:600;">RTK &amp; Tools Shop</a>.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="sales">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 01 &bull; Equipment Sales</span><span>How do pricing, delivery lead times, and tender documentation (MAFs) work?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Published KES prices are indicative reference rates (and Garmin market ranges usually exclude 16% VAT). Formal proforma invoices, OEM datasheets, and warranty schedules are issued within 1 business day. Direct-import orders are dispatched upon deposit or institutional LPO/LC (typical air-express lead times vary by manufacturer and regulatory clearance, especially for UAVs). Manufacturer&rsquo;s Authorization Forms (MAFs) can be requested per tender for eligible brands.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="sales">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 01 &bull; Equipment Sales</span><span>What warranty and spares cover comes with new equipment?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Standard OEM hardware warranty is typically <strong>12 months</strong> against manufacturing defects (brand-dependent terms are stated on your quotation; physical drops, misuse, unsealed water ingress, and unauthorized repairs are excluded). Replacement batteries, UHF antennas, chargers, cables, tribrachs, prisms, poles, and tripods can also be quoted separately.</div>
+      </div>
+
+      <!-- DIV 02: RTK GNSS & Total Station Calibration, Maintenance & Repairs -->
+      <div class="accordion-item" data-faq-div="calibration">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 02 &bull; Calibration &amp; Repairs</span><span>How often should I calibrate an RTK GNSS receiver and a total station?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Industry and tender best practice in Kenya is every <strong>6 to 12 months</strong> &mdash; and immediately after a hard drop, heavy vehicle vibration during long rough-road transit, prolonged storage, water exposure, firmware major changes, unexpected closure errors, or right before mobilizing for a road, dam, or government contract requiring a current calibration certificate.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="calibration">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 02 &bull; Calibration &amp; Repairs</span><span>What happens during RTK GNSS calibration and verification?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Our 4-step workflow covers: (1) intake inspection of GNSS board SNR, battery health, ports/TNC connectors, and UHF radio TX/RX power; (2) IMU tilt-sensor and circular bubble recalibration, seal checks, and verified firmware/NTRIP CORS configuration; (3) live sky-view baseline verification over known reference control points (checking horizontal &plusmn;8 mm + 1 ppm and vertical residuals); and (4) issuing a signed, serial-traceable calibration certificate showing test results and next due date.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="calibration">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 02 &bull; Calibration &amp; Repairs</span><span>What is checked during total station calibration and optical collimation?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Total station servicing inspects horizontal collimation error, vertical index error, trunnion axis tilt, dual-axis compensator zeroing, optical/laser plummet alignment, tangent/clamp smoothness, lens cleanliness, tribrach bubble, and EDM distance verification (prism constant and reflectorless mode) against known baseline distances, followed by pre/post tolerance documentation.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="calibration">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 02 &bull; Calibration &amp; Repairs</span><span>Why does my RTK show &ldquo;Fixed&rdquo; under heavy trees yet drift in coordinates?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Heavy foliage, metal roofs, and tall buildings bounce satellite signals (<strong>multipath interference</strong>), which can occasionally cause a <em>false fix</em> on any GNSS receiver &mdash; especially older or uncalibrated units. To catch it, check PDOP/HRMS, re-initialize the rover (reset RTK engine) and occupy critical cadastral points twice at different times, verify against a known benchmark, or traverse obstructed corners using a total station.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="calibration">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 02 &bull; Calibration &amp; Repairs</span><span>How long do calibration and repairs take, and can upcountry clients send units?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Express RTK calibration typically takes <strong>24&ndash;48 hours</strong> (KES 14,000/unit indicative; total station collimation from KES 18,000), preventive maintenance <strong>2&ndash;4 business days</strong>, and component-level hardware repairs <strong>3&ndash;7 business days</strong> depending on part availability (with a KES 4,500 diagnostic fee credited toward approved repairs). Upcountry Kenya and East African clients can dispatch units via courier after logging a ticket on our <a href="calibration.html#book-calibration" style="color:var(--sky-700); font-weight:600;">Calibration booking page</a>.</div>
+      </div>
+
+      <!-- DIV 03: Drone Hub, Flying & Maintenance -->
+      <div class="accordion-item" data-faq-div="drones">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 03 &bull; Drone Hub &amp; Flying</span><span>Do I need KCAA approval to import or fly an enterprise drone in Kenya?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content"><strong>Yes.</strong> Under Kenya Civil Aviation Authority (KCAA) Unmanned Aircraft Systems regulations, importing, registering, and operating commercial drones requires KCAA import clearance, aircraft registration, a valid Remote Pilot License (RPL) obtained through a KCAA-approved Training Organization (UTO), insurance, and for commercial services, a Remote Air Operator Certificate (ROC). Agricultural spraying (e.g., Agras T50) and autonomous BVLOS dock systems (e.g., DJI Dock 3) carry additional specific approvals.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="drones">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 03 &bull; Drone Hub &amp; Flying</span><span>Which enterprise drone is best for my project in Kenya?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content"><strong>Cadastral plots, roads &amp; quarries:</strong> DJI Matrice 4E (fast 0.5 s mechanical shutter + RTK). <strong>Crop health, forestry &amp; NDVI scouting:</strong> DJI Mavic 3 Multispectral (M3M). <strong>Large-farm spraying/spreading:</strong> DJI Agras T50. <strong>Heavy-lift LiDAR canopy penetration &amp; powerlines:</strong> DJI Matrice 350 RTK or Matrice 400 with Zenmuse L2/L3. <strong>Thermal inspection &amp; security:</strong> DJI Matrice 4T. <strong>Thousands of hectares per day:</strong> WingtraOne GEN II VTOL. <strong>Automated 24/7 site monitoring:</strong> DJI Dock 3 (subject to BVLOS approval).</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="drones">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 03 &bull; Drone Hub &amp; Flying</span><span>What routine maintenance keeps an enterprise mapping drone safe and accurate?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Before and after every mission, inspect propellers for hairline cracks/nicks, check arm locks and motor bearings for dust or grit, wipe optical/thermal/vision sensors cleanly, verify firmware consistency across aircraft, controller, and batteries, and store LiPo/Li-Ion flight batteries at ~40&ndash;60% charge away from heat (retiring swollen or high-cycle cells). Schedule periodic IMU, compass, gimbal, and vision-sensor calibration &mdash; especially after shipping or flying near high-iron soils or power infrastructure.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="drones">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 03 &bull; Drone Hub &amp; Flying</span><span>When should I still use Ground Control Points (GCPs) with an RTK/PPK drone?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Even though RTK/PPK drones achieve centimeter geotagging in flight, best survey practice is to always place at least <strong>3&ndash;5 independent RTK checkpoints</strong> (plus a few GCPs where vertical datum/geoid conversion like Arc 1960 / UTM or EGM models must be locked tightly). Independent checkpoints prove your orthomosaic and DTM RMSE accuracy for county, road-authority, or audit sign-off.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="drones">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 03 &bull; Drone Hub &amp; Flying</span><span>How long is commercial drone training and what does tuition cover?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Our Drone Hub offers <strong>5-Day Intensive</strong> and <strong>2-Week Comprehensive</strong> practical cohorts covering flight safety, autonomous RTK mapping, photogrammetry processing (DJI Terra / Pix4D), and multispectral NDVI workflows, starting from <strong>KES 130,000 per trainee</strong> (group discounts for 5+ institutional staff). Note that Class 3 aviation medical exams and statutory KCAA licensing/exam fees are billed separately.</div>
+      </div>
+
+      <!-- DIV 04: GIS & Remote Sensing Academy -->
+      <div class="accordion-item" data-faq-div="academy">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 04 &bull; GIS Academy</span><span>Do I need prior GIS or coding experience to join your 5-day or 2-week courses?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Not for our foundational tracks &mdash; each of our 11 tracks clearly states its skill level, from applied QGIS/ArcGIS Pro mapping to intermediate/advanced PostGIS, Python automation, Google Earth Engine, UAV photogrammetry, water utility GIS, and EIA climate risk modeling. Every cohort uses real Kenyan datasets and includes classroom, live online, hybrid, or onsite county/NGO delivery.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="academy">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 04 &bull; GIS Academy</span><span>Are certificates issued, and can you train a whole county or NGO team onsite?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Yes &mdash; every trainee who completes the hands-on capstone project receives a Certificate of Completion, sample templates, and workflows. Standard 5-day tracks range from <strong>KES 25,000&ndash;45,000</strong> per participant, and we customize 1- to 2-week onsite institutional cohorts tailored to your department&rsquo;s own shapefiles, databases, and reporting templates anywhere in East Africa.</div>
+      </div>
+
+      <!-- DIV 05: Enterprise & Digital Water GIS -->
+      <div class="accordion-item" data-faq-div="enterprise-gis">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 05 &bull; Enterprise &amp; Water GIS</span><span>Can you build low-cost web GIS and water-utility pipe network systems without heavy license fees?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Yes. We architect open-source, low-bandwidth enterprise stacks using <strong>PostgreSQL/PostGIS, QGIS Server/Enterprise, and Mapbox Vector Tiles (MVT)</strong> alongside mobile field data collection for water service providers (WSPs), counties, and land registries &mdash; supporting DMA mapping, Non-Revenue Water (NRW) leak tracking, meter inventories, and LIMS/EDAMS integration without recurring per-seat vendor lock-in.</div>
+      </div>
+
+      <!-- DIV 06: UAV Corridor Mapping & LiDAR -->
+      <div class="accordion-item" data-faq-div="mapping">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 06 &bull; UAV Corridor &amp; LiDAR</span><span>What deliverables and accuracy do we get when hiring GeoFrontier to map our site?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Deliverables are supplied in standard coordinates (UTM/WGS84 or Arc 1960) and include true GeoTIFF orthomosaics (typically 1.5&ndash;3 cm GSD), classified LAS/LAZ point clouds, DSM/DTM bare-earth models, 0.25&ndash;1 m contours, CAD/Civil 3D profiles, quarry cut-and-fill volume sheets, NDVI maps (where multispectral is ordered), and an independent checkpoint RMSE accuracy report. Mapping missions start from <strong>KES 150,000</strong> based on acreage/corridor length and terrain.</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="mapping">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 06 &bull; UAV Corridor &amp; LiDAR</span><span>When should we choose UAV LiDAR instead of standard drone photogrammetry?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Standard RGB photogrammetry is more economical over bare soil, farms, quarries, and open urban plots. Choose <strong>UAV LiDAR</strong> when mapping through dense forest or bush canopy (to extract an accurate bare-earth DTM beneath vegetation), narrow overhead powerlines, or low-contrast road corridors where optical tie-points struggle.</div>
+      </div>
+
+      <!-- DIV 07: NEMA EIA, ESIA & Climate Risk -->
+      <div class="accordion-item" data-faq-div="eia">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 07 &bull; NEMA EIA &amp; Climate</span><span>What is the difference between a NEMA Project Report / Brief and a Full EIA/ESIA Study?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Under Kenya&rsquo;s EMCA regulations, lower- to medium-risk developments typically require a Summary Project Report (SPR) or Comprehensive Project Report (indicative briefs from <strong>KES 120,000</strong>), while high-impact, linear infrastructure, industrial, or donor-funded projects require a <strong>Full EIA/ESIA Study Report</strong> (indicative <strong>KES 350,000&ndash;2.5M+</strong>) with scoping, public participation, baseline monitoring, and an Environmental &amp; Social Management Plan (ESMP).</div>
+      </div>
+
+      <div class="accordion-item" data-faq-div="eia">
+        <button type="button" class="accordion-trigger" aria-expanded="false">
+          <span class="gf-faq-q-wrap"><span class="gf-faq-badge">Div 07 &bull; NEMA EIA &amp; Climate</span><span>Do you support Kenya Carbon Markets (2024 Regulations) and climate risk assessments?</span></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-content">Yes &mdash; our Division 07 specialists combine GIS/remote sensing baselines (land-use change, biomass, flood/drought hazard layers) with regulatory advisory covering multi-hazard Climate Change Risk Assessments (CCRA), GHG accounting, REDD+/nature-based carbon project readiness under Kenya&rsquo;s 2024 Carbon Markets Regulations, and TCFD/IFRS S2 climate disclosure inputs.</div>
+      </div>
+    </div>
+
+    <div class="gf-faq-empty" data-faq-empty>No matching FAQ found. Try another keyword or <a href="#inquiry-hub" style="color:var(--sky-700); font-weight:700;">ask our technical desk directly below</a>.</div>
+  </div>
+</section>
+
 <!-- Quick Inquiry & Quotation Hub (Netlify Forms Native) -->
 <section class="section section-white" id="inquiry-hub">
   <div class="container split-panel" style="align-items:start;">
@@ -1834,6 +2123,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/site-config.js"></script>
-<script src="assets/js/main.js?v=20261208c"></script>
+<script src="assets/js/main.js?v=20261211"></script>
 </body>
 </html>
