@@ -5656,18 +5656,40 @@ body.gf-transparent-nav .hero.hero-dynamic {
 /* === Open-Canvas Hero & Uniform Service Icons (20261213) === */
 .hero-dynamic-inner.hero-open-canvas {
   grid-template-columns: 1fr;
+  justify-items: center;
   gap: 0;
-  padding-top: 12px;
-  padding-bottom: 12px;
+  padding-top: 14px;
+  padding-bottom: 14px;
 }
 
 .hero-editorial-stack {
-  max-width: 780px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-editorial-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.hero-kinetic-h1 {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero-editorial-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
   padding: 6px 14px;
@@ -5704,24 +5726,28 @@ body.gf-transparent-nav .hero.hero-dynamic {
 }
 
 .hero-open-canvas .hero-lead {
-  max-width: 680px;
-  min-height: 4.8em;
-  margin-bottom: 16px;
+  max-width: 720px;
+  min-height: 4.6em;
+  margin: 0 auto 16px;
   font-size: 1.04rem;
   line-height: 1.58;
+  text-align: center;
 }
 
 .hero-rate-strip {
+  display: flex;
+  justify-content: center;
   margin-bottom: 20px;
 }
 
 .hero-rate-pill {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
+  justify-content: center;
+  padding: 6px 15px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.22);
-  border: 1px solid rgba(110, 231, 183, 0.52);
+  background: rgba(16, 185, 129, 0.24);
+  border: 1px solid rgba(110, 231, 183, 0.55);
   color: #d1fae5;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -5730,6 +5756,75 @@ body.gf-transparent-nav .hero.hero-dynamic {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-open-canvas .hero-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-open-canvas .hero-cta-row .btn {
+  padding: 12px 19px;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 860px) {
+  .hero-open-canvas .hero-cta-row {
+    flex-wrap: nowrap;
+  }
+}
+
+.hero-open-canvas .hero-ambient-phrase {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-open-canvas .hero-trust-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-open-canvas .trust-metric {
+  align-items: center;
+  text-align: center;
+}
+
+.hero-open-canvas .hero-scroll-cue {
+  display: inline-flex;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Dual contrasting animated background drones (white + matte black with light rim) */
+.hero-flight-drone.drone-a {
+  width: 50px;
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
+  animation: gfDroneCruiseA 19s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.hero-flight-drone.drone-b {
+  width: 46px;
+  color: #0b1120;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.82)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.55));
+  animation: gfDroneCruiseB 23s linear infinite;
+  animation-delay: -9s;
 }
 
 .gf-kicker-icon {
@@ -5749,4 +5844,169 @@ body.gf-transparent-nav .hero.hero-dynamic {
 .hero-stage-controls,
 .catalog-slider-nav {
   display: none !important;
+}
+
+
+/* === Ticker Icons, Brand Hero Buttons & Animated Photo Backdrops (20261215) === */
+.btn-hero-navy {
+  background: linear-gradient(135deg, #0b4a78 0%, #062a47 100%);
+  color: #ffffff !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.72);
+  box-shadow: 0 8px 22px rgba(2, 18, 34, 0.42);
+}
+
+.btn-hero-navy:hover {
+  background: linear-gradient(135deg, #0e5d96 0%, #093a60 100%);
+  border-color: #bae6fd;
+  transform: translateY(-2px);
+}
+
+.btn-hero-emerald {
+  background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+  color: #ffffff !important;
+  border: 1.5px solid rgba(110, 231, 183, 0.72);
+  box-shadow: 0 8px 22px rgba(2, 24, 18, 0.42);
+}
+
+.btn-hero-emerald:hover {
+  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  border-color: #a7f3d0;
+  transform: translateY(-2px);
+}
+
+/* Replace marquee green dots with matching SVG service icons */
+.hero-marquee-item::before {
+  display: none !important;
+  content: none !important;
+}
+
+.hero-marquee-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #34d399;
+  flex-shrink: 0;
+}
+
+.hero-marquee-ico svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.45));
+}
+
+/* Slow ambient zoom animation for themed section & page-hero backgrounds */
+@keyframes gfSectionDrift {
+  0%   { transform: scale(1.0) translate3d(0, 0, 0); }
+  50%  { transform: scale(1.075) translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); }
+}
+
+/* Give plain white & standard content bands layered slow-animated photography with a high-contrast light glass scrim */
+body[class*="gf-page-"] section.section,
+body[class*="gf-page-"] section.gf-faq-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+body[class*="gf-page-"] section.section > .container,
+body[class*="gf-page-"] section.gf-faq-section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+body[class*="gf-page-"] section.section-white::before,
+body[class*="gf-page-"] section.section:not(.section-dark):not(.section-navy):not(.section-sky):not(.section-green)::before,
+body[class*="gf-page-"] section.gf-faq-section::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  background-image: var(--gf-band-photo, url('../images/hero-geospatial.jpg'));
+  background-size: cover;
+  background-position: center;
+  opacity: 0.24;
+  animation: gfSectionDrift 28s ease-in-out infinite;
+  pointer-events: none;
+  will-change: transform;
+}
+
+body[class*="gf-page-"] section.section-white::after,
+body[class*="gf-page-"] section.section:not(.section-dark):not(.section-navy):not(.section-sky):not(.section-green)::after,
+body[class*="gf-page-"] section.gf-faq-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(244, 248, 252, 0.78) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(240, 247, 252, 0.80) 100%);
+  pointer-events: none;
+}
+
+/* Frosted readability on cards & tables sitting atop animated section backgrounds */
+body[class*="gf-page-"] section.section .card,
+body[class*="gf-page-"] section.section .step-card,
+body[class*="gf-page-"] section.section .why-box,
+body[class*="gf-page-"] section.section .testimonial-card,
+body[class*="gf-page-"] section.section .accordion-item,
+body[class*="gf-page-"] section.gf-faq-section .accordion-item {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Per-page and per-section themed imagery using existing GeoFrontier photographs */
+.gf-page-home section.section { --gf-band-photo: url('../images/drone-vtol-wingtra.jpg'); }
+.gf-page-home section.section:nth-of-type(even) { --gf-band-photo: url('../images/calibration-lab-real.jpg'); }
+.gf-page-home section.gf-faq-section { --gf-band-photo: url('../images/hero-geospatial.jpg'); }
+
+.gf-page-about #who-we-are { --gf-band-photo: url('../images/calibration-lab-real.jpg'); }
+.gf-page-about section.section:nth-of-type(even) { --gf-band-photo: url('../images/drone-heavy-lidar.jpg'); }
+.gf-page-about section.section:nth-of-type(odd) { --gf-band-photo: url('../images/calibration-lab-real.jpg'); }
+
+.gf-page-shop section.section { --gf-band-photo: url('../images/real/equip-5.jpg'); }
+.gf-page-shop #total-stations,
+.gf-page-shop #kenya-total-stations { --gf-band-photo: url('../images/total-station-robotic.jpg'); }
+.gf-page-shop #garmin-gps { --gf-band-photo: url('../images/hero-geospatial.jpg'); }
+.gf-page-shop #controllers { --gf-band-photo: url('../images/rtk-equipment.jpg'); }
+.gf-page-shop #spares-accessories { --gf-band-photo: url('../images/total-station-precision.jpg'); }
+.gf-page-shop .page-hero {
+  position: relative;
+  overflow: hidden;
+  --gf-hero-photo: url('../images/total-station-robotic.jpg');
+}
+.gf-page-shop .page-hero::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  background-image: var(--gf-hero-photo);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.30;
+  animation: gfSectionDrift 24s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-image 0.45s ease;
+}
+.gf-page-shop .page-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.gf-page-calib section.section { --gf-band-photo: url('../images/calibration-lab-real.jpg'); }
+.gf-page-calib section.section:nth-of-type(even) { --gf-band-photo: url('../images/total-station-precision.jpg'); }
+
+.gf-page-drone section.section { --gf-band-photo: url('../images/drone-heavy-lidar.jpg'); }
+.gf-page-drone section.section:nth-of-type(even) { --gf-band-photo: url('../images/drone-multispectral.jpg'); }
+
+.gf-page-training section.section { --gf-band-photo: url('../images/gis-training.jpg'); }
+.gf-page-climate section.section { --gf-band-photo: url('../images/climate-risk-adaptation.jpg'); }
+.gf-page-climate #water-informatics { --gf-band-photo: url('../images/digital-water-utility.jpg'); }
+.gf-page-inst section.section { --gf-band-photo: url('../images/hero-integrated-centre.jpg'); }
+
+@media (prefers-reduced-motion: reduce) {
+  body[class*="gf-page-"] section::before,
+  .gf-page-shop .page-hero::before {
+    animation: none !important;
+  }
 }

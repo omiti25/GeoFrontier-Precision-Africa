@@ -3182,3 +3182,35 @@
     }
   });
 })();
+
+
+/* Dynamic animated backdrop switching on RTK Shop */
+(function initDynamicShopBackdrop() {
+  if (!document.body.classList.contains("gf-page-shop")) return;
+  const hero = document.querySelector(".page-hero");
+  if (!hero) return;
+  const bgMap = {
+    all: "assets/images/real/equip-5.jpg",
+    rtk: "assets/images/real/equip-5.jpg",
+    "total-stations": "assets/images/total-station-robotic.jpg",
+    "total-station": "assets/images/total-station-robotic.jpg",
+    gps: "assets/images/hero-geospatial.jpg",
+    handheld: "assets/images/hero-geospatial.jpg",
+    controllers: "assets/images/rtk-equipment.jpg",
+    spares: "assets/images/total-station-precision.jpg",
+    accessories: "assets/images/total-station-precision.jpg",
+    software: "assets/images/digital-water-utility.jpg",
+    calibration: "assets/images/calibration-lab-real.jpg"
+  };
+  document.querySelectorAll("[data-filter], .filter-pill, .gf-shop-jump a").forEach((el) => {
+    el.addEventListener("click", () => {
+      const key = (el.getAttribute("data-filter") || el.getAttribute("href") || el.textContent || "").toLowerCase();
+      for (const [k, img] of Object.entries(bgMap)) {
+        if (key.includes(k)) {
+          hero.style.setProperty("--gf-hero-photo", `url('../images/${img.replace("assets/images/", "")}')`);
+          break;
+        }
+      }
+    });
+  });
+})();
