@@ -20,8 +20,8 @@
       docxTemplate: "DIV-01-RTK-GNSS-and-Survey-Equipment-Proposal-RFP-2026.docx",
       pdfTemplate: "DIV-01-RTK-GNSS-and-Survey-Equipment-Proposal-RFP-2026.pdf",
       summary:
-        "We supply bench-checked GNSS/RTK receivers (SOUTH Galaxy G7, G1 Plus, CHCNAV i83, Hi-Target V200, Trimble R980, Leica GS18 T), robotic and mechanical Total Stations (SOUTH NTS-362R6L, Leica TS07), enterprise mapping drones, and genuine OEM batteries, poles, and spare parts across Kenya and East Africa.",
-      pricing: "SOUTH Galaxy RTK Kits KES 700,000–1,200,000 | Standalone Rover KES 363,000 | Total Stations from KES 350,000 | Garmin GPS from KES 19,800 | OEM spares from KES 5,500.",
+        "We supply bench-checked GNSS/RTK receivers (FOIF A90, Stonex S9II/S900A, SOUTH Galaxy G3/G7, CHCNAV i83/i93, Hi-Target vRTK/V200, APEKS Visual/Laser RTK, Trimble R980, Leica GS18 T), robotic and mechanical Total Stations, DSZ1-A high-precision automatic optical levels, rugged Android survey controllers, enterprise mapping drones, and genuine OEM batteries, poles, and spare parts across Kenya and East Africa.",
+      pricing: "FOIF A90 KES 710K–850K | Stonex S9II KES 650K–1.2M | SOUTH Galaxy KES 700K–1.2M | Hi-Target vRTK KES 1.0M–1.6M | APEKS Visual RTK KES 350K–600K+ | DSZ1-A Auto Level KES 65K–110K | Android Controllers KES 83K–115K | Garmin GPS from KES 19,800.",
       deliverables: "Pre-delivery Nairobi bench verification, calibration certificate, OEM warranty pack, SurvX/controller setup, and hands-on field commissioning.",
       qualifyPrompt:
         "To narrow down the exact proforma quote or customized RFP for you, which hardware category do you need?",
@@ -1071,7 +1071,7 @@
       if (/\b(lims|edams|postgis|web gis|spatial plan|cartograph|homa bay|parcel|njoroge|division\s*5|div\s*5)\b/i.test(q)) {
         return DIVISIONS[4];
       }
-      if (/\b(rtk|gnss|south|galaxy|g7|trimble|leica|chcnav|hi-target|total station|rover|base station|spare|battery|buy|shop|equipment|division\s*1|div\s*1)\b/i.test(q)) {
+      if (/\b(rtk|gnss|south|galaxy|g7|trimble|leica|chcnav|hi-target|vrtk|v200|foif|a90|stonex|s9ii|s900|apeks|apeksurv|dsz1|auto level|optical level|controller|survx|total station|rover|base station|spare|battery|buy|shop|equipment|gallery|division\s*1|div\s*1)\b/i.test(q)) {
         return DIVISIONS[0];
       }
       return null;
@@ -1306,15 +1306,15 @@
       {
         headLineA: "PRECISION <span class=\"accent-sky\">SURVEY &amp; GNSS</span>",
         headLineB: "<span class=\"accent-green\">TECHNOLOGIES</span> FOR AFRICA",
-        lead: "Direct supply of SOUTH, CHCNAV, Hi-Target, SingularXYZ, Trimble, Leica, Topcon &amp; Sokkia RTK GNSS kits, robotic and mechanical total stations, and Garmin handheld GPS receivers with OEM spares and local support.",
-        ambient: "RTK GNSS bases &amp; rovers &bull; robotic total stations &bull; Garmin handheld GPS &bull; OEM spares",
+        lead: "Direct supply of FOIF A90, Stonex S9II/S900A, SOUTH Galaxy, CHCNAV i83/i93, Hi-Target vRTK/V200, APEKS Visual/Laser RTK, Trimble, Leica, Topcon &amp; Sokkia survey kits, DSZ1-A automatic optical levels, rugged Android controllers, and Garmin handheld GPS with local Nairobi calibration support.",
+        ambient: "FOIF A90 &amp; Stonex S9II &bull; Hi-Target vRTK &amp; SOUTH Galaxy &bull; APEKS Visual RTK &bull; DSZ1-A optical levels",
         icon: divIcons.rtk,
         kicker: "Survey Technologies",
         badge: "Bench-Checked &bull; Kenya &amp; East Africa",
-        img: "assets/images/real/equip-5.jpg",
-        title: "RTK GNSS Boxes, Total Stations, Garmin GPS &amp; Spares",
-        desc: "Direct supply of SOUTH, CHCNAV, Hi-Target, Trimble, Leica &amp; Topcon/Sokkia survey kits plus Garmin eTrex, GPSMAP &amp; Montana handheld GPS receivers.",
-        rate: "Garmin from KES 19,800 | RTK from KES 175,000",
+        img: "assets/images/gallery/geofrontier-surveying-equipment-lineup-hero.jpg",
+        title: "RTK GNSS Boxes, Total Stations, Auto Levels, Garmin GPS &amp; Spares",
+        desc: "Direct supply of FOIF A90, Stonex S9II, SOUTH Galaxy, CHCNAV i83, Hi-Target vRTK/V200, APEKS Visual/Laser RTK, Trimble, Leica &amp; Topcon/Sokkia survey kits plus DSZ1-A optical levels and Garmin handheld GPS.",
+        rate: "Garmin from KES 19,800 | Auto Levels KES 65K | RTK from KES 175,000",
         href: "rtk-shop.html",
         cta: "Explore RTK &amp; Shop &rarr;"
       },
@@ -2419,6 +2419,42 @@
             category: "RTK GNSS Receiver"
           },
           {
+            id: "foif-a90",
+            name: "FOIF A90 Base & Rover RTK",
+            channels: "1,408-ch (800-ch legacy)",
+            constellations: "GPS, GLONASS, Galileo, BDS-2/3, QZSS, SBAS",
+            tilt: "60° calibration-free IMU tilt + E-Bubble",
+            accuracy: "RTK: 8 mm + 1 ppm H | Static: 2.5 mm + 0.5 ppm H",
+            comms: "4G LTE + 1W internal / 35W ext UHF • Dual hot-swap • IP68",
+            bestFor: "Cadastral, roadworks & reliable dual-battery Kenya fleets",
+            price: "KES 710,000 – 850,000",
+            category: "RTK GNSS Receiver"
+          },
+          {
+            id: "stonex-s9ii",
+            name: "Stonex S9II / S900A GNSS RTK",
+            channels: "800 – 1,408-ch Multi-Constellation",
+            constellations: "GPS, GLONASS, BeiDou, Galileo, QZSS, IRNSS",
+            tilt: "60° IMU tilt compensation + E-Bubble",
+            accuracy: "RTK: 8 mm + 1 ppm H | 15 mm + 1 ppm V",
+            comms: "4G LTE + Dual-freq UHF (410–470 / 902–928 MHz) • Dual hot-swap • IP67/IP68",
+            bestFor: "Engineering base+rover setups, county control & contractors",
+            price: "KES 650,000 – 1,200,000",
+            category: "RTK GNSS Receiver"
+          },
+          {
+            id: "apeks-visual-laser",
+            name: "APEKS AP30 / AP50 Visual & Laser RTK",
+            channels: "1,408 – 1,598-ch High-Precision SoC",
+            constellations: "GPS, GLONASS, Galileo, BDS-2/3, QZSS",
+            tilt: "Up to 120° IMU + Dual-Camera AR Stakeout & Green Laser",
+            accuracy: "RTK: 8 mm + 1 ppm H | Non-contact laser point offset",
+            comms: "2W UHF radio (8–15 km) + ApekSurv controller • IP67",
+            bestFor: "Fast visual/laser stakeout, obstructed corners & value kits",
+            price: "KES 350,000 – 600,000+",
+            category: "RTK GNSS Receiver"
+          },
+          {
             id: "leica-gs18t",
             name: "Leica GS18 T Rover",
             channels: "555-ch (RTKplus)",
@@ -3008,6 +3044,8 @@
           if (headers[i]) rows.push([headers[i], tds[i].textContent.trim()]);
         }
         rows.push(["Warranty & QA", "Standard OEM terms stated on formal KES proforma; calibration optional"]);
+        const customRowImg = tr.dataset.rowImg || cfg.img;
+        const hasRealPhoto = Boolean(tr.dataset.rowImg);
         const item = {
           sku: makeSku(cfg.cat.slice(0, 2).toUpperCase(), title, catalogItems.length),
           title,
@@ -3017,9 +3055,11 @@
           priceLabel: "Indicative Kenya Reference / Supply",
           priceVal,
           quoteName: quoteBtn.dataset.addQuote || title,
-          img: cfg.img,
-          imgAlt: `${title} (illustrative category preview)`,
-          imgNote: "Illustrative category preview — official OEM unit photo added upon supplier media release.",
+          img: customRowImg,
+          imgAlt: hasRealPhoto ? `${title} — GeoFrontier Precision Africa real equipment photo` : `${title} (illustrative category preview)`,
+          imgNote: hasRealPhoto
+            ? "Verified equipment unit photo — exact kit contents & taxes confirmed on formal proforma quote."
+            : "Illustrative category preview — official OEM datasheet & unit confirmation included on proforma quote.",
           bullets: rows.slice(3, -1).map(([k, v]) => `${k}: ${v}`),
           rows,
           supply: "Proforma Quote / Order-to-Import"
@@ -3129,9 +3169,186 @@
     });
   }
 
+  /* ---------- Interactive Equipment Picture Gallery & Lightbox (All 22 Real Photos) ---------- */
+  function initEquipmentGallery() {
+    const galleries = document.querySelectorAll("[data-gf-gallery]");
+    if (!galleries.length) return;
+
+    let lb = document.getElementById("gfGalleryLightbox");
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.id = "gfGalleryLightbox";
+      lb.className = "gf-lb-backdrop";
+      lb.setAttribute("role", "dialog");
+      lb.setAttribute("aria-modal", "true");
+      lb.setAttribute("aria-hidden", "true");
+      lb.setAttribute("aria-labelledby", "gfLbTitle");
+      lb.innerHTML = `
+        <div class="gf-lb-dialog">
+          <button type="button" class="gf-lb-close" id="gfLbClose" aria-label="Close photo preview">&times;</button>
+          <div class="gf-lb-stage">
+            <button type="button" class="gf-lb-nav gf-lb-prev" id="gfLbPrev" aria-label="Previous equipment photo">&#8249;</button>
+            <img id="gfLbImg" src="" alt="" />
+            <button type="button" class="gf-lb-nav gf-lb-next" id="gfLbNext" aria-label="Next equipment photo">&#8250;</button>
+            <span class="gf-lb-counter" id="gfLbCounter">1 / 22</span>
+          </div>
+          <div class="gf-lb-info">
+            <span class="gf-gallery-brand" id="gfLbBrand"></span>
+            <h3 id="gfLbTitle" style="font-family:var(--font-display); font-size:1.25rem; margin:4px 0 8px; color:var(--ink-primary);"></h3>
+            <p id="gfLbDesc" style="font-size:0.9rem; color:var(--ink-secondary); margin:0 0 10px; line-height:1.55;"></p>
+            <div class="gf-lb-price-box">
+              <small id="gfLbPriceLabel">Indicative Kenya Market Price</small>
+              <strong id="gfLbPrice"></strong>
+            </div>
+            <h4 style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--sky-700); margin:0 0 8px;">Key Technical Specifications</h4>
+            <ul class="gf-gallery-specs" id="gfLbSpecs" style="margin-bottom:16px;"></ul>
+            <div style="margin-top:auto; display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="gfLbQuoteBtn" style="flex:1;">+ Add to Quote Basket</button>
+              <a href="https://wa.me/254715789681" target="_blank" rel="noopener noreferrer" class="btn btn-green btn-sm" id="gfLbWaBtn">WhatsApp Inquiry</a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(lb);
+    }
+
+    const lbImg = document.getElementById("gfLbImg");
+    const lbBrand = document.getElementById("gfLbBrand");
+    const lbTitle = document.getElementById("gfLbTitle");
+    const lbDesc = document.getElementById("gfLbDesc");
+    const lbPriceLabel = document.getElementById("gfLbPriceLabel");
+    const lbPrice = document.getElementById("gfLbPrice");
+    const lbSpecs = document.getElementById("gfLbSpecs");
+    const lbCounter = document.getElementById("gfLbCounter");
+    const lbQuoteBtn = document.getElementById("gfLbQuoteBtn");
+    const lbWaBtn = document.getElementById("gfLbWaBtn");
+    const lbClose = document.getElementById("gfLbClose");
+    const lbPrev = document.getElementById("gfLbPrev");
+    const lbNext = document.getElementById("gfLbNext");
+
+    let activeCards = [];
+    let currentIdx = 0;
+
+    function extractCardData(card) {
+      const img = card.querySelector(".gf-gallery-media img");
+      const brand = (card.querySelector(".gf-gallery-brand") || {}).textContent?.trim() || "GeoFrontier Equipment";
+      const title = (card.querySelector("h3") || {}).textContent?.trim() || "Geospatial Hardware";
+      const desc = (card.querySelector(".gf-gallery-desc") || {}).textContent?.trim() || "";
+      const priceLabel = (card.querySelector(".gf-gallery-price small") || {}).textContent?.trim() || "Indicative Kenya Market Price";
+      const price = (card.querySelector(".gf-gallery-price strong") || {}).textContent?.trim() || "Request Quote";
+      const specs = Array.from(card.querySelectorAll(".gf-gallery-specs li")).map((li) => li.textContent.trim());
+      const qBtn = card.querySelector("[data-add-quote]");
+      return {
+        src: img ? img.getAttribute("src") : "",
+        alt: img ? img.getAttribute("alt") : title,
+        brand,
+        title,
+        desc,
+        priceLabel,
+        price,
+        specs,
+        quoteName: qBtn?.dataset.addQuote || title,
+        quoteCat: qBtn?.dataset.quoteCategory || "Geospatial Hardware",
+        quotePrice: qBtn?.dataset.quotePrice || price
+      };
+    }
+
+    function showLightbox(idx) {
+      if (!activeCards.length) return;
+      currentIdx = (idx + activeCards.length) % activeCards.length;
+      const d = extractCardData(activeCards[currentIdx]);
+      lbImg.src = d.src;
+      lbImg.alt = d.alt;
+      lbBrand.textContent = d.brand;
+      lbTitle.textContent = d.title;
+      lbDesc.textContent = d.desc;
+      lbPriceLabel.textContent = d.priceLabel;
+      lbPrice.textContent = d.price;
+      lbSpecs.innerHTML = d.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+      lbCounter.textContent = `${currentIdx + 1} / ${activeCards.length}`;
+      lbQuoteBtn.dataset.lbName = d.quoteName;
+      lbQuoteBtn.dataset.lbCat = d.quoteCat;
+      lbQuoteBtn.dataset.lbPrice = d.quotePrice;
+      const msg = encodeURIComponent(`Hello GeoFrontier Precision Africa, I saw "${d.title}" (${d.price}) in your Equipment Picture Gallery and would like a formal KES proforma quote.`);
+      lbWaBtn.href = `https://wa.me/${cfg.whatsappNumber}?text=${msg}`;
+
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) closeLightbox();
+    });
+    lbPrev.addEventListener("click", () => showLightbox(currentIdx - 1));
+    lbNext.addEventListener("click", () => showLightbox(currentIdx + 1));
+    lbQuoteBtn.addEventListener("click", () => {
+      addToBasket(lbQuoteBtn.dataset.lbName, lbQuoteBtn.dataset.lbCat, lbQuoteBtn.dataset.lbPrice);
+      closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showLightbox(currentIdx - 1);
+      if (e.key === "ArrowRight") showLightbox(currentIdx + 1);
+    });
+
+    galleries.forEach((section) => {
+      const pills = Array.from(section.querySelectorAll(".gf-gallery-pill[data-gallery-filter]"));
+      const cards = Array.from(section.querySelectorAll(".gf-gallery-card"));
+      const countEl = section.querySelector("[data-gallery-count]");
+
+      function getVisibleCards() {
+        return cards.filter((c) => c.style.display !== "none");
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const filter = pill.dataset.galleryFilter || "all";
+          pills.forEach((p) => {
+            const on = p === pill;
+            p.classList.toggle("active", on);
+            p.setAttribute("aria-pressed", String(on));
+          });
+          let shown = 0;
+          cards.forEach((card) => {
+            const tags = (card.dataset.galleryCat || "").split(/\s+/);
+            const show = filter === "all" || tags.includes(filter);
+            card.style.display = show ? "" : "none";
+            if (show) shown++;
+          });
+          if (countEl) {
+            countEl.textContent = `Showing ${shown} of ${cards.length} photos`;
+          }
+        });
+      });
+
+      cards.forEach((card) => {
+        const media = card.querySelector(".gf-gallery-media");
+        const viewBtn = card.querySelector("[data-gallery-view]");
+        const openThis = () => {
+          activeCards = getVisibleCards();
+          const idx = activeCards.indexOf(card);
+          showLightbox(idx >= 0 ? idx : 0);
+        };
+        if (media) media.addEventListener("click", openThis);
+        if (viewBtn) viewBtn.addEventListener("click", openThis);
+      });
+    });
+  }
+
   initTransparentHeader();
   initHeroShowcase();
   initProductSpecModal();
+  initEquipmentGallery();
   initCatalogSlider();
   initDynamicMetricsAndMap();
   initCaseStudies();
@@ -3190,15 +3407,16 @@
   const hero = document.querySelector(".page-hero");
   if (!hero) return;
   const bgMap = {
-    all: "assets/images/real/equip-5.jpg",
-    rtk: "assets/images/real/equip-5.jpg",
+    all: "assets/images/gallery/geofrontier-surveying-equipment-lineup-hero.jpg",
+    rtk: "assets/images/gallery/foif-a90-dual-yellow-hard-cases.jpg",
     "total-stations": "assets/images/total-station-robotic.jpg",
     "total-station": "assets/images/total-station-robotic.jpg",
+    "levels-controllers": "assets/images/gallery/dsz1-a-automatic-optical-level.jpg",
     gps: "assets/images/hero-geospatial.jpg",
     handheld: "assets/images/hero-geospatial.jpg",
-    controllers: "assets/images/rtk-equipment.jpg",
-    spares: "assets/images/total-station-precision.jpg",
-    accessories: "assets/images/total-station-precision.jpg",
+    controllers: "assets/images/gallery/rugged-android-survey-field-controller.jpg",
+    spares: "assets/images/gallery/stonex-s9ii-yellow-hard-case-kit.jpg",
+    accessories: "assets/images/gallery/stonex-s9ii-yellow-hard-case-kit.jpg",
     software: "assets/images/digital-water-utility.jpg",
     calibration: "assets/images/calibration-lab-real.jpg"
   };

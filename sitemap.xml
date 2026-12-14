@@ -1,11 +1,136 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://geofrontierprecision.co.ke/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/about.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/rtk-shop.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/calibration.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/drone-hub.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/training.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/climate-environmental.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
-  <url><loc>https://geofrontierprecision.co.ke/institutional.html</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://geofrontierprecision.co.ke/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/geofrontier-surveying-equipment-lineup-hero.jpg</image:loc>
+      <image:title>GeoFrontier Precision Africa — Complete Surveying, GNSS RTK, Total Stations, Optical Levels and UAV Lineup (Nairobi, Kenya)</image:title>
+      <image:caption>Bench-checked FOIF A90, Stonex S9II, SOUTH Galaxy, Hi-Target vRTK, CHCNAV i83, APEKS Visual RTK, DSZ1-A optical levels, total stations and mapping drones in Nairobi, Kenya.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://geofrontierprecision.co.ke/rtk-shop.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/geofrontier-surveying-equipment-lineup-hero.jpg</image:loc>
+      <image:title>Complete Geospatial Surveying, UAV &amp; Optical Equipment Lineup — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Full East African geospatial hardware portfolio featuring robotic and mechanical total stations, enterprise RTK mapping drones, Trimble digital levels, automatic optical levels, Leica Disto laser meters, multi-constellation GNSS RTK receivers, and two-way field radios. Indicative Kenya price: From KES 19,800 – 1.6M+.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-base-rover-rtk-kit.jpg</image:loc>
+      <image:title>FOIF A90 Complete Base &amp; Rover GNSS RTK Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Complete dual-receiver FOIF A90 GNSS RTK surveying package with two A90 multi-constellation receivers, dual hard carrying cases, FOIF high-power external UHF base radio, and rugged QWERTY Android field controller. Indicative Kenya price: KES 710,000 – 850,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-dual-yellow-hard-cases.jpg</image:loc>
+      <image:title>FOIF A90 Dual Waterproof Yellow Hard-Case Field Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Impact-resistant dual Pelican-style yellow waterproof field transport cases housing a complete FOIF A90 Base and Rover deployment kit engineered for rugged Kenyan county roads and cross-border logistics. Indicative Kenya price: KES 710,000 – 850,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-unboxed-rover-kit.jpg</image:loc>
+      <image:title>FOIF A90 Complete Unboxed Rover Kit &amp; Accessories — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Factory-complete unboxed FOIF A90 GNSS RTK Rover bundle displaying the A90 receiver, rugged QWERTY Android data collector, UHF whip antenna, dual-bay charger, two smart Li-Ion batteries, pole clamp, tape measure, and factory QC documentation. Indicative Kenya price: KES 650,000 – 700,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-full-kit-overview.jpg</image:loc>
+      <image:title>FOIF A90 Multi-View Kit, External Radio &amp; Survey UI Overview — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Detailed multi-angle visual overview of the Suzhou FOIF A90 RTK architecture showing internal molded case layout, external UHF base radio accessories, front LED display, bottom serial housing, and live SurvX controller mapping UI. Indicative Kenya price: KES 710,000 – 850,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-molded-case-kit.jpg</image:loc>
+      <image:title>FOIF A90 Molded Foam Case with QWERTY Controller — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Compact, high-density black molded carrying case showcasing a field-ready FOIF A90 GNSS receiver seated cleanly alongside its rugged QWERTY Android data collector for rapid CORS NTRIP mobile surveys. Indicative Kenya price: KES 650,000 – 700,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-gnss-receiver-front.jpg</image:loc>
+      <image:title>FOIF A90 Multi-Constellation GNSS Receiver (Front Panel) — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Front close-up of the rugged olive-and-cream FOIF A90 smart GNSS antenna highlighting the one-button control interface and real-time satellite, datalink, Bluetooth, and dual-battery LED status indicators. Indicative Kenya price: KES 650,000 – 850,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/foif-a90-gnss-receiver-rear.jpg</image:loc>
+      <image:title>FOIF A90 GNSS RTK Receiver (Rear IP68 Protective Housing) — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Rear studio close-up showing the shock-absorbing rubberized bumper ring, high-gain top GNSS dome, and sealed A90 rear chassis built for dust, tropical rain, and heavy field work across Kenya. Indicative Kenya price: KES 650,000 – 850,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/stonex-s9ii-base-station-unboxed-kit.jpg</image:loc>
+      <image:title>Stonex S9II / S900A GNSS RTK Base Station Complete Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Complete unboxed Stonex S9II / S900A Base Station package featuring the iconic blue-ring Stonex GNSS receiver dome, external Stonex UHF radio transmitter, yellow extension bar, whip antenna, dual-bay charger, dual Li-Ion batteries, power/data cables, and tape measure. Indicative Kenya price: KES 650,000 – 1,200,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/stonex-s9ii-rover-unboxed-kit.jpg</image:loc>
+      <image:title>Stonex S9II / S900A GNSS RTK Rover Complete Unboxed Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Full unboxed Stonex S9II / S900A Rover set including the Stonex receiver head, rugged Geoelectron Android keypad controller, compass pole clamp bracket, whip antenna, dual battery charger, two Li-Ion battery packs, and survey cables. Indicative Kenya price: KES 420,000 – 650,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/stonex-s9ii-yellow-hard-case-kit.jpg</image:loc>
+      <image:title>Stonex S9II / S900A in Rugged Waterproof Yellow Hard Case — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Field-ready Stonex S9II / S900A receiver, dual charger, cables, and accessories secured inside a heavy-duty waterproof yellow carrying case with custom die-cut foam protection. Indicative Kenya price: KES 650,000 – 1,200,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/stonex-s9ii-receiver-studio.jpg</image:loc>
+      <image:title>Stonex S9II Multi-Constellation IMU-RTK Receiver (Studio View) — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Clean side-profile view of the Stonex S9II GNSS RTK receiver showcasing its white aerodynamic radome, signature blue sealing ring, sealed S9 II magnesium housing, and intuitive front status panel. Indicative Kenya price: KES 420,000 – 1,200,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/hi-target-vrtk-complete-box-kit.jpg</image:loc>
+      <image:title>Hi-Target vRTK Visual IMU-RTK Complete Box Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Factory-boxed Hi-Target vRTK Visual Stakeout GNSS system packaged inside its fitted grey protective hard case together with the rugged Hi-Target iHand55 QWERTY Android controller, whip antenna, and pole bracket. Indicative Kenya price: KES 1,000,000 – 1,600,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/hi-target-vrtk-visual-receiver.jpg</image:loc>
+      <image:title>Hi-Target vRTK Dual-Camera Visual RTK Receiver — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Studio close-up of the lightweight Hi-Target vRTK smart GNSS receiver displaying its front and bottom starlight-grade visual stakeout cameras that overlay live AR target markers directly on the controller screen. Indicative Kenya price: KES 480,000 – 1,600,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/hi-target-v200-rtk-rover-kit.jpg</image:loc>
+      <image:title>Hi-Target V200 Compact IMU-RTK Rover Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Compact, ultra-portable Hi-Target V200 orange-and-white GNSS RTK rover set photographed with its rugged Android keypad controller, pole mount clamp, USB-C fast charger, and padded grey travel case. Indicative Kenya price: KES 650,000 – 1,100,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/south-galaxy-dual-case-base-rover-kit.jpg</image:loc>
+      <image:title>SOUTH Galaxy Dual Yellow Case Base &amp; Visual Rover Kit — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Complete twin-case SOUTH Galaxy G3 / INNO8 Pro Base and Rover surveying set: left case configured as GNSS Base with external UHF radio and power pack; right case housing a visual-camera SOUTH Rover and rugged Android SurvX controller. Indicative Kenya price: KES 700,000 – 1,200,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/south-galaxy-g3-g7-rtk-receiver.jpg</image:loc>
+      <image:title>SOUTH Galaxy G3 / G7 Multi-Constellation IMU-RTK Receiver — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Close-up of the rugged white-and-yellow SOUTH Galaxy GNSS RTK receiver body highlighting its magnesium-alloy IP68 enclosure, high-gain multi-constellation dome, and intuitive front status display. Indicative Kenya price: KES 698,000 – 1,200,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/chcnav-i83-rtk-gnss-receiver.jpg</image:loc>
+      <image:title>CHCNAV i83 / i83 Pro Multi-Constellation IMU-RTK Receiver — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>High-performance CHCNAV i83 / i83 Pro GNSS RTK receiver featuring its signature metallic blue NFC collar, crisp 1.1-inch sunlight-readable OLED display, iStar GNSS algorithm, and built-in 4G LTE + UHF transceiver. Indicative Kenya price: KES 750,000 – 1,300,000+.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/apeks-visual-laser-rtk-receiver.jpg</image:loc>
+      <image:title>APEKS AP30 / AP50 Visual AR &amp; Green Laser GNSS RTK Receiver — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Outdoor close-up of the APEKS AP30 / AP50 smart GNSS receiver featuring its teal-trimmed housing and integrated front dual-lens visual AR stakeout camera and green laser ranging module for non-contact offset measurement. Indicative Kenya price: KES 350,000 – 600,000+.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/apeks-rtk-rover-field-pole-setup.jpg</image:loc>
+      <image:title>APEKS GNSS RTK Rover Complete Field Setup (Pole, Bipod &amp; Controller) — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Complete field-ready APEKS GNSS RTK rover assembly mounted on a carbon-fiber APEKS range pole stabilized with an aluminum thumb-release bipod and rugged QWERTY Android controller running ApekSurv field mapping software. Indicative Kenya price: KES 350,000 – 600,000+.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/rugged-android-survey-field-controller.jpg</image:loc>
+      <image:title>Rugged Android Survey Field Controller (Touchscreen + Keypad) — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>Sunlight-readable 5.5-inch rugged Android field data collector combining a glove-friendly touchscreen with physical tactile keypad, displayed running full survey project, coordinate system, point calibration, localization, and DXF export menus. Indicative Kenya price: KES 83,000 – 115,000.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://geofrontierprecision.co.ke/assets/images/gallery/dsz1-a-automatic-optical-level.jpg</image:loc>
+      <image:title>DSZ1-A High-Precision 38x Automatic Optical Level — GeoFrontier Precision Africa Kenya</image:title>
+      <image:caption>High-precision olive-green DSZ1-A engineering automatic optical level built for 2nd- and 3rd-order geodetic leveling, road benchmarks, dam/bridge deformation checks, and heavy civil construction across East Africa. Indicative Kenya price: KES 65,000 – 110,000.</image:caption>
+    </image:image>
+  </url>
+  <url><loc>https://geofrontierprecision.co.ke/catalog-2026.html</loc><lastmod>2026-12-14</lastmod><priority>0.95</priority></url>
+  <url><loc>https://geofrontierprecision.co.ke/about.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://geofrontierprecision.co.ke/calibration.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://geofrontierprecision.co.ke/drone-hub.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://geofrontierprecision.co.ke/training.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://geofrontierprecision.co.ke/climate-environmental.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://geofrontierprecision.co.ke/institutional.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
 </urlset>
