@@ -31,11 +31,11 @@
   --green-100: #dcfce7;
   --green-50: #ecfdf5;
 
-  /* Deep Calm Slate for Hero / Footer / Executive Sections */
-  --navy-950: #091a28;
-  --navy-900: #0f2537;
-  --navy-800: #16354d;
-  --navy-700: #1e4663;
+  /* Deep Signature Corporate Teal for Header / Hero / Footer / Executive Sections (Zero Black) */
+  --navy-950: #0a474f;
+  --navy-900: #0d5c63;
+  --navy-800: #117075;
+  --navy-700: #148589;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -4506,27 +4506,27 @@ a.brand-chip:hover {
 }
 
 .hero.hero-dynamic .hero-ambient-marquee {
-  background: rgba(3, 12, 22, 0.24);
+  background: rgba(13, 92, 99, 0.48);
 }
 
-/* Transparent overlay navbar at top of homepage — turns solid dark on scroll */
+/* Signature Corporate Teal Navbar — crisp teal at top and on scroll (no black) */
 body.gf-transparent-nav .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 900;
-  background: linear-gradient(180deg, rgba(3, 10, 18, 0.58) 0%, rgba(3, 10, 18, 0) 100%) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
+  background: linear-gradient(90deg, rgba(10, 74, 82, 0.94) 0%, rgba(15, 110, 110, 0.92) 55%, rgba(12, 96, 90, 0.94) 100%) !important;
+  border-bottom: 1px solid rgba(153, 246, 228, 0.28) !important;
+  box-shadow: 0 6px 22px rgba(10, 71, 79, 0.24) !important;
+  backdrop-filter: blur(12px) !important;
   transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 body.gf-transparent-nav .site-header.is-scrolled {
-  background: rgba(4, 13, 23, 0.94) !important;
-  border-bottom-color: rgba(125, 211, 252, 0.22) !important;
-  box-shadow: 0 10px 30px rgba(2, 8, 16, 0.45) !important;
+  background: linear-gradient(90deg, #0a4f58 0%, #0f766e 55%, #0b645c 100%) !important;
+  border-bottom-color: rgba(153, 246, 228, 0.36) !important;
+  box-shadow: 0 10px 28px rgba(10, 71, 79, 0.32) !important;
   backdrop-filter: blur(12px) !important;
 }
 
@@ -5614,8 +5614,8 @@ body.gf-transparent-nav .hero.hero-dynamic {
 
 .hero.hero-dynamic .hero-bg-scrim {
   background:
-    radial-gradient(ellipse 72% 58% at 50% 48%, rgba(6, 20, 34, 0.58) 0%, rgba(6, 20, 34, 0.24) 68%, rgba(6, 20, 34, 0.44) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.56) 100%) !important;
+    radial-gradient(ellipse 72% 58% at 50% 48%, rgba(10, 76, 84, 0.56) 0%, rgba(13, 92, 99, 0.26) 68%, rgba(10, 71, 79, 0.48) 100%),
+    linear-gradient(180deg, rgba(10, 74, 82, 0.46) 0%, rgba(13, 92, 99, 0.22) 45%, rgba(10, 71, 79, 0.68) 100%) !important;
 }
 
 .hero-open-canvas .hero-lead,
@@ -5861,15 +5861,15 @@ body.gf-transparent-nav .hero.hero-dynamic {
 
 /* === Ticker Icons, Brand Hero Buttons & Animated Photo Backdrops (20261215) === */
 .btn-hero-navy {
-  background: linear-gradient(135deg, #0b4a78 0%, #062a47 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0b5560 100%);
   color: #ffffff !important;
-  border: 1.5px solid rgba(125, 211, 252, 0.72);
-  box-shadow: 0 8px 22px rgba(2, 18, 34, 0.42);
+  border: 1.5px solid rgba(153, 246, 228, 0.72);
+  box-shadow: 0 8px 22px rgba(10, 71, 79, 0.36);
 }
 
 .btn-hero-navy:hover {
-  background: linear-gradient(135deg, #0e5d96 0%, #093a60 100%);
-  border-color: #bae6fd;
+  background: linear-gradient(135deg, #118a80 0%, #0d6875 100%);
+  border-color: #ccfbf1;
   transform: translateY(-2px);
 }
 
